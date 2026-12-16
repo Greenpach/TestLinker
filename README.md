@@ -1,0 +1,122 @@
+# TestLinker
+
+> Nom provisoire. Plateforme communautaire qui met en relation des développeurs et des testeurs d'applications (Android, iOS, Web).
+
+- Cahier des charges : référence fonctionnelle du projet.
+- Conception et décisions validées : [`docs/01-conception.md`](docs/01-conception.md)
+- Routes de l'API : [`docs/api-v1.md`](docs/api-v1.md)
+
+## Organisation du dépôt
+
+| Dossier | Contenu |
+|---|---|
+| `backend/` | API Laravel 13 (PHP ≥ 8.3), MySQL |
+| `frontend/` | Application PWA : React + TypeScript + Vite + Tailwind |
+| `docs/` | Conception, API, guides |
+| `.github/workflows/` | Tests automatiques lancés à chaque envoi sur GitHub |
+
+## État d'avancement
+
+| Lot | Contenu | État |
+|---|---|---|
+| 1 | Fondations : comptes, vérification de l'e-mail, mot de passe oublié, profils, appareils, rôles d'administration, historique des statuts, français et anglais, PWA de base | ✅ |
+| 2 | Applications et campagnes, catalogue, modération préalable | à faire |
+| 3 | Candidatures, sélection manuelle, liste d'attente | à faire |
+| 4 | Liens de test et participations | à faire |
+| 5 | Récompenses, messagerie, réputation | à faire |
+| 6 | Freemium et abonnements | à faire |
+| 7 | Administration | à faire |
+| 8 | Stabilisation et mise en ligne | à faire |
+
+---
+
+## Installer le projet sur votre PC Windows (WAMP)
+
+### Ce qu'il faut avoir installé
+
+1. **WAMP** avec **PHP 8.3 ou plus** (déjà installé chez vous).
+2. **Composer** : https://getcomposer.org/download/ (prenez « Composer-Setup.exe » et choisissez le PHP 8.3 de WAMP pendant l'installation).
+3. **Node.js 22** : https://nodejs.org (version « LTS »).
+4. **Git** : https://git-scm.com/download/win
+
+Vérifiez dans PowerShell :
+
+```powershell
+php -v
+composer -V
+node -v
+git --version
+```
+
+### 1. Récupérer le code
+
+```powershell
+cd C:\wamp64\www
+git clone https://github.com/Greenpach/TestLinker.git
+cd TestLinker
+```
+
+### 2. Créer la base de données
+
+Ouvrez **phpMyAdmin** (icône WAMP → phpMyAdmin) et créez une base nommée `testlinker`, avec l'interclassement `utf8mb4_unicode_ci`.
+
+### 3. Lancer l'API (backend)
+
+```powershell
+cd C:\wamp64\www\TestLinker\backend
+composer install
+copy .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
+
+Laissez cette fenêtre ouverte. L'API tourne sur http://localhost:8000.
+
+> Si votre MySQL WAMP a un mot de passe, renseignez-le dans `backend\.env` à la ligne `DB_PASSWORD=`.
+
+### 4. Lancer l'application (frontend)
+
+Ouvrez une **deuxième** fenêtre PowerShell :
+
+```powershell
+cd C:\wamp64\www\TestLinker\frontend
+npm install
+npm run dev
+```
+
+Ouvrez **http://localhost:5173** dans votre navigateur.
+
+### Comptes de démonstration
+
+Créés par `php artisan migrate --seed` :
+
+| E-mail | Mot de passe | Rôle |
+|---|---|---|
+| `admin@testlinker.local` | `password-de-test` | administrateur |
+| `membre@testlinker.local` | `password-de-test` | membre |
+
+### Où voir les e-mails en développement ?
+
+Aucun e-mail n'est vraiment envoyé : ils sont écrits à la fin du fichier `backend\storage\logs\laravel.log`. Vous y trouverez les liens de vérification et de réinitialisation du mot de passe.
+
+---
+
+## Lancer les tests
+
+```powershell
+cd backend
+php artisan test
+```
+
+```powershell
+cd frontend
+npm test
+```
+
+## Règles du projet
+
+- Aucun secret dans le dépôt : le fichier `.env` n'est jamais envoyé sur GitHub.
+- Les droits d'accès sont toujours vérifiés par l'API, jamais seulement dans l'application.
+- Tous les textes de l'interface sont dans `frontend/src/i18n/locales/fr.json` et `en.json`.
+- Chaque fonctionnalité est livrée avec ses tests automatiques.

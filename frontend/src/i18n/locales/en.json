@@ -1,0 +1,130 @@
+{
+  "app": {
+    "name": "TestLinker",
+    "tagline": "Find testers for your apps, or test other people's apps."
+  },
+  "nav": {
+    "home": "Home",
+    "login": "Log in",
+    "register": "Sign up",
+    "account": "My account",
+    "logout": "Log out",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
+  "common": {
+    "save": "Save",
+    "saved": "Saved.",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "loading": "Loading…",
+    "back_home": "Back to home",
+    "optional": "optional"
+  },
+  "offline": {
+    "banner": "You are offline. Actions (applying, publishing, sending a link…) require an Internet connection."
+  },
+  "pwa": {
+    "update_available": "A new version is available.",
+    "reload": "Update"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Cannot reach the server. Check your connection.",
+    "too_many_requests": "Too many attempts. Please wait before trying again.",
+    "not_found": "Page not found.",
+    "unauthenticated": "Please log in to continue."
+  },
+  "home": {
+    "title": "Test campaigns are coming soon",
+    "body": "The campaign catalogue will be available in milestone 2. You can already create your account, complete your profile and add your devices."
+  },
+  "auth": {
+    "username": "Username",
+    "username_help": "Public. Letters, digits, dashes and _ (3 to 30 characters).",
+    "email": "Email address",
+    "email_help": "Private: never shown publicly.",
+    "password": "Password",
+    "password_help": "At least 10 characters.",
+    "password_confirmation": "Confirm password",
+    "country": "Country",
+    "choose_country": "Choose a country",
+    "accept_terms": "I accept the terms of use",
+    "accept_privacy": "I accept the privacy policy",
+    "remember": "Keep me signed in",
+    "login_title": "Log in",
+    "login_submit": "Log in",
+    "register_title": "Create an account",
+    "register_submit": "Create my account",
+    "no_account": "No account yet?",
+    "have_account": "Already registered?",
+    "forgot": "Forgot your password?",
+    "forgot_title": "Forgot password",
+    "forgot_body": "Enter your email address. If an account exists, you will receive a link to choose a new password.",
+    "forgot_submit": "Send the link",
+    "forgot_sent": "If an account matches this address, an email has just been sent.",
+    "reset_title": "New password",
+    "reset_submit": "Change password",
+    "reset_done": "Password changed. You can now log in.",
+    "verify_title": "Verify your email address",
+    "verify_body": "A verification email was sent to {{email}}. Click the link inside. Without verification you cannot apply or publish.",
+    "verify_resend": "Resend the email",
+    "verify_resent": "A new email has been sent.",
+    "verified": "Email address verified. Thank you!",
+    "verify_failed": "The verification link is invalid or has expired."
+  },
+  "account": {
+    "title": "My account",
+    "tabs": {
+      "profile": "Profile",
+      "devices": "Devices",
+      "security": "Security"
+    },
+    "public_profile": "View my public profile",
+    "bio": "Bio",
+    "show_country": "Show my country on my public profile",
+    "language": "Preferred language",
+    "email_private": "Account email (private)",
+    "change_password": "Change password",
+    "current_password": "Current password",
+    "new_password": "New password",
+    "password_changed": "Password changed.",
+    "delete_title": "Delete my account",
+    "delete_body": "This cannot be undone: your profile and devices will be deleted and you will be logged out.",
+    "delete_confirm": "Permanently delete my account",
+    "deleted": "Your account has been deleted."
+  },
+  "devices": {
+    "intro": "Optional. This helps developers pick compatible testers. It is only shared with developers of campaigns you apply to.",
+    "empty": "No device added.",
+    "add": "Add a device",
+    "kind": "Type",
+    "kinds": {
+      "android": "Android",
+      "ios": "iPhone / iPad",
+      "desktop": "Computer",
+      "tablet": "Tablet"
+    },
+    "model": "Model",
+    "os_name": "Operating system",
+    "os_version": "OS version",
+    "browser": "Browser",
+    "confirm_delete": "Delete this device?"
+  },
+  "profile": {
+    "member_since": "Member since {{date}}",
+    "campaigns_published": "Campaigns published",
+    "tests_completed": "Tests completed",
+    "not_found": "This profile does not exist."
+  },
+  "validation": {
+    "invalid": "Invalid value.",
+    "too_small": "Value too short.",
+    "invalid_format": "Invalid format.",
+    "invalid_value": "This field is required.",
+    "invalid_type": "This field is required.",
+    "custom": "Passwords do not match."
+  }
+}
