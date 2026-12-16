@@ -2,9 +2,9 @@
 
 namespace App\Modules\Identity\Http\Resources;
 
+use App\Support\Media\ImageStore;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Storage;
 
 /** Profil privé : renvoyé uniquement au membre lui-même. */
 class MeResource extends JsonResource
@@ -21,9 +21,10 @@ class MeResource extends JsonResource
             'country_code' => $this->country_code,
             'locale' => $this->locale,
             'bio' => $profile->bio,
-            'avatar_url' => $profile->avatar_path ? Storage::url($profile->avatar_path) : null,
+            'avatar_url' => ImageStore::url($profile->avatar_path),
             'show_country' => $profile->show_country,
             'roles' => $this->roles->pluck('name')->values(),
+            'can_moderate' => $this->hasPermission('campaigns.moderate'),
             'created_at' => $this->created_at->toIso8601ZuluString(),
         ];
     }

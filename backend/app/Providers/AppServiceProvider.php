@@ -3,12 +3,17 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Modules\Catalog\Models\Application;
+use App\Modules\Catalog\Models\Campaign;
+use App\Modules\Catalog\Policies\ApplicationPolicy;
+use App\Modules\Catalog\Policies\CampaignPolicy;
 use App\Modules\Identity\Models\Device;
 use App\Modules\Identity\Models\Profile;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -27,7 +32,12 @@ class AppServiceProvider extends ServiceProvider
             'user' => User::class,
             'profile' => Profile::class,
             'device' => Device::class,
+            'application' => Application::class,
+            'campaign' => Campaign::class,
         ]);
+
+        Gate::policy(Application::class, ApplicationPolicy::class);
+        Gate::policy(Campaign::class, CampaignPolicy::class);
 
         Password::defaults(function () {
             $rule = Password::min(10)->max(128);
@@ -56,6 +66,9 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(10)->by($request->ip()),
         ]);
         RateLimiter::for('verification', fn (Request $request) => Limit::perMinute(2)->by($request->user()?->id ?: $request->ip()));
+        RateLimiter::for('uploads', fn (Request $request) => Limit::perMinute(10)->by($request->user()?->id ?: $request->ip()));
+        // Création de fiches (applications, campagnes) : assez large pour corriger un formulaire refusé.
+        RateLimiter::for('content', fn (Request $request) => Limit::perMinute(30)->by($request->user()?->id ?: $request->ip()));
         RateLimiter::for('sensitive', fn (Request $request) => Limit::perMinute(5)->by($request->user()?->id ?: $request->ip()));
     }
 }

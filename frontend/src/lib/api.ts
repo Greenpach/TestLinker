@@ -33,6 +33,7 @@ export function ensureCsrf(force = false): Promise<void> {
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
 
 export async function api<T = unknown>(method: Method, path: string, body?: unknown): Promise<T> {
+  const isForm = body instanceof FormData
   if (method !== 'GET') await ensureCsrf()
 
   const headers: Record<string, string> = {
@@ -40,7 +41,7 @@ export async function api<T = unknown>(method: Method, path: string, body?: unkn
     'X-Requested-With': 'XMLHttpRequest',
     'Accept-Language': document.documentElement.lang || 'fr',
   }
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json'
   const xsrf = readCookie('XSRF-TOKEN')
   if (xsrf) headers['X-XSRF-TOKEN'] = xsrf
 
@@ -50,7 +51,7 @@ export async function api<T = unknown>(method: Method, path: string, body?: unkn
       method,
       headers,
       credentials: 'include',
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
     })
   } catch {
     throw new ApiError(0, 'network')
@@ -72,4 +73,5 @@ export const http = {
   put: <T>(path: string, body?: unknown) => api<T>('PUT', path, body ?? {}),
   patch: <T>(path: string, body?: unknown) => api<T>('PATCH', path, body ?? {}),
   delete: <T>(path: string, body?: unknown) => api<T>('DELETE', path, body),
+  upload: <T>(path: string, form: FormData) => api<T>('POST', path, form),
 }

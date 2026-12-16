@@ -1,11 +1,16 @@
 <?php
 
+use App\Modules\Catalog\Http\Controllers\ApplicationController;
+use App\Modules\Catalog\Http\Controllers\CampaignController;
+use App\Modules\Catalog\Http\Controllers\CategoryController;
+use App\Modules\Catalog\Http\Controllers\ModerationController;
 use App\Modules\Identity\Http\Controllers\AuthController;
 use App\Modules\Identity\Http\Controllers\DeviceController;
 use App\Modules\Identity\Http\Controllers\EmailVerificationController;
 use App\Modules\Identity\Http\Controllers\MeController;
 use App\Modules\Identity\Http\Controllers\PasswordResetController;
 use App\Modules\Identity\Http\Controllers\PublicProfileController;
+use App\Modules\Notifications\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -35,6 +40,8 @@ Route::prefix('v1')->group(function () {
     Route::middleware(['auth:sanctum', 'active'])->prefix('me')->group(function () {
         Route::get('/', [MeController::class, 'show']);
         Route::put('profile', [MeController::class, 'updateProfile']);
+        Route::post('avatar', [MeController::class, 'uploadAvatar'])->middleware('throttle:uploads');
+        Route::delete('avatar', [MeController::class, 'deleteAvatar']);
         Route::put('password', [MeController::class, 'updatePassword'])->middleware('throttle:sensitive');
         Route::delete('/', [MeController::class, 'destroy'])->middleware('throttle:sensitive');
 
@@ -42,8 +49,45 @@ Route::prefix('v1')->group(function () {
         Route::post('devices', [DeviceController::class, 'store']);
         Route::put('devices/{device}', [DeviceController::class, 'update'])->whereNumber('device');
         Route::delete('devices/{device}', [DeviceController::class, 'destroy'])->whereNumber('device');
+
+        // Espace développeur
+        Route::get('applications', [ApplicationController::class, 'mine']);
+        Route::get('campaigns', [CampaignController::class, 'mine']);
+    });
+
+    // --- Applications et campagnes (membre connecté) -----------------------
+    Route::middleware(['auth:sanctum', 'active'])->group(function () {
+        Route::post('applications', [ApplicationController::class, 'store'])->middleware('throttle:content');
+        Route::put('applications/{application}', [ApplicationController::class, 'update']);
+        Route::post('applications/{application}/icon', [ApplicationController::class, 'uploadIcon'])->middleware('throttle:uploads');
+        Route::delete('applications/{application}', [ApplicationController::class, 'destroy']);
+
+        Route::post('campaigns', [CampaignController::class, 'store'])->middleware('throttle:content');
+        Route::put('campaigns/{campaign}', [CampaignController::class, 'update']);
+        Route::post('campaigns/{campaign}/publish', [CampaignController::class, 'publish']);
+        Route::post('campaigns/{campaign}/withdraw', [CampaignController::class, 'withdraw']);
+        Route::post('campaigns/{campaign}/close', [CampaignController::class, 'close']);
+        Route::post('campaigns/{campaign}/complete', [CampaignController::class, 'complete']);
+        Route::post('campaigns/{campaign}/archive', [CampaignController::class, 'archive']);
+
+        Route::get('notifications', [NotificationController::class, 'index']);
+        Route::patch('notifications/read-all', [NotificationController::class, 'markAllRead']);
+        Route::patch('notifications/{id}/read', [NotificationController::class, 'markRead'])->whereUuid('id');
+
+        // Modération (permission campaigns.moderate)
+        Route::prefix('moderation')->group(function () {
+            Route::get('campaigns', [ModerationController::class, 'index']);
+            Route::post('campaigns/{campaign}/approve', [ModerationController::class, 'approve']);
+            Route::post('campaigns/{campaign}/request-changes', [ModerationController::class, 'requestChanges']);
+            Route::post('campaigns/{campaign}/suspend', [ModerationController::class, 'suspend']);
+            Route::post('campaigns/{campaign}/reinstate', [ModerationController::class, 'reinstate']);
+        });
     });
 
     // --- Public -----------------------------------------------------------
     Route::get('profiles/{username}', [PublicProfileController::class, 'show']);
+    Route::get('categories', [CategoryController::class, 'index']);
+    Route::get('campaigns', [CampaignController::class, 'index']);
+    Route::get('campaigns/{campaign}', [CampaignController::class, 'show'])->whereNumber('campaign');
+    Route::get('applications/{application}', [ApplicationController::class, 'show'])->whereNumber('application');
 });

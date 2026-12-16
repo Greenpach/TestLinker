@@ -19,4 +19,13 @@ abstract class TestCase extends BaseTestCase
             'Accept-Language' => 'fr',
         ]);
     }
+
+    /** Repasse en visiteur entre deux requêtes d'un même test (comme après POST /auth/logout). */
+    protected function asVisitor(): static
+    {
+        session()->flush();
+        $this->app['auth']->forgetGuards();
+
+        return $this;
+    }
 }
