@@ -1,0 +1,60 @@
+import { useTranslation } from 'react-i18next'
+import { Link, NavLink, Outlet, useNavigate } from 'react-router'
+import { useLogout, useMe } from '../features/auth/useAuth'
+import { OfflineBanner, UpdatePrompt } from './PwaStatus'
+
+export default function Layout() {
+  const { t, i18n } = useTranslation()
+  const { data: me } = useMe()
+  const logout = useLogout()
+  const navigate = useNavigate()
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    `rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'bg-brand-50 text-brand-800' : 'text-slate-700 hover:bg-slate-100'}`
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-white focus:px-3 focus:py-2">
+        {t("nav.skip")}
+      </a>
+      <OfflineBanner />
+      <header className="border-b border-slate-200 bg-white">
+        <nav className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3" aria-label="Main">
+          <Link to="/" className="text-lg font-semibold text-brand-800">{t('app.name')}</Link>
+          <div className="flex flex-wrap items-center gap-1">
+            <NavLink to="/" end className={linkClass}>{t('nav.home')}</NavLink>
+            {me ? (
+              <>
+                <NavLink to="/account" className={linkClass}>{t('nav.account')}</NavLink>
+                <button
+                  className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                  onClick={() => logout.mutate(undefined, { onSettled: () => navigate('/') })}
+                >
+                  {t('nav.logout')}
+                </button>
+              </>
+            ) : (
+              <>
+                <NavLink to="/login" className={linkClass}>{t('nav.login')}</NavLink>
+                <NavLink to="/register" className={linkClass}>{t('nav.register')}</NavLink>
+              </>
+            )}
+            <label className="sr-only" htmlFor="lang">{t('nav.language')}</label>
+            <select
+              id="lang"
+              value={i18n.resolvedLanguage}
+              onChange={(e) => void i18n.changeLanguage(e.target.value)}
+              className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm"
+            >
+              <option value="fr">FR</option>
+              <option value="en">EN</option>
+            </select>
+          </div>
+        </nav>
+      </header>
+      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+        <Outlet />
+      </main>
+      <UpdatePrompt />
+    </div>
+  )
+}

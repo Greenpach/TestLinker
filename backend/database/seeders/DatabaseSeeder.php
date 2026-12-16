@@ -1,0 +1,28 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use App\Modules\Identity\Models\Role;
+use Database\Factories\UserFactory;
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $this->call(RolesAndPermissionsSeeder::class);
+
+        // Comptes de démonstration, uniquement en développement local.
+        if (app()->environment('local')) {
+            $admin = User::factory()->create(['email' => 'admin@testlinker.local']);
+            $admin->profile->update(['username' => 'demo_admin']);
+            $admin->roles()->syncWithoutDetaching(Role::where('name', Role::ADMIN)->pluck('id'));
+
+            $member = User::factory()->create(['email' => 'membre@testlinker.local']);
+            $member->profile->update(['username' => 'demo_membre']);
+
+            $this->command?->info('Comptes de démo : admin@testlinker.local / membre@testlinker.local — mot de passe : '.UserFactory::PASSWORD);
+        }
+    }
+}

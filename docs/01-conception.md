@@ -306,21 +306,25 @@ Chaque lot se termine par des tests automatiques qui passent, une démo que vous
 | Q11 | Conservation des données | 24 mois après la fin de la campagne, puis anonymisation (tâche planifiée) |
 | Q12 | Fichiers | Images ≤ 2 Mo (png, jpg, webp) ; pièces jointes ≤ 10 Mo, 5 au maximum par rapport |
 | Q13 | PHP local | WAMP avec PHP ≥ 8.3 : compatible avec Laravel 13 |
-| Q14 | Hébergement | **Cloudflare.** Voir 9.1 ci-dessous |
+| Q14 | Hébergement | **Serveur Hetzner + Cloudflare.** Voir 9.1 ci-dessous |
 | Q15 | Nom et apparence | « TestLinker » provisoire, design sobre, facile à changer |
 | Q16 | Réputation | **Note calculée automatiquement** selon une formule publique (tests terminés, abandons, rapports envoyés, litiges confirmés contre le testeur, ancienneté), jamais à partir d'un avis personnel. Signaler un bug ou donner un avis négatif ne fait jamais baisser la note. La formule exacte vous sera soumise au lot 5. Conformément au §14, la note est affichée publiquement une fois les règles de contestation en place |
 | Q17 | Dépôt GitHub | Public, pour permettre à Claude d'envoyer le code. Aucun secret dans le dépôt |
 
-### 9.1 Hébergement avec Cloudflare
+### 9.1 Hébergement : serveur Hetzner + Cloudflare
 
-Cloudflare ne peut pas exécuter PHP ni Laravel. Je propose donc :
+Vous avez un serveur chez **Hetzner**. Cloudflare ne peut pas exécuter PHP ni Laravel : on l'utilise donc devant le serveur, pour le DNS, le HTTPS et la protection.
 
 | Élément | Où |
 |---|---|
-| PWA React (fichiers statiques) | **Cloudflare Pages** → `app.<domaine>` |
-| API Laravel + worker + tâches planifiées | Un petit **serveur Linux (VPS)** derrière le proxy Cloudflare → `api.<domaine>` |
-| Base MySQL | Sur ce VPS, ou une base MySQL gérée |
-| Fichiers (icônes, pièces jointes) | **Cloudflare R2**, compatible S3 |
-| DNS, HTTPS, protection | Cloudflare |
+| API Laravel (Nginx + PHP-FPM ≥ 8.3), worker de file d'attente, tâches planifiées | **Serveur Hetzner** → `api.<domaine>` |
+| Base MySQL | Sur le serveur Hetzner, sauvegardée chaque jour à l'extérieur |
+| PWA React (fichiers statiques) | **Cloudflare Pages** → `app.<domaine>` (ou Nginx sur le même serveur Hetzner) |
+| Fichiers (icônes, pièces jointes) | Stockage compatible S3 : **Hetzner Object Storage** ou **Cloudflare R2** (au choix, lot 2) |
+| DNS, HTTPS, pare-feu, cache | **Cloudflare** (proxy activé sur `app` et `api`) |
 
-Le frontend et l'API partagent le même domaine principal : l'authentification par cookie (Sanctum) fonctionne donc.
+Points à prévoir au déploiement (lot 8, guide détaillé fourni) :
+- **IP réelle des visiteurs :** Laravel doit faire confiance aux adresses de Cloudflare (`TRUSTED_PROXIES`), sinon la limitation des tentatives de connexion ne fonctionne pas correctement.
+- **Pare-feu Hetzner :** n'ouvrir les ports 80 et 443 qu'aux adresses de Cloudflare, et le SSH qu'à vos adresses.
+- **Cookies de session :** `SESSION_DOMAIN=.<domaine>`, `SESSION_SECURE_COOKIE=true`, `SANCTUM_STATEFUL_DOMAINS=app.<domaine>`.
+- **Mode SSL Cloudflare :** « Full (strict) », avec un certificat d'origine Cloudflare installé sur le serveur.

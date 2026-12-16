@@ -1,0 +1,130 @@
+{
+  "app": {
+    "name": "TestLinker",
+    "tagline": "Trouvez des testeurs pour vos applications, ou testez celles des autres."
+  },
+  "nav": {
+    "home": "Accueil",
+    "login": "Connexion",
+    "register": "Inscription",
+    "account": "Mon compte",
+    "logout": "Déconnexion",
+    "language": "Langue",
+    "skip": "Aller au contenu"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "saved": "Enregistré.",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "loading": "Chargement…",
+    "back_home": "Retour à l'accueil",
+    "optional": "facultatif"
+  },
+  "offline": {
+    "banner": "Vous êtes hors connexion. Les actions (candidater, publier, envoyer un lien…) nécessitent Internet."
+  },
+  "pwa": {
+    "update_available": "Une nouvelle version est disponible.",
+    "reload": "Mettre à jour"
+  },
+  "errors": {
+    "generic": "Une erreur est survenue. Réessayez.",
+    "network": "Impossible de joindre le serveur. Vérifiez votre connexion.",
+    "too_many_requests": "Trop de tentatives. Patientez avant de réessayer.",
+    "not_found": "Page introuvable.",
+    "unauthenticated": "Connectez-vous pour continuer."
+  },
+  "home": {
+    "title": "Les campagnes de test arrivent bientôt",
+    "body": "Le catalogue des campagnes sera disponible au lot 2. Vous pouvez déjà créer votre compte, compléter votre profil et renseigner vos appareils."
+  },
+  "auth": {
+    "username": "Pseudonyme",
+    "username_help": "Visible publiquement. Lettres, chiffres, tirets et _ (3 à 30 caractères).",
+    "email": "Adresse e-mail",
+    "email_help": "Privée : jamais affichée publiquement.",
+    "password": "Mot de passe",
+    "password_help": "Au moins 10 caractères.",
+    "password_confirmation": "Confirmer le mot de passe",
+    "country": "Pays",
+    "choose_country": "Choisissez un pays",
+    "accept_terms": "J'accepte les conditions d'utilisation",
+    "accept_privacy": "J'accepte la politique de confidentialité",
+    "remember": "Rester connecté",
+    "login_title": "Connexion",
+    "login_submit": "Se connecter",
+    "register_title": "Créer un compte",
+    "register_submit": "Créer mon compte",
+    "no_account": "Pas encore de compte ?",
+    "have_account": "Déjà inscrit ?",
+    "forgot": "Mot de passe oublié ?",
+    "forgot_title": "Mot de passe oublié",
+    "forgot_body": "Indiquez votre adresse e-mail. Si un compte existe, vous recevrez un lien pour choisir un nouveau mot de passe.",
+    "forgot_submit": "Envoyer le lien",
+    "forgot_sent": "Si un compte correspond à cette adresse, un e-mail vient d'être envoyé.",
+    "reset_title": "Nouveau mot de passe",
+    "reset_submit": "Changer le mot de passe",
+    "reset_done": "Mot de passe modifié. Vous pouvez vous connecter.",
+    "verify_title": "Vérifiez votre adresse e-mail",
+    "verify_body": "Un e-mail de vérification a été envoyé à {{email}}. Cliquez sur le lien qu'il contient. Sans vérification, vous ne pourrez pas candidater ni publier.",
+    "verify_resend": "Renvoyer l'e-mail",
+    "verify_resent": "Un nouvel e-mail a été envoyé.",
+    "verified": "Adresse e-mail vérifiée. Merci !",
+    "verify_failed": "Le lien de vérification est invalide ou expiré."
+  },
+  "account": {
+    "title": "Mon compte",
+    "tabs": {
+      "profile": "Profil",
+      "devices": "Appareils",
+      "security": "Sécurité"
+    },
+    "public_profile": "Voir mon profil public",
+    "bio": "Biographie",
+    "show_country": "Afficher mon pays sur mon profil public",
+    "language": "Langue préférée",
+    "email_private": "Adresse e-mail du compte (privée)",
+    "change_password": "Changer le mot de passe",
+    "current_password": "Mot de passe actuel",
+    "new_password": "Nouveau mot de passe",
+    "password_changed": "Mot de passe modifié.",
+    "delete_title": "Supprimer mon compte",
+    "delete_body": "Cette action est définitive : votre profil et vos appareils seront supprimés et vous serez déconnecté.",
+    "delete_confirm": "Supprimer définitivement mon compte",
+    "deleted": "Votre compte a été supprimé."
+  },
+  "devices": {
+    "intro": "Facultatif. Ces informations aident les développeurs à choisir des testeurs compatibles. Elles ne sont partagées qu'avec les développeurs des campagnes auxquelles vous candidatez.",
+    "empty": "Aucun appareil renseigné.",
+    "add": "Ajouter un appareil",
+    "kind": "Type",
+    "kinds": {
+      "android": "Android",
+      "ios": "iPhone / iPad",
+      "desktop": "Ordinateur",
+      "tablet": "Tablette"
+    },
+    "model": "Modèle",
+    "os_name": "Système",
+    "os_version": "Version du système",
+    "browser": "Navigateur",
+    "confirm_delete": "Supprimer cet appareil ?"
+  },
+  "profile": {
+    "member_since": "Membre depuis {{date}}",
+    "campaigns_published": "Campagnes publiées",
+    "tests_completed": "Tests terminés",
+    "not_found": "Ce profil n'existe pas."
+  },
+  "validation": {
+    "invalid": "Valeur invalide.",
+    "too_small": "Valeur trop courte.",
+    "invalid_format": "Format invalide.",
+    "invalid_value": "Ce champ est obligatoire.",
+    "invalid_type": "Ce champ est obligatoire.",
+    "custom": "Les mots de passe ne correspondent pas."
+  }
+}

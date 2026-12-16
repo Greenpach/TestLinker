@@ -1,0 +1,152 @@
+import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react'
+import { forwardRef, useId } from 'react'
+
+export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`rounded-2xl border border-slate-200 bg-white p-6 shadow-sm ${className}`}>{children}</div>
+}
+
+export function Alert({ kind = 'error', children }: { kind?: 'error' | 'success' | 'info'; children: ReactNode }) {
+  const styles = {
+    error: 'border-red-200 bg-red-50 text-red-800',
+    success: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    info: 'border-sky-200 bg-sky-50 text-sky-800',
+  }[kind]
+  return (
+    <div role={kind === 'error' ? 'alert' : 'status'} className={`rounded-lg border px-4 py-3 text-sm ${styles}`}>
+      {children}
+    </div>
+  )
+}
+
+export function Button({
+  variant = 'primary',
+  className = '',
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'danger' }) {
+  const styles = {
+    primary: 'bg-brand-700 text-white hover:bg-brand-800',
+    secondary: 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50',
+    danger: 'bg-red-600 text-white hover:bg-red-700',
+  }[variant]
+  return (
+    <button
+      className={`inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 disabled:opacity-50 ${styles} ${className}`}
+      {...props}
+    />
+  )
+}
+
+interface FieldProps {
+  label: string
+  error?: string
+  help?: string
+}
+
+const inputClass =
+  'mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600 aria-[invalid=true]:border-red-500'
+
+function FieldWrapper({ id, label, error, help, children }: FieldProps & { id: string; children: ReactNode }) {
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-medium text-slate-700">
+        {label}
+      </label>
+      {children}
+      {help && !error && (
+        <p id={`${id}-help`} className="mt-1 text-xs text-slate-500">
+          {help}
+        </p>
+      )}
+      {error && (
+        <p id={`${id}-error`} className="mt-1 text-xs text-red-600">
+          {error}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function describedBy(id: string, error?: string, help?: string) {
+  return error ? `${id}-error` : help ? `${id}-help` : undefined
+}
+
+export const TextField = forwardRef<HTMLInputElement, FieldProps & InputHTMLAttributes<HTMLInputElement>>(
+  function TextField({ label, error, help, ...props }, ref) {
+    const id = useId()
+    return (
+      <FieldWrapper id={id} label={label} error={error} help={help}>
+        <input
+          ref={ref}
+          id={id}
+          aria-invalid={!!error}
+          aria-describedby={describedBy(id, error, help)}
+          className={inputClass}
+          {...props}
+        />
+      </FieldWrapper>
+    )
+  },
+)
+
+export const TextArea = forwardRef<HTMLTextAreaElement, FieldProps & TextareaHTMLAttributes<HTMLTextAreaElement>>(
+  function TextArea({ label, error, help, ...props }, ref) {
+    const id = useId()
+    return (
+      <FieldWrapper id={id} label={label} error={error} help={help}>
+        <textarea
+          ref={ref}
+          id={id}
+          aria-invalid={!!error}
+          aria-describedby={describedBy(id, error, help)}
+          className={inputClass}
+          rows={4}
+          {...props}
+        />
+      </FieldWrapper>
+    )
+  },
+)
+
+export const SelectField = forwardRef<HTMLSelectElement, FieldProps & SelectHTMLAttributes<HTMLSelectElement>>(
+  function SelectField({ label, error, help, children, ...props }, ref) {
+    const id = useId()
+    return (
+      <FieldWrapper id={id} label={label} error={error} help={help}>
+        <select
+          ref={ref}
+          id={id}
+          aria-invalid={!!error}
+          aria-describedby={describedBy(id, error, help)}
+          className={inputClass}
+          {...props}
+        >
+          {children}
+        </select>
+      </FieldWrapper>
+    )
+  },
+)
+
+export const Checkbox = forwardRef<HTMLInputElement, { label: ReactNode; error?: string } & InputHTMLAttributes<HTMLInputElement>>(
+  function Checkbox({ label, error, ...props }, ref) {
+    const id = useId()
+    return (
+      <div>
+        <div className="flex items-start gap-2">
+          <input
+            ref={ref}
+            id={id}
+            type="checkbox"
+            aria-invalid={!!error}
+            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-700"
+            {...props}
+          />
+          <label htmlFor={id} className="text-sm text-slate-700">
+            {label}
+          </label>
+        </div>
+        {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
+      </div>
+    )
+  },
+)
