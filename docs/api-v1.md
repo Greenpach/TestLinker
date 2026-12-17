@@ -122,7 +122,8 @@ Les opérations sont possibles quand la campagne est `published`, `recruitment_f
 | GET | `/reports` | Rapports du testeur |
 | POST | `/reports/{report}/reply` | `reply?` (≤ 2000). Marque le rapport comme traité ; le testeur est notifié |
 | POST | `/participation/validate` | Participation `completed` → `validated`. Possible aussi une fois la campagne terminée |
-| POST | `/participation/contest` | `reason` obligatoire. `completed` → `disputed` (la résolution des litiges arrive au lot 5) |
+| POST | `/participation/contest` | `reason` obligatoire. `completed` → `disputed` et **ouverture d'un litige** (voir « Récompenses et litiges ») |
+| POST | `/reward/paid` | `note?` (≤ 500, référence du paiement). Récompense `due` → `paid_declared`. Déclaration du développeur : le paiement se fait hors de la plateforme |
 
 **Côté testeur** (sa propre candidature, sinon **404**), préfixe `/me/candidacies/{id}`
 
@@ -133,10 +134,43 @@ Les opérations sont possibles quand la campagne est `published`, `recruitment_f
 | POST | `/participation/complete` | `started` ou `feedback_submitted` → `completed` (déclaré). Ensuite, ni retrait ni annulation de sélection : le développeur valide ou conteste |
 | GET | `/reports` | Mes rapports, avec la réponse du développeur |
 | POST | `/reports` | `type` (`bug`, `suggestion`, `experience`), `description` (≤ 5000), `features_tested?`, `steps?`, `expected?`, `actual?`, `suggestions?`. Possible de `started` à `completed`. **201** (30/min) |
+| POST | `/reward/received` | Récompense `paid_declared` → `received` (confirmation définitive du testeur) |
+| POST | `/reward/contest` | `reason` obligatoire. `paid_declared` → `contested` et ouverture d'un litige |
 
 Les sept indicateurs de la campagne (`owner.stats`) restent séparés : candidatures, liste d'attente, sélectionnés, ajoutés en console (déclaratif), liens transmis, tests commencés (déclaratif) et tests terminés. Une participation abandonnée ne compte plus.
 
 Notifications : ajout en console, lien envoyé ou renvoyé, participation validée ou contestée, réponse à un rapport (testeur) ; début, nouveau rapport et fin déclarés (développeur, e-mail pour la fin seulement).
+
+## Récompenses et litiges (lot 5)
+
+La participation renvoyée au testeur et au développeur contient `reward` (ou `null`) et `dispute` (le litige le plus récent, ou `null`).
+
+**Cycle d'une récompense :** `announced` (lien envoyé, si la campagne propose une récompense) → `due` (participation validée) → `paid_declared` (déclaré par le développeur) → `received` (confirmé par le testeur) ou `contested` (litige). Un abandon ou une participation non validée la rend `cancelled`. **« Payé » n'est jamais automatique.**
+
+**Litiges :** ouverts automatiquement par une contestation de participation (développeur) ou de réception de récompense (testeur). Un seul litige ouvert à la fois par sujet.
+
+| Méthode | Route | Description |
+|---|---|---|
+| POST | `/disputes/{id}/respond` | L'autre partie donne sa version : `response` (≤ 2000), modifiable tant que le litige est ouvert |
+| POST | `/disputes/{id}/withdraw` | L'auteur retire le litige ; l'autre partie obtient gain de cause |
+
+Effets d'une décision : participation contestée → raison au testeur = `validated` et récompense due ; raison au développeur = `rejected` (non validée) et récompense annulée. Récompense contestée → raison au testeur = de nouveau `due` (paiement à refaire) ; raison au développeur = `received`. Les deux parties sont notifiées.
+
+## Messagerie, blocage, signalements (lot 5)
+
+Messagerie (Q9) : uniquement entre le développeur d'une campagne et l'un de ses candidats, **une conversation par candidature**. Pour toute autre personne : **404**.
+
+| Méthode | Route | Description |
+|---|---|---|
+| POST | `/conversations` | `candidate_id`. Ouvre ou retrouve la conversation (candidat ou propriétaire de la campagne) |
+| GET | `/me/conversations` | Mes conversations, 20 par page, avec `unread_count`, `blocked` et le dernier message |
+| GET | `/me/conversations/unread-count` | Nombre de conversations avec des messages non lus |
+| GET | `/conversations/{id}` | La conversation et ses 50 derniers messages (`messages`, `meta.has_more`) ; `before={id}` pour les plus anciens. L'ouverture marque la conversation comme lue |
+| POST | `/conversations/{id}/messages` | `body` (texte, ≤ 2000). **201**. Refusé (**422**) si l'un des deux a bloqué l'autre (20/min). Une notification seulement si le destinataire n'avait rien de non lu |
+| GET | `/me/blocks` | Membres que j'ai bloqués |
+| POST | `/me/blocks` | `username`. **201** (ou 200 si déjà bloqué). Le membre bloqué n'est pas prévenu |
+| DELETE | `/me/blocks/{username}` | Débloque |
+| POST | `/reports` | `type` (`user`, `campaign`, `message`), `id` (pseudo ou identifiant), `reason` (`spam`, `scam`, `abuse`, `inappropriate`, `other`), `details?`. **201** (200 si déjà signalé et encore ouvert). Un message ne peut être signalé que par son destinataire. Traitement par les modérateurs au lot 7 |
 
 ## Modération (permission `campaigns.moderate`)
 
@@ -150,6 +184,15 @@ Notifications : ajout en console, lien envoyé ou renvoyé, participation valid�
 
 Chaque décision est inscrite dans l'historique des statuts et notifiée au développeur (notification interne et e-mail).
 
+**Litiges (permission `disputes.handle`)**
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/moderation/disputes?status=open\|resolved\|withdrawn` | File des litiges (ouverts : les plus anciens d'abord) |
+| GET | `/moderation/disputes/{id}` | Détail : les deux versions, la participation, la récompense et les rapports du testeur |
+| POST | `/moderation/disputes/{id}/resolve` | `outcome` (`in_favor_of_opener` ou `in_favor_of_respondent`), `resolution` obligatoire, envoyé aux deux parties. Refusé si le modérateur est partie au litige |
+| GET | `/moderation/disputes/{id}/testing-email` | E-mail de test du testeur, sur un litige uniquement ; chaque affichage est journalisé (`sensitive_accesses`) |
+
 ## Notifications (membre connecté)
 
 | Méthode | Route | Description |
@@ -162,7 +205,7 @@ Chaque décision est inscrite dans l'historique des statuts et notifiée au dév
 
 | Méthode | Route | Description |
 |---|---|---|
-| GET | `/profiles/{username}` | Profil public : `username`, `avatar_url`, `bio`, `country_code` (si le membre l'autorise), `member_since`, `stats`. **Jamais d'adresse e-mail.** 404 si le compte est banni |
+| GET | `/profiles/{username}` | Profil public : `username`, `avatar_url`, `bio`, `country_code` (si le membre l'autorise), `member_since`, `stats` (`campaigns_published`, `tests_completed`, `rewards_confirmed`) et `reputation` (`score` sur 100, `counts`, `points` : le détail du calcul). **Jamais d'adresse e-mail.** 404 si le compte est banni |
 | GET | `/categories` | Catégories, traduites selon `Accept-Language` |
 | GET | `/campaigns` | Catalogue, 12 par page. Filtres : `q`, `platform`, `category` (slug), `country`, `reward` (`with` ou `without`), `open=1`, `sort` (`recent` ou `oldest`), `page` |
 | GET | `/campaigns/{id}` | Détail d'une campagne publique (ou de la sienne, ou pour un modérateur). Sinon **404** |

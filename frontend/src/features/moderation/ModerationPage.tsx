@@ -7,8 +7,9 @@ import { ApiError, http } from '../../lib/api'
 import { formatDate } from '../../lib/format'
 import type { Campaign, Paginated } from '../../lib/types'
 import CampaignDetails from '../catalog/CampaignDetails'
+import DisputesQueue from '../rewards/DisputesQueue'
 
-type Tab = 'pending_moderation' | 'suspended'
+type Tab = 'pending_moderation' | 'suspended' | 'disputes'
 type Decision = 'approve' | 'request-changes' | 'suspend' | 'reinstate'
 
 export default function ModerationPage() {
@@ -18,13 +19,14 @@ export default function ModerationPage() {
   const list = useQuery({
     queryKey: ['moderation', tab],
     queryFn: () => http.get<Paginated<Campaign>>(`/moderation/campaigns?status=${tab}`),
+    enabled: tab !== 'disputes',
   })
 
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold">{t('moderation.title')}</h1>
       <div role="tablist" className="flex gap-2">
-        {(['pending_moderation', 'suspended'] as const).map((key) => (
+        {(['pending_moderation', 'suspended', 'disputes'] as const).map((key) => (
           <button
             key={key}
             role="tab"
@@ -32,17 +34,23 @@ export default function ModerationPage() {
             onClick={() => { setTab(key); setDone(null) }}
             className={`rounded-lg px-3 py-2 text-sm font-medium ${tab === key ? 'bg-brand-50 text-brand-800' : 'text-slate-700 hover:bg-slate-100'}`}
           >
-            {key === 'pending_moderation' ? t('moderation.pending') : t('moderation.suspended')}
+            {t(`moderation.tabs.${key}`)}
           </button>
         ))}
       </div>
-      {done && <Alert kind="success">{t('moderation.done')} — {done}</Alert>}
-      {list.isLoading && <Spinner label={t('common.loading')} />}
-      {list.isError && <Alert>{t('errors.generic')}</Alert>}
-      {list.data?.data.length === 0 && <Card><p className="text-sm text-slate-600">{t('moderation.empty')}</p></Card>}
-      <div className="space-y-4">
-        {list.data?.data.map((c) => <ModerationItem key={c.id} campaign={c} onDone={() => setDone(c.title)} />)}
-      </div>
+      {tab === 'disputes' ? (
+        <DisputesQueue />
+      ) : (
+        <>
+          {done && <Alert kind="success">{t('moderation.done')} — {done}</Alert>}
+          {list.isLoading && <Spinner label={t('common.loading')} />}
+          {list.isError && <Alert>{t('errors.generic')}</Alert>}
+          {list.data?.data.length === 0 && <Card><p className="text-sm text-slate-600">{t('moderation.empty')}</p></Card>}
+          <div className="space-y-4">
+            {list.data?.data.map((c) => <ModerationItem key={c.id} campaign={c} onDone={() => setDone(c.title)} />)}
+          </div>
+        </>
+      )}
     </div>
   )
 }

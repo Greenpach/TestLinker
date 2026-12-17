@@ -4,6 +4,7 @@ import { Alert, AppIcon, Badge, Card, Spinner, StatusBadge } from '../../compone
 import { formatDate } from '../../lib/format'
 import { useMe } from '../auth/useAuth'
 import { SuspendBox } from '../moderation/ModerationPage'
+import ReportButton from '../messages/ReportButton'
 import ApplyBox from '../recruitment/ApplyBox'
 import { CampaignStats } from './CampaignCard'
 import CampaignDetails from './CampaignDetails'
@@ -61,6 +62,7 @@ export default function CampaignPage() {
           <CampaignStats stats={campaign.stats} capacity={campaign.capacity} />
           <p className="text-xs text-slate-500">{t('catalog.declarative_help')}</p>
           {campaign.published_at && <p className="text-xs text-slate-500">{t('catalog.published_on', { date: formatDate(campaign.published_at, locale) })}</p>}
+          {me && !campaign.is_mine && <ReportButton type="campaign" id={String(campaign.id)} small />}
         </Card>
         {me?.can_moderate && ['published', 'recruitment_full', 'in_progress'].includes(campaign.status) && <SuspendBox campaign={campaign} />}
       </aside>

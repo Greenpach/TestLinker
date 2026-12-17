@@ -30,7 +30,15 @@ export interface PublicProfile {
   bio: string | null
   country_code: string | null
   member_since: string
-  stats: { campaigns_published: number; tests_completed: number }
+  stats: { campaigns_published: number; tests_completed: number; rewards_confirmed: number }
+  reputation: Reputation
+}
+
+/** Note de réputation calculée par une formule publique (Q16) : le détail est affiché. */
+export interface Reputation {
+  score: number
+  counts: { tests_validated: number; tests_with_reports: number; months: number; abandons: number; disputes_lost: number }
+  points: { base: number; tests_validated: number; tests_with_reports: number; months: number; abandons: number; disputes_lost: number }
 }
 
 export type Platform = 'android' | 'ios' | 'web'
@@ -132,7 +140,16 @@ export interface Paginated<T> {
 
 export interface AppNotification {
   id: string
-  data: { kind: string; campaign_id?: number; campaign_title?: string; candidate_id?: number; reason?: string | null }
+  data: {
+    kind: string
+    campaign_id?: number
+    campaign_title?: string
+    candidate_id?: number
+    reason?: string | null
+    conversation_id?: number
+    username?: string | null
+    for_tester?: boolean
+  }
   read: boolean
   created_at: string
 }
@@ -191,7 +208,7 @@ export interface Candidate {
   participation: Participation | null
 }
 
-export type ParticipationStatus = 'not_started' | 'started' | 'feedback_submitted' | 'completed' | 'validated' | 'disputed' | 'abandoned'
+export type ParticipationStatus = 'not_started' | 'started' | 'feedback_submitted' | 'completed' | 'validated' | 'disputed' | 'abandoned' | 'rejected'
 
 export interface Participation {
   status: ParticipationStatus
@@ -202,6 +219,86 @@ export interface Participation {
   abandoned_at: string | null
   reason: string | null
   reports_count: number
+  reward?: RewardRecord | null
+  dispute?: DisputeSummary | null
+}
+
+export type RewardStatus = 'announced' | 'due' | 'paid_declared' | 'received' | 'contested' | 'cancelled'
+
+/** Récompense d'un testeur : la plateforme enregistre seulement les déclarations des deux parties. */
+export interface RewardRecord {
+  status: RewardStatus
+  amount: string
+  currency: string
+  due_at: string | null
+  paid_declared_at: string | null
+  payment_note: string | null
+  received_at: string | null
+  contested_at: string | null
+  cancelled_at: string | null
+  reason: string | null
+}
+
+export type DisputeStatus = 'open' | 'resolved' | 'withdrawn'
+export type DisputeOutcome = 'in_favor_of_opener' | 'in_favor_of_respondent' | 'withdrawn'
+
+/** Un litige vu par l'une des deux parties. */
+export interface DisputeSummary {
+  id: number
+  kind: 'participation' | 'reward'
+  status: DisputeStatus
+  outcome: DisputeOutcome | null
+  reason: string
+  response: string | null
+  resolution: string | null
+  opened_at: string
+  responded_at: string | null
+  resolved_at: string | null
+  opened_by_me: boolean
+  can_respond: boolean
+  can_withdraw: boolean
+}
+
+/** Un litige vu par un modérateur. */
+export interface ModerationDispute {
+  id: number
+  kind: 'participation' | 'reward'
+  status: DisputeStatus
+  outcome: DisputeOutcome | null
+  opened_by: 'tester' | 'developer'
+  reason: string
+  response: string | null
+  resolution: string | null
+  opened_at: string
+  responded_at: string | null
+  resolved_at: string | null
+  resolved_by: string | null
+  campaign: { id: number; title: string }
+  tester: { username: string | null }
+  developer: { username: string | null }
+  participation: Participation
+  reward: RewardRecord | null
+  reports?: TestReport[]
+}
+
+export interface Conversation {
+  id: number
+  my_role: 'tester' | 'developer'
+  candidate_id: number
+  candidate_status: CandidateStatus
+  campaign: { id: number; title: string }
+  other: { username: string | null; avatar_url: string | null }
+  blocked: boolean
+  last_message: { excerpt: string; mine: boolean; sent_at: string } | null
+  unread_count: number
+  last_message_at: string | null
+}
+
+export interface ChatMessage {
+  id: number
+  body: string
+  mine: boolean
+  sent_at: string
 }
 
 /** Lien de test : visible du seul testeur concerné et du développeur. */

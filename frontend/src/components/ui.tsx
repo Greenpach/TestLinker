@@ -174,6 +174,16 @@ const statusStyles: Record<string, string> = {
   participation_validated: 'bg-emerald-100 text-emerald-800',
   participation_disputed: 'bg-red-100 text-red-800',
   participation_abandoned: 'bg-slate-100 text-slate-500',
+  participation_rejected: 'bg-red-100 text-red-800',
+  reward_announced: 'bg-slate-100 text-slate-700',
+  reward_due: 'bg-amber-100 text-amber-800',
+  reward_paid_declared: 'bg-sky-100 text-sky-800',
+  reward_received: 'bg-emerald-100 text-emerald-800',
+  reward_contested: 'bg-red-100 text-red-800',
+  reward_cancelled: 'bg-slate-100 text-slate-500',
+  dispute_open: 'bg-red-100 text-red-800',
+  dispute_resolved: 'bg-emerald-100 text-emerald-800',
+  dispute_withdrawn: 'bg-slate-100 text-slate-500',
 }
 
 export function Badge({ children, tone = 'bg-slate-100 text-slate-700' }: { children: ReactNode; tone?: string }) {

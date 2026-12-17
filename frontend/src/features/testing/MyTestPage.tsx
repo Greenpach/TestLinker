@@ -4,10 +4,13 @@ import { Link, useParams } from 'react-router'
 import { Alert, AppIcon, Button, Card, SelectField, Spinner, StatusBadge, TextArea, TextField } from '../../components/ui'
 import { formatDate } from '../../lib/format'
 import type { Candidacy, ReportType } from '../../lib/types'
+import MessageButton from '../messages/MessageButton'
 import { apiErrorMessage } from '../recruitment/errors'
+import DisputeBox from '../rewards/DisputeBox'
+import RewardBox from '../rewards/RewardBox'
 import { ANDROID_TEST_DAYS, androidCounter, testerActions } from './participation'
 import ReportList from './ReportList'
-import { type ReportInput, useDeclare, useMyCandidacy, useMyReports, useMyTestLink, useSubmitReport } from './queries'
+import { type ReportInput, useDeclare, useMyCandidacy, useMyReports, useMyTestLink, useRewardDecision, useSubmitReport } from './queries'
 
 /** Espace du testeur pour une campagne (§6.4, §6.5) : lien privé, début et fin déclarés, rapports. */
 export default function MyTestPage() {
@@ -28,6 +31,7 @@ function TestSpace({ candidacy }: { candidacy: Candidacy }) {
   const actions = testerActions(participation?.status)
   const reports = useMyReports(candidacy.id, (participation?.reports_count ?? 0) > 0)
   const declare = useDeclare(candidacy.id)
+  const rewardDecision = useRewardDecision(candidacy.id)
   const [error, setError] = useState<string | null>(null)
   const [reportOpen, setReportOpen] = useState(false)
   const counter = androidCounter(candidacy.campaign.platforms, participation?.started_at)
@@ -52,6 +56,7 @@ function TestSpace({ candidacy }: { candidacy: Candidacy }) {
           <p className="text-sm text-slate-600">{candidacy.campaign.application.name}</p>
         </div>
         {participation && <StatusBadge status={`participation_${participation.status}`} label={t(`participation_status.${participation.status}`)} />}
+        <MessageButton candidateId={candidacy.id} />
       </header>
       {error && <Alert>{error}</Alert>}
 
@@ -89,8 +94,18 @@ function TestSpace({ candidacy }: { candidacy: Candidacy }) {
         <Card className="space-y-3">
           <h2 className="text-lg font-semibold">{t('testing.my_participation')}</h2>
           <p className="text-sm text-slate-700">{t(`testing.explain.${participation.status}`)}</p>
-          {participation.reason && participation.status === 'disputed' && (
+          {participation.reason && (participation.status === 'disputed' || participation.status === 'rejected') && (
             <p className="whitespace-pre-line text-sm text-slate-600"><strong>{t('recruitment.reason')} :</strong> {participation.reason}</p>
+          )}
+          {participation.dispute && <DisputeBox dispute={participation.dispute} />}
+          {participation.reward && (
+            <RewardBox
+              role="tester"
+              reward={participation.reward}
+              busy={rewardDecision.isPending}
+              onConfirm={() => rewardDecision.mutateAsync({ action: 'received' })}
+              onContest={(reason) => rewardDecision.mutateAsync({ action: 'contest', reason })}
+            />
           )}
           {counter && (
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm">

@@ -37,7 +37,7 @@ export function useRevealTestingEmail(campaignId: number) {
   })
 }
 
-export type OwnerAction = 'console-added' | 'test-link' | 'participation/validate' | 'participation/contest'
+export type OwnerAction = 'console-added' | 'test-link' | 'participation/validate' | 'participation/contest' | 'reward/paid'
 
 export function useOwnerTestingAction(campaignId: number) {
   const invalidate = useInvalidateOwner(campaignId)
@@ -123,6 +123,16 @@ export function useSubmitReport(id: number) {
   const invalidate = useInvalidateTester(id)
   return useMutation({
     mutationFn: async (input: ReportInput) => (await http.post<{ data: TestReport }>(`/me/candidacies/${id}/reports`, input)).data,
+    onSettled: () => invalidate(),
+  })
+}
+
+/** Réception de la récompense confirmée ou contestée (la contestation ouvre un litige). */
+export function useRewardDecision(id: number) {
+  const invalidate = useInvalidateTester(id)
+  return useMutation({
+    mutationFn: async ({ action, reason }: { action: 'received' | 'contest'; reason?: string }) =>
+      (await http.post<{ data: Candidacy }>(`/me/candidacies/${id}/reward/${action}`, reason ? { reason } : {})).data,
     onSettled: () => invalidate(),
   })
 }
