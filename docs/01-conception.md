@@ -351,7 +351,7 @@ Chaque lot se termine par des tests automatiques qui passent, une démo que vous
 | Q8 | Quota gratuit (2 campagnes actives) | Comptent : `pending_moderation`, `published`, `recruitment_full`, `in_progress` |
 | Q9 | Messagerie V1 | Uniquement entre un développeur et les candidats de ses campagnes |
 | Q10 | Prestataire de paiement | Interface `PaymentGateway` générique. Lot 6 : **CinetPay** proposé (mobile money et carte, XOF), voir §6.7 (à confirmer à l'ouverture du compte marchand) |
-| Q11 | Conservation des données | 24 mois après la fin de la campagne, puis anonymisation (tâche planifiée) |
+| Q11 | Conservation des données | 24 mois après la fin de la campagne, puis anonymisation (tâche planifiée). **Codé au lot 8** : commande `privacy:anonymize`, chaque nuit, voir `docs/exploitation.md` |
 | Q12 | Fichiers | Images ≤ 2 Mo (png, jpg, webp) ; pièces jointes ≤ 10 Mo, 5 au maximum par rapport |
 | Q13 | PHP local | WAMP avec PHP ≥ 8.3 : compatible avec Laravel 13 |
 | Q14 | Hébergement | **Serveur Hetzner + Cloudflare.** Voir 9.1 ci-dessous |
@@ -371,7 +371,7 @@ Vous avez un serveur chez **Hetzner**. Cloudflare ne peut pas exécuter PHP ni L
 | Fichiers (icônes, pièces jointes) | Stockage compatible S3 : **Hetzner Object Storage** ou **Cloudflare R2** (au choix, lot 2) |
 | DNS, HTTPS, pare-feu, cache | **Cloudflare** (proxy activé sur `app` et `api`) |
 
-Points à prévoir au déploiement (lot 8, guide détaillé fourni) :
+Points à prévoir au déploiement (lot 8, guide détaillé : [`deploiement.md`](deploiement.md)) :
 - **IP réelle des visiteurs :** Laravel doit faire confiance aux adresses de Cloudflare (`TRUSTED_PROXIES`), sinon la limitation des tentatives de connexion ne fonctionne pas correctement.
 - **Pare-feu Hetzner :** n'ouvrir les ports 80 et 443 qu'aux adresses de Cloudflare, et le SSH qu'à vos adresses.
 - **Cookies de session :** `SESSION_DOMAIN=.<domaine>`, `SESSION_SECURE_COOKIE=true`, `SANCTUM_STATEFUL_DOMAINS=app.<domaine>`.

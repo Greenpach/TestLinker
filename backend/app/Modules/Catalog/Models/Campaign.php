@@ -51,6 +51,7 @@ class Campaign extends Model
             'published_at' => 'datetime',
             'closed_at' => 'datetime',
             'completed_at' => 'datetime',
+            'anonymized_at' => 'datetime',
         ];
     }
 

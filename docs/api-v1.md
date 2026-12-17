@@ -1,4 +1,6 @@
-# API v1 — routes disponibles (lots 1 à 7)
+# API v1 — routes disponibles (lots 1 à 8)
+
+> Format OpenAPI, généré depuis le code : [`openapi.json`](openapi.json) (`php artisan scramble:export --path=../docs/openapi.json`).
 
 Préfixe : `/api/v1`. Réponses en JSON. Langue des messages : en-tête `Accept-Language` (`fr` par défaut, ou `en`).
 
@@ -16,7 +18,7 @@ Préfixe : `/api/v1`. Réponses en JSON. Langue des messages : en-tête `Accept-
 | `404` | La ressource n'existe pas **ou** appartient à un autre membre (pour ne pas révéler son existence) |
 | `419` | Jeton CSRF expiré |
 | `422` | Erreurs de validation, dans `errors.<champ>[]` |
-| `429` | Trop de tentatives |
+| `429` | Trop de tentatives (en-tête `Retry-After`). L'API accepte 120 requêtes par minute et par membre, ou par adresse IP pour un visiteur (`API_RATE_LIMIT`) |
 
 ## Authentification
 

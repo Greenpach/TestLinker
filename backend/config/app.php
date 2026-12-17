@@ -92,6 +92,9 @@ return [
 
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
 
+    // Requêtes par minute et par membre (ou par IP pour un visiteur) sur l'API (lot 8).
+    'api_rate_limit' => (int) env('API_RATE_LIMIT', 120),
+
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),

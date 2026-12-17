@@ -5,6 +5,10 @@
 - Cahier des charges : référence fonctionnelle du projet.
 - Conception et décisions validées : [`docs/01-conception.md`](docs/01-conception.md)
 - Routes de l'API : [`docs/api-v1.md`](docs/api-v1.md)
+- Mise en ligne (Hetzner + Cloudflare) : [`docs/deploiement.md`](docs/deploiement.md), exploitation : [`docs/exploitation.md`](docs/exploitation.md)
+- Sécurité : [`docs/securite.md`](docs/securite.md), tests de charge : [`docs/tests-de-charge.md`](docs/tests-de-charge.md)
+- Guides : [utilisation](docs/guide-utilisateur.md), [administration et modération](docs/guide-administration.md)
+- Liste des livrables : [`docs/livrables.md`](docs/livrables.md)
 
 ## Organisation du dépôt
 
@@ -14,6 +18,8 @@
 | `frontend/` | Application PWA : React + TypeScript + Vite + Tailwind |
 | `docs/` | Conception, API, guides |
 | `.github/workflows/` | Tests automatiques lancés à chaque envoi sur GitHub |
+| `deploy/` | Fichiers du serveur de production (Nginx, worker, cron, sauvegarde, pare-feu) |
+| `loadtest/` | Script de tests de charge (k6) |
 
 ## État d'avancement
 
@@ -26,7 +32,7 @@
 | 5 | Récompenses déclaratives et litiges, messagerie, blocage, signalements, réputation | ✅ |
 | 6 | Offres, abonnement Premium, paiement (CinetPay ou prestataire simulé), quotas. **Paiement désactivé pour le moment : tout est gratuit** | ✅ |
 | 7 | Administration : tableau de bord, membres et sanctions, signalements, équipe de modération, offres, journal d'audit | ✅ |
-| 8 | Stabilisation et mise en ligne | à faire |
+| 8 | Stabilisation : tests de sécurité, anonymisation après 24 mois, tests de charge, guides de mise en ligne, d'exploitation et d'utilisation | ✅ |
 
 ---
 
@@ -171,6 +177,12 @@ Pour la mise en ligne avec CinetPay, voir `docs/01-conception.md` §6.7.
 ```bash
 php artisan admin:grant adresse@exemple.com
 ```
+
+### Essayer le lot 8
+
+1. Lancez les tests de sécurité : `cd backend` puis `php artisan test --filter=SecurityTest`.
+2. Anonymisation des anciennes campagnes (décision Q11) : `php artisan privacy:anonymize`. Elle tourne seule chaque nuit avec `php artisan schedule:work` (local) ou le cron (serveur), et ne touche que les campagnes terminées depuis plus de 24 mois.
+3. Pour la mise en ligne, suivez [`docs/deploiement.md`](docs/deploiement.md) pas à pas.
 
 ### Où voir les e-mails en développement ?
 
