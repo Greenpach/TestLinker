@@ -1,4 +1,4 @@
-# API v1 — routes disponibles (lots 1 à 3)
+# API v1 — routes disponibles (lots 1 à 4)
 
 Préfixe : `/api/v1`. Réponses en JSON. Langue des messages : en-tête `Accept-Language` (`fr` par défaut, ou `en`).
 
@@ -59,12 +59,12 @@ Préfixe : `/api/v1`. Réponses en JSON. Langue des messages : en-tête `Accept-
 ## Campagnes (propriétaire)
 
 Statuts : `draft` → `pending_moderation` → `published` ⇄ `recruitment_full` → `in_progress` → `completed` → `archived`, plus `suspended` (décision de modération).
-Seul un brouillon est modifiable.
+Un brouillon est modifiable. Une campagne `published` ou `recruitment_full` l'est aussi, mais l'enregistrement la renvoie en `pending_moderation` (motif `edited` dans l'historique) : elle quitte le catalogue pendant la relecture, et les tests déjà lancés continuent. Une fois approuvée, elle redevient `recruitment_full` si toutes les places sont prises.
 
 | Méthode | Route | Description |
 |---|---|---|
 | POST | `/campaigns` | Crée un brouillon. Champs : `application_id`, `title` (≤ 120), `short_description` (≤ 280), `instructions?`, `version_to_test?`, `capacity` (1 à 500), `duration_days` (1 à 365), `apply_deadline?`, `target_countries[]?` (vide = tous les pays), `target_devices[]?`, `waitlist_enabled`, `inactivity_reminder_days` (1 à 60, 7 par défaut), `platforms[]` (voir ci-dessous), `reward_enabled` et, si activée, `reward_amount`, `reward_currency` (EUR, USD, GBP, XOF), `reward_conditions`, `reward_payment_method`, `reward_payment_delay_days`. **201** (30/min) |
-| PUT | `/campaigns/{id}` | Mêmes champs sauf `application_id`. **422** si la campagne n'est plus un brouillon |
+| PUT | `/campaigns/{id}` | Mêmes champs sauf `application_id`. Brouillon : reste un brouillon. Publiée ou complète : repasse en modération. **422** dans les autres statuts, ou si `capacity` est inférieure au nombre de sélectionnés actifs |
 | POST | `/campaigns/{id}/publish` | `compliance_accepted: true`. Exige un e-mail vérifié. Offre gratuite : 2 campagnes actives au plus. Passe en `pending_moderation` |
 | POST | `/campaigns/{id}/withdraw` | Retire de la modération (retour en brouillon) |
 | POST | `/campaigns/{id}/close` | Ferme le recrutement (`in_progress`) |
@@ -75,7 +75,7 @@ Chaque élément de `platforms[]` : `platform` (doit être déclarée par l'appl
 
 Le détail d'une campagne (`GET /campaigns/{id}`) contient `my_candidacy` : `{ id, status }` de la candidature du membre connecté, sinon `null`.
 
-**Le lien privé de test n'est jamais saisi dans la campagne** : il sera transmis à chaque testeur sélectionné (lot 4).
+**Le lien privé de test n'est jamais saisi dans la campagne** : il est transmis à chaque testeur sélectionné (lot 4).
 
 ## Candidatures (lot 3)
 
@@ -88,14 +88,15 @@ Chaque opération verrouille la campagne en base (`SELECT … FOR UPDATE`) : deu
 | Méthode | Route | Description |
 |---|---|---|
 | POST | `/campaigns/{id}/candidacies` | `testing_email` (chiffré en base), `consent: true`, `device_id?` (un de ses appareils). E-mail du compte vérifié obligatoire. Refusé (**422**, `errors.candidacy`) : sa propre campagne, recrutement fermé ou date limite passée, pays non ciblé, candidature déjà envoyée. **404** si la campagne n'est pas publique. Statut `pending`, ou `waitlisted` si toutes les places sont prises. **201** (30/min) |
-| GET | `/me/candidacies` | Mes candidatures, 20 par page, avec mon e-mail de test, ma position et le dernier motif |
+| GET | `/me/candidacies` | Mes candidatures, 20 par page, avec mon e-mail de test, ma position, le dernier motif, `has_test_link`, `participation` et `campaign.platforms` (le lien lui-même n'y figure pas) |
+| GET | `/me/candidacies/{id}` | Une de mes candidatures (même format) |
 | POST | `/me/candidacies/{id}/withdraw` | Retire ma candidature (sauf si refusée, déjà retirée, ou campagne terminée). Si j'étais sélectionné, la place est libérée et le développeur est prévenu. Pas de nouvelle candidature possible ensuite |
 
 **Côté propriétaire de la campagne** (sinon **404**)
 
 | Méthode | Route | Description |
 |---|---|---|
-| GET | `/campaigns/{id}/candidates?status=` | Candidats par ordre d'arrivée, 50 par page. `status` : un statut, ou `active`. `meta.capacity` et `meta.active`. **L'e-mail de test n'est pas renvoyé** (affichage journalisé au lot 4) |
+| GET | `/campaigns/{id}/candidates?status=` | Candidats par ordre d'arrivée, 50 par page. `status` : un statut, ou `active`. `meta.capacity` et `meta.active`. Chaque candidat contient `console_added_at`, `link` (`sent_at`, `viewed_at`) et `participation`. **Ni l'e-mail de test ni le lien ne sont renvoyés** |
 | POST | `/campaigns/{id}/candidates/{candidate}/select` | Candidature `pending` ou `waitlisted`, campagne `published` ou `recruitment_full`. **409** `{ "code": "capacity_reached" }` si toutes les places sont prises |
 | POST | `/campaigns/{id}/candidates/{candidate}/reject` | Candidature `pending` ou `waitlisted`. `reason?` |
 | POST | `/campaigns/{id}/candidates/{candidate}/deselect` | Annule une sélection. `reason` obligatoire. La place est libérée, sans promotion automatique |
@@ -104,6 +105,38 @@ Chaque opération verrouille la campagne en base (`SELECT … FOR UPDATE`) : deu
 Quand la capacité est atteinte, la campagne passe en `recruitment_full` et toutes les candidatures `pending` passent en `waitlisted`, dans leur ordre d'arrivée. Dès qu'une place se libère, elle repasse en `published`.
 
 Notifications : nouvelle candidature (développeur, interne), décision (candidat, interne et e-mail sans données privées), place libérée (développeur ; e-mail quand c'est le candidat qui s'est retiré).
+
+## Liens de test et participations (lot 4)
+
+Participation : `not_started` → `started` → `feedback_submitted` (premier rapport) → `completed` → `validated` ou `disputed`, et `abandoned` si le testeur se retire ou si sa sélection est annulée après l'envoi du lien (Q4). Le début et la fin sont **déclarés** par le testeur ; rien n'est vérifié auprès de Google ou d'Apple.
+Les opérations sont possibles quand la campagne est `published`, `recruitment_full` ou `in_progress`, ou repassée en modération après avoir été publiée. Une campagne suspendue gèle les tests.
+
+**Côté propriétaire de la campagne** (sinon **404**), préfixe `/campaigns/{id}/candidates/{candidate}`
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/testing-email` | E-mail de test d'un candidat sélectionné (`selected`, `console_added`, `link_sent`), sinon **422**. **Chaque affichage est journalisé** (table `sensitive_accesses` : auteur, date, IP). `Cache-Control: no-store` (30/min) |
+| POST | `/console-added` | Déclare l'ajout dans la console : `selected` → `console_added` |
+| POST | `/test-link` | `test_url` (**https uniquement**, avec un nom d'hôte, sans identifiants ni espaces, 2048 caractères max.), `instructions?` (≤ 5000). Lien et instructions chiffrés en base. `console_added` → `link_sent` et création de la participation. Sur `link_sent`, **renvoi** : l'ancien lien est marqué `superseded_at` et reste dans l'historique. Le testeur est notifié ; **l'e-mail ne contient jamais le lien** (30/min) |
+| GET | `/test-links` | Historique des liens envoyés, le plus récent d'abord, avec `viewed_at` |
+| GET | `/reports` | Rapports du testeur |
+| POST | `/reports/{report}/reply` | `reply?` (≤ 2000). Marque le rapport comme traité ; le testeur est notifié |
+| POST | `/participation/validate` | Participation `completed` → `validated`. Possible aussi une fois la campagne terminée |
+| POST | `/participation/contest` | `reason` obligatoire. `completed` → `disputed` (la résolution des litiges arrive au lot 5) |
+
+**Côté testeur** (sa propre candidature, sinon **404**), préfixe `/me/candidacies/{id}`
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/test-link` | Lien en vigueur et instructions (candidature `link_sent`, campagne ni suspendue ni archivée), sinon **404**. La première ouverture enregistre `viewed_at` (cela ne prouve pas l'installation). `Cache-Control: no-store` (30/min) |
+| POST | `/participation/start` | `not_started` → `started` (déclaré). Démarre le compteur indicatif de 14 jours (Android, affiché par la PWA) |
+| POST | `/participation/complete` | `started` ou `feedback_submitted` → `completed` (déclaré). Ensuite, ni retrait ni annulation de sélection : le développeur valide ou conteste |
+| GET | `/reports` | Mes rapports, avec la réponse du développeur |
+| POST | `/reports` | `type` (`bug`, `suggestion`, `experience`), `description` (≤ 5000), `features_tested?`, `steps?`, `expected?`, `actual?`, `suggestions?`. Possible de `started` à `completed`. **201** (30/min) |
+
+Les sept indicateurs de la campagne (`owner.stats`) restent séparés : candidatures, liste d'attente, sélectionnés, ajoutés en console (déclaratif), liens transmis, tests commencés (déclaratif) et tests terminés. Une participation abandonnée ne compte plus.
+
+Notifications : ajout en console, lien envoyé ou renvoyé, participation validée ou contestée, réponse à un rapport (testeur) ; début, nouveau rapport et fin déclarés (développeur, e-mail pour la fin seulement).
 
 ## Modération (permission `campaigns.moderate`)
 

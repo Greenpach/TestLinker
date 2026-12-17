@@ -7,6 +7,8 @@ use App\Modules\Catalog\Enums\CampaignStatus;
 use App\Modules\Catalog\Models\Campaign;
 use App\Modules\Recruitment\Enums\CandidateStatus;
 use App\Modules\Recruitment\Models\CampaignCandidate;
+use App\Modules\Testing\Enums\ParticipationStatus;
+use App\Modules\Testing\Models\TestParticipation;
 use App\Support\StatusHistory\StatusTransitioner;
 
 /**
@@ -71,6 +73,11 @@ class RecruitmentLedger
         $counts = CampaignCandidate::query()->where('campaign_id', $campaign->id)
             ->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
 
+        // Indicateurs déclaratifs (§2) : une participation abandonnée ne compte plus.
+        $participations = TestParticipation::query()
+            ->whereHas('candidate', fn ($q) => $q->where('campaign_id', $campaign->id))
+            ->where('status', '!=', ParticipationStatus::Abandoned->value);
+
         $campaign->forceFill([
             'applications_count' => (int) $counts->sum(),
             'waitlisted_count' => (int) ($counts[CandidateStatus::Waitlisted->value] ?? 0),
@@ -78,6 +85,8 @@ class RecruitmentLedger
             'console_added_count' => (int) ($counts[CandidateStatus::ConsoleAdded->value] ?? 0)
                 + (int) ($counts[CandidateStatus::LinkSent->value] ?? 0),
             'link_sent_count' => (int) ($counts[CandidateStatus::LinkSent->value] ?? 0),
+            'started_count' => (clone $participations)->whereNotNull('started_at')->count(),
+            'completed_count' => (clone $participations)->whereNotNull('completed_at')->count(),
         ])->save();
 
         return $moved;

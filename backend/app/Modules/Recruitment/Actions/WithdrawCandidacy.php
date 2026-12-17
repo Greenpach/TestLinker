@@ -8,6 +8,7 @@ use App\Modules\Recruitment\Enums\CandidateStatus;
 use App\Modules\Recruitment\Models\CampaignCandidate;
 use App\Modules\Recruitment\Notifications\SpotFreed;
 use App\Modules\Recruitment\Support\RecruitmentLedger;
+use App\Modules\Testing\Support\Participations;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -17,7 +18,10 @@ use Illuminate\Validation\ValidationException;
  */
 class WithdrawCandidacy
 {
-    public function __construct(private readonly RecruitmentLedger $ledger) {}
+    public function __construct(
+        private readonly RecruitmentLedger $ledger,
+        private readonly Participations $participations,
+    ) {}
 
     public function __invoke(CampaignCandidate $candidate, User $user): CampaignCandidate
     {
@@ -30,7 +34,11 @@ class WithdrawCandidacy
                 throw ValidationException::withMessages(['status' => __('validation.invalid_transition')]);
             }
 
+            // Après la fin déclarée du test, le développeur doit d'abord valider ou contester.
+            $this->participations->ensureNotFinished($locked);
+
             $wasActive = $locked->statusEnum()->isActive();
+            $this->participations->abandon($locked, $user, 'withdrawn');
             $locked->forceFill(['withdrawn_at' => now()]);
             $locked = $this->ledger->transition($locked, CandidateStatus::Withdrawn, $user);
             $this->ledger->settle($campaign, $user);

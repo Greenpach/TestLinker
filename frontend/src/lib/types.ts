@@ -132,7 +132,7 @@ export interface Paginated<T> {
 
 export interface AppNotification {
   id: string
-  data: { kind: string; campaign_id?: number; campaign_title?: string; reason?: string | null }
+  data: { kind: string; campaign_id?: number; campaign_title?: string; candidate_id?: number; reason?: string | null }
   read: boolean
   created_at: string
 }
@@ -159,15 +159,21 @@ export interface Candidacy {
   selected_at: string | null
   rejected_at: string | null
   withdrawn_at: string | null
+  console_added_at: string | null
+  /** Un lien de test attend sur la page dédiée (le lien lui-même n'est jamais dans la liste). */
+  has_test_link: boolean
+  link_sent_at: string | null
+  participation: Participation | null
   campaign: {
     id: number
     title: string
     status: CampaignStatus
+    platforms: Platform[]
     application: { name: string; icon_url: string | null }
   }
 }
 
-/** Un candidat, vu par le développeur (sans e-mail de test avant le lot 4). */
+/** Un candidat, vu par le développeur. L'e-mail de test s'affiche à la demande (accès journalisé). */
 export interface Candidate {
   id: number
   status: CandidateStatus
@@ -180,4 +186,46 @@ export interface Candidate {
   selected_at: string | null
   rejected_at: string | null
   withdrawn_at: string | null
+  console_added_at: string | null
+  link: { sent_at: string; viewed_at: string | null } | null
+  participation: Participation | null
+}
+
+export type ParticipationStatus = 'not_started' | 'started' | 'feedback_submitted' | 'completed' | 'validated' | 'disputed' | 'abandoned'
+
+export interface Participation {
+  status: ParticipationStatus
+  started_at: string | null
+  completed_at: string | null
+  validated_at: string | null
+  disputed_at: string | null
+  abandoned_at: string | null
+  reason: string | null
+  reports_count: number
+}
+
+/** Lien de test : visible du seul testeur concerné et du développeur. */
+export interface TestInvitation {
+  id: number
+  test_url: string
+  instructions: string | null
+  sent_at: string
+  viewed_at: string | null
+  superseded_at: string | null
+}
+
+export type ReportType = 'bug' | 'suggestion' | 'experience'
+
+export interface TestReport {
+  id: number
+  type: ReportType
+  features_tested: string | null
+  description: string
+  steps: string | null
+  expected: string | null
+  actual: string | null
+  suggestions: string | null
+  handled_at: string | null
+  developer_reply: string | null
+  created_at: string
 }

@@ -21,4 +21,16 @@ return [
     'recruitment' => [
         'spot_freed' => ['subject' => 'Une place s\'est libérée dans « :title »', 'body' => 'Un testeur sélectionné a retiré sa candidature à « :title ». Vous pouvez choisir un autre candidat dans la liste d\'attente.'],
     ],
+    'testing' => [
+        'console_added' => ['subject' => 'Ajouté dans la console pour « :title »', 'body' => 'Le développeur déclare vous avoir ajouté dans sa console de test pour « :title ». Le lien suivra dans votre espace.'],
+        'link_sent' => ['subject' => 'Votre lien de test pour « :title » est disponible', 'body' => 'Le développeur vous a transmis le lien de test et ses instructions pour « :title ». Pour votre sécurité, le lien n\'est visible que dans votre espace TestLinker.'],
+        'link_resent' => ['subject' => 'Nouveau lien de test pour « :title »', 'body' => 'Le développeur a remplacé votre lien de test pour « :title ». Le nouveau lien est visible dans votre espace TestLinker.'],
+        'validated' => ['subject' => 'Participation validée pour « :title »', 'body' => 'Le développeur a validé votre participation au test de « :title ». Merci !'],
+        'contested' => ['subject' => 'Participation contestée pour « :title »', 'body' => 'Le développeur conteste votre participation au test de « :title ».'],
+        'report_replied' => ['subject' => 'Réponse à votre rapport pour « :title »', 'body' => 'Le développeur a traité votre rapport sur « :title ».'],
+        'dev_started' => ['subject' => 'Un testeur a commencé « :title »', 'body' => ':username déclare avoir commencé le test de « :title ».'],
+        'dev_report_submitted' => ['subject' => 'Nouveau rapport pour « :title »', 'body' => ':username a envoyé un rapport sur « :title ».'],
+        'dev_completed' => ['subject' => 'Un testeur a terminé « :title »', 'body' => ':username déclare avoir terminé le test de « :title ». Validez ou contestez sa participation.'],
+        'action' => 'Voir mon test',
+    ],
 ];

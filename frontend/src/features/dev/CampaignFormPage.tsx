@@ -6,10 +6,13 @@ import { Alert, Badge, Button, Card, Checkbox, SelectField, Spinner, TextArea, T
 import { ApiError } from '../../lib/api'
 import { countryName, countryOptions } from '../../lib/countries'
 import { applyServerErrors } from '../../lib/forms'
-import type { Application, Campaign } from '../../lib/types'
+import type { Application, Campaign, CampaignStatus } from '../../lib/types'
 import { useCampaign } from '../catalog/queries'
 import { BROWSERS, CURRENCIES, type CampaignFormValues, errorField, SYSTEMS, toFormValues, toPayload } from './campaignForm'
 import { useMyApplications, useSaveCampaign } from './queries'
+
+/** Un brouillon reste un brouillon ; une campagne publiée ou complète repasse en modération. */
+const EDITABLE: CampaignStatus[] = ['draft', 'published', 'recruitment_full']
 
 export default function CampaignFormPage() {
   const { id } = useParams()
@@ -20,7 +23,7 @@ export default function CampaignFormPage() {
 
   if (apps.isLoading || (id && campaign.isLoading)) return <Spinner label={t('common.loading')} />
   if (id && (!campaign.data || !campaign.data.is_mine)) return <Alert>{t('errors.not_found')}</Alert>
-  if (campaign.data && campaign.data.status !== 'draft') {
+  if (campaign.data && !EDITABLE.includes(campaign.data.status)) {
     return (
       <div className="space-y-4">
         <Alert kind="info">{t('dev_campaign.not_editable')}</Alert>
@@ -43,6 +46,7 @@ function CampaignForm({ campaign, apps, defaultApp }: { campaign?: Campaign; app
   const locale = i18n.resolvedLanguage ?? 'fr'
   const navigate = useNavigate()
   const save = useSaveCampaign(campaign?.id)
+  const republish = campaign !== undefined && campaign.status !== 'draft'
   const [message, setMessage] = useState<string | null>(null)
   const [country, setCountry] = useState('')
   const countries = useMemo(() => countryOptions(locale), [locale])
@@ -230,7 +234,8 @@ function CampaignForm({ campaign, apps, defaultApp }: { campaign?: Campaign; app
           )}
         </Card>
 
-        <Button type="submit" disabled={formState.isSubmitting}>{t('campaign_form.save_draft')}</Button>
+        {republish && <Alert kind="info">{t('campaign_form.remoderation_warning')}</Alert>}
+        <Button type="submit" disabled={formState.isSubmitting}>{t(republish ? 'campaign_form.save_and_resubmit' : 'campaign_form.save_draft')}</Button>
       </form>
     </div>
   )

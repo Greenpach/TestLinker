@@ -27,3 +27,12 @@ describe('canWithdraw', () => {
     expect(canWithdraw('pending', 'completed')).toBe(false)
   })
 })
+
+describe('après la fin déclarée du test', () => {
+  it('ni annulation de sélection ni retrait', () => {
+    expect(candidateActions('link_sent', 'published', false, 'started')).toEqual(['deselect'])
+    expect(candidateActions('link_sent', 'published', false, 'completed')).toEqual([])
+    expect(canWithdraw('link_sent', 'published', 'started')).toBe(true)
+    expect(canWithdraw('link_sent', 'published', 'validated')).toBe(false)
+  })
+})

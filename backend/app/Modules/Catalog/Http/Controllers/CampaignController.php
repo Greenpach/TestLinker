@@ -4,6 +4,7 @@ namespace App\Modules\Catalog\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Catalog\Actions\ChangeCampaignStatus;
+use App\Modules\Catalog\Actions\EditCampaign;
 use App\Modules\Catalog\Actions\SaveCampaign;
 use App\Modules\Catalog\Actions\SubmitCampaign;
 use App\Modules\Catalog\Enums\CampaignStatus;
@@ -99,16 +100,17 @@ class CampaignController extends Controller
         return (new CampaignResource($campaign))->response()->setStatusCode(201);
     }
 
-    public function update(CampaignRequest $request, Campaign $campaign, SaveCampaign $save): CampaignResource
+    /** Brouillon : reste un brouillon. Campagne publiée ou complète : repasse en modération. */
+    public function update(CampaignRequest $request, Campaign $campaign, EditCampaign $edit): CampaignResource
     {
         Gate::authorize('manage', $campaign);
         if (! $campaign->statusEnum()->isEditable()) {
             throw ValidationException::withMessages(['campaign' => __('validation.campaign_not_editable')]);
         }
 
-        $campaign = $save($campaign->application, $campaign, $request->campaignData(), $request->validated('platforms'), $request->validated('target_countries'));
+        $edit($campaign, $request->user(), $request->campaignData(), $request->validated('platforms'), $request->validated('target_countries'));
 
-        return new CampaignResource($campaign);
+        return $this->fresh($campaign);
     }
 
     /** « Publier » : envoie la campagne en modération (décision Q7). */

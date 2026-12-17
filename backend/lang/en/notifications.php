@@ -21,4 +21,16 @@ return [
     'recruitment' => [
         'spot_freed' => ['subject' => 'A place is free in ":title"', 'body' => 'A selected tester withdrew from ":title". You can choose another candidate from the waiting list.'],
     ],
+    'testing' => [
+        'console_added' => ['subject' => 'Added to the console for ":title"', 'body' => 'The developer says they added you to their testing console for ":title". The link will follow in your space.'],
+        'link_sent' => ['subject' => 'Your test link for ":title" is available', 'body' => 'The developer shared the test link and instructions for ":title". For your safety, the link is only visible in your TestLinker space.'],
+        'link_resent' => ['subject' => 'New test link for ":title"', 'body' => 'The developer replaced your test link for ":title". The new link is visible in your TestLinker space.'],
+        'validated' => ['subject' => 'Participation validated for ":title"', 'body' => 'The developer validated your participation in the test of ":title". Thank you!'],
+        'contested' => ['subject' => 'Participation contested for ":title"', 'body' => 'The developer contests your participation in the test of ":title".'],
+        'report_replied' => ['subject' => 'Reply to your report for ":title"', 'body' => 'The developer handled your report on ":title".'],
+        'dev_started' => ['subject' => 'A tester started ":title"', 'body' => ':username says they started testing ":title".'],
+        'dev_report_submitted' => ['subject' => 'New report for ":title"', 'body' => ':username sent a report on ":title".'],
+        'dev_completed' => ['subject' => 'A tester finished ":title"', 'body' => ':username says they finished testing ":title". Validate or contest their participation.'],
+        'action' => 'View my test',
+    ],
 ];

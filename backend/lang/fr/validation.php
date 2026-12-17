@@ -56,7 +56,7 @@ return [
 
     'platform_not_supported' => 'Cette plateforme n\'est pas déclarée dans la fiche de l\'application.',
     'demo_credentials_web_only' => 'Les identifiants de démonstration ne concernent que les campagnes Web.',
-    'campaign_not_editable' => 'Seule une campagne en brouillon peut être modifiée.',
+    'campaign_not_editable' => 'Cette campagne ne peut plus être modifiée.',
     'email_not_verified' => 'Vérifiez votre adresse e-mail avant de publier.',
     'active_campaigns_limit' => 'L\'offre gratuite permet :max campagnes actives à la fois.',
     'compliance_required' => 'Vous devez accepter les règles de conformité.',
@@ -71,6 +71,13 @@ return [
     'candidacy_already_applied' => 'Vous avez déjà candidaté à cette campagne.',
     'capacity_reached' => 'Toutes les places sont prises. Libérez une place avant de sélectionner ce candidat.',
     'recruitment_not_open' => 'Le recrutement de cette campagne est fermé.',
+    'capacity_below_selected' => 'La capacité ne peut pas être inférieure au nombre de testeurs déjà sélectionnés (:count).',
+    'test_url' => 'Le lien de test doit être une adresse https complète (sans identifiants ni espaces).',
+    'testing_not_open' => 'Les tests de cette campagne ne sont pas ouverts.',
+    'no_test_link' => 'Aucun lien de test n\'a encore été envoyé.',
+    'participation_finished' => 'Le testeur a déclaré la fin de son test : validez ou contestez sa participation.',
+    'reports_closed' => 'Cette participation n\'accepte plus de rapports.',
+    'testing_email_hidden' => 'L\'e-mail de test n\'est visible que pour un candidat sélectionné.',
 
     'attributes' => [
         'username' => 'pseudonyme',

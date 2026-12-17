@@ -127,6 +127,18 @@ class Campaign extends Model
         return $this->statusEnum()->acceptsApplications($this->waitlist_enabled);
     }
 
+    /**
+     * Les tests en cours peuvent avancer (console, liens, participations, rapports) : campagne publique
+     * ouverte ou en cours, ou campagne déjà publiée et repassée en modération après une modification.
+     */
+    public function testingOpen(): bool
+    {
+        $status = $this->statusEnum();
+
+        return in_array($status, [CampaignStatus::Published, CampaignStatus::RecruitmentFull, CampaignStatus::InProgress], true)
+            || ($this->published_at !== null && in_array($status, [CampaignStatus::PendingModeration, CampaignStatus::Draft], true));
+    }
+
     public function scopePubliclyVisible(Builder $query): void
     {
         $query->whereIn('campaigns.status', CampaignStatus::publicValues());

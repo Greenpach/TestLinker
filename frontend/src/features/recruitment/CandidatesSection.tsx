@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Alert, Button, Spinner, StatusBadge, TextArea } from '../../components/ui'
 import { formatDate } from '../../lib/format'
 import type { Campaign, Candidate } from '../../lib/types'
-import { type CandidateAction, REASON_REQUIRED, candidateActions } from './candidacy'
+import TesterPanel from '../testing/TesterPanel'
+import { ACTIVE_STATUSES, type CandidateAction, REASON_REQUIRED, candidateActions } from './candidacy'
 import { apiErrorMessage } from './errors'
 import { useCandidateAction, useCandidates } from './queries'
 
@@ -99,12 +100,13 @@ export default function CandidatesSection({ campaign }: { campaign: Campaign }) 
             </div>
             {c.reason && <p className="mt-2 whitespace-pre-line text-xs text-slate-600"><strong>{t('recruitment.reason')} :</strong> {c.reason}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
-              {candidateActions(c.status, campaign.status, full).map((name) => (
+              {candidateActions(c.status, campaign.status, full, c.participation?.status).map((name) => (
                 <Button key={name} variant={name === 'select' ? 'primary' : 'secondary'} onClick={() => onClick(c, name)} disabled={action.isPending}>
                   {t(`recruitment.actions.${name}`)}
                 </Button>
               ))}
             </div>
+            {ACTIVE_STATUSES.includes(c.status) && <TesterPanel campaign={campaign} candidate={c} />}
             {pending?.candidate.id === c.id && (
               <form onSubmit={confirm} className="mt-3 space-y-2 border-t border-slate-100 pt-3">
                 <TextArea

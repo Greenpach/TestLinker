@@ -6,7 +6,10 @@ use App\Models\User;
 use App\Modules\Catalog\Models\Application;
 use App\Modules\Catalog\Models\Campaign;
 use App\Modules\Catalog\Models\Category;
+use App\Modules\Identity\Models\Role;
+use App\Modules\Recruitment\Models\CampaignCandidate;
 use Database\Seeders\CategorySeeder;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -179,13 +182,61 @@ class CampaignManagementTest extends TestCase
         $this->assertSame('draft', $campaign->fresh()->status);
     }
 
-    public function test_seul_un_brouillon_est_modifiable(): void
+    public function test_modifier_une_campagne_publiee_la_renvoie_en_moderation(): void
     {
         $app = $this->app();
         $campaign = Campaign::factory()->published()->for($app)->create();
+        $payload = collect($this->payload($app, ['title' => 'Bêta corrigée']))->except('application_id')->all();
 
-        $this->actingAs($this->dev, 'web')->putJson("/api/v1/campaigns/{$campaign->id}", collect($this->payload($app))->except('application_id')->all())
-            ->assertUnprocessable()->assertJsonValidationErrors('campaign');
+        $this->getJson('/api/v1/campaigns')->assertJsonCount(1, 'data');
+
+        $this->actingAs($this->dev, 'web')->putJson("/api/v1/campaigns/{$campaign->id}", $payload)
+            ->assertOk()->assertJsonPath('data.status', 'pending_moderation')->assertJsonPath('data.title', 'Bêta corrigée');
+
+        $this->assertDatabaseHas('status_histories', ['entity_type' => 'campaign', 'entity_id' => $campaign->id, 'from_status' => 'published', 'to_status' => 'pending_moderation', 'reason' => 'edited']);
+        // Retirée du catalogue pendant la relecture.
+        $this->asVisitor()->getJson('/api/v1/campaigns')->assertJsonCount(0, 'data');
+        $this->getJson("/api/v1/campaigns/{$campaign->id}")->assertNotFound();
+    }
+
+    public function test_une_campagne_en_cours_ou_terminee_n_est_pas_modifiable(): void
+    {
+        $app = $this->app();
+        $payload = collect($this->payload($app))->except('application_id')->all();
+
+        foreach (['in_progress', 'completed', 'suspended', 'pending_moderation'] as $status) {
+            $campaign = Campaign::factory()->status($status)->for($app)->create();
+            $this->actingAs($this->dev, 'web')->putJson("/api/v1/campaigns/{$campaign->id}", $payload)
+                ->assertUnprocessable()->assertJsonValidationErrors('campaign');
+        }
+    }
+
+    public function test_la_capacite_ne_descend_pas_sous_les_selectionnes(): void
+    {
+        $app = $this->app();
+        $campaign = Campaign::factory()->published()->for($app)->create(['capacity' => 3]);
+        CampaignCandidate::factory()->status('selected')->create(['campaign_id' => $campaign->id]);
+        CampaignCandidate::factory()->status('selected')->create(['campaign_id' => $campaign->id]);
+
+        $this->actingAs($this->dev, 'web')->putJson("/api/v1/campaigns/{$campaign->id}", collect($this->payload($app, ['capacity' => 1]))->except('application_id')->all())
+            ->assertUnprocessable()->assertJsonValidationErrors('capacity');
+        $this->assertSame('published', $campaign->fresh()->status);
+    }
+
+    public function test_une_campagne_complete_modifiee_redevient_complete_une_fois_approuvee(): void
+    {
+        $app = $this->app();
+        $campaign = Campaign::factory()->status('recruitment_full')->for($app)->create(['capacity' => 1]);
+        CampaignCandidate::factory()->status('selected')->create(['campaign_id' => $campaign->id]);
+        $moderator = User::factory()->create();
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $moderator->roles()->attach(Role::query()->where('name', Role::MODERATOR)->firstOrFail());
+
+        $this->actingAs($this->dev, 'web')->putJson("/api/v1/campaigns/{$campaign->id}", collect($this->payload($app, ['capacity' => 1]))->except('application_id')->all())
+            ->assertOk()->assertJsonPath('data.status', 'pending_moderation');
+
+        $this->asVisitor()->actingAs($moderator, 'web')->postJson("/api/v1/moderation/campaigns/{$campaign->id}/approve")->assertOk();
+        $this->assertSame('recruitment_full', $campaign->fresh()->status);
     }
 
     public function test_publier_envoie_en_moderation_et_exige_la_conformite(): void

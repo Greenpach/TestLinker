@@ -23,8 +23,9 @@ enum CampaignStatus: string
         return [
             'draft' => ['pending_moderation', 'archived'],
             'pending_moderation' => ['published', 'draft', 'archived'],
-            'published' => ['recruitment_full', 'in_progress', 'suspended'],
-            'recruitment_full' => ['published', 'in_progress', 'suspended'],
+            // Une campagne publique modifiée repasse en modération (décision du 16/12/2026).
+            'published' => ['recruitment_full', 'in_progress', 'suspended', 'pending_moderation'],
+            'recruitment_full' => ['published', 'in_progress', 'suspended', 'pending_moderation'],
             'in_progress' => ['completed', 'suspended'],
             'completed' => ['archived'],
             'suspended' => ['published', 'archived'],
@@ -44,10 +45,19 @@ enum CampaignStatus: string
         return [self::PendingModeration->value, self::Published->value, self::RecruitmentFull->value, self::InProgress->value];
     }
 
-    /** Le propriétaire peut modifier le contenu uniquement en brouillon. */
+    /**
+     * Le propriétaire peut modifier le contenu d'un brouillon, ou d'une campagne publiée ou complète :
+     * dans ce dernier cas, elle repasse en modération (requiresRemoderation).
+     */
     public function isEditable(): bool
     {
-        return $this === self::Draft;
+        return $this === self::Draft || $this->requiresRemoderation();
+    }
+
+    /** Modifier une campagne publique la renvoie en modération et la retire du catalogue. */
+    public function requiresRemoderation(): bool
+    {
+        return $this === self::Published || $this === self::RecruitmentFull;
     }
 
     /**

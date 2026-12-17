@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Alert, Button, Card, Spinner } from '../../components/ui'
 import { formatDate } from '../../lib/format'
+import type { AppNotification } from '../../lib/types'
 import { useMarkRead, useNotifications } from './queries'
 
 export default function NotificationsPage() {
@@ -30,7 +31,7 @@ export default function NotificationsPage() {
             <div className="mt-2 flex items-center gap-3 text-xs text-slate-500">
               <span>{formatDate(n.created_at, i18n.resolvedLanguage ?? 'fr')}</span>
               {n.data.campaign_id && (
-                <Link to={n.data.kind.startsWith('candidacy.') ? '/candidacies' : `/dev/campaigns/${n.data.campaign_id}`} onClick={() => !n.read && markRead.mutate(n.id)} className="text-brand-700 underline">
+                <Link to={notificationTarget(n.data)} onClick={() => !n.read && markRead.mutate(n.id)} className="text-brand-700 underline">
                   {t('notifications.open')}
                 </Link>
               )}
@@ -40,4 +41,11 @@ export default function NotificationsPage() {
       </ul>
     </div>
   )
+}
+
+/** Page ouverte par une notification : espace de test, candidatures ou gestion de la campagne. */
+function notificationTarget(data: AppNotification['data']): string {
+  if (data.kind.startsWith('testing.') && !data.kind.startsWith('testing.dev_') && data.candidate_id) return `/candidacies/${data.candidate_id}/test`
+  if (data.kind.startsWith('candidacy.')) return '/candidacies'
+  return `/dev/campaigns/${data.campaign_id}`
 }

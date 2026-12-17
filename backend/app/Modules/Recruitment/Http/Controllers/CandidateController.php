@@ -16,7 +16,7 @@ use Illuminate\Validation\Rule;
 /** Côté développeur : liste des candidats d'une campagne et décisions. */
 class CandidateController extends Controller
 {
-    private const WITH = ['user.profile', 'device'];
+    public const WITH = ['user.profile', 'device', 'currentInvitation', 'participation'];
 
     public function index(Request $request, Campaign $campaign): AnonymousResourceCollection
     {

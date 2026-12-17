@@ -288,7 +288,9 @@
     "reward_payment_delay": "Délai de paiement (jours)",
     "reward_external": "Vous paierez directement chaque testeur, en dehors de TestLinker.",
     "save_draft": "Enregistrer le brouillon",
-    "saved": "Brouillon enregistré."
+    "saved": "Brouillon enregistré.",
+    "remoderation_warning": "Cette campagne est publiée : l'enregistrer la renverra en modération et la retirera du catalogue pendant la relecture. Vos testeurs et leurs tests ne sont pas touchés.",
+    "save_and_resubmit": "Enregistrer et renvoyer en modération"
   },
   "dev_campaign": {
     "back": "Retour à l'espace développeur",
@@ -312,7 +314,8 @@
     "stats_started": "Tests commencés (déclaratif)",
     "stats_completed": "Tests terminés",
     "public_page": "Voir la page publique",
-    "not_editable": "Seules les campagnes en brouillon peuvent être modifiées. Retirez-la de la modération pour la modifier."
+    "not_editable": "Cette campagne ne peut pas être modifiée dans son état actuel.",
+    "pending_edit_info": "Votre modification est en cours de vérification par la modération. La campagne est retirée du catalogue pendant la relecture ; les tests déjà lancés continuent."
   },
   "moderation": {
     "title": "Modération des campagnes",
@@ -345,7 +348,16 @@
       "candidacy.rejected": "Votre candidature à « {{title}} » n'a pas été retenue.",
       "candidacy.deselected": "Votre sélection pour « {{title}} » a été annulée.",
       "candidacy.restored": "Votre candidature à « {{title}} » est de nouveau en liste d'attente.",
-      "candidacy.waitlisted": "Votre candidature à « {{title}} » est en liste d'attente."
+      "candidacy.waitlisted": "Votre candidature à « {{title}} » est en liste d'attente.",
+      "testing.console_added": "Vous avez été ajouté dans la console de test de « {{title}} ».",
+      "testing.link_sent": "Votre lien de test pour « {{title}} » est disponible.",
+      "testing.link_resent": "Nouveau lien de test pour « {{title}} ».",
+      "testing.validated": "Votre participation à « {{title}} » est validée.",
+      "testing.contested": "Votre participation à « {{title}} » est contestée.",
+      "testing.report_replied": "Le développeur a traité votre rapport sur « {{title}} ».",
+      "testing.dev_started": "Un testeur a commencé « {{title}} ».",
+      "testing.dev_report_submitted": "Nouveau rapport pour « {{title}} ».",
+      "testing.dev_completed": "Un testeur a terminé « {{title}} » : validez ou contestez sa participation."
     }
   },
   "avatar": {
@@ -396,7 +408,7 @@
     },
     "candidates": "Candidats",
     "places": "{{active}} / {{capacity}} places occupées",
-    "manual_help": "Vous choisissez vous-même vos testeurs. Quand une place se libère, personne n'est promu automatiquement. Les adresses e-mail de test seront visibles à l'étape d'ajout dans la console.",
+    "manual_help": "Vous choisissez vous-même vos testeurs. Quand une place se libère, personne n'est promu automatiquement. L'e-mail de test d'un candidat sélectionné s'affiche à la demande, et chaque affichage est enregistré.",
     "filter": "Filtrer par statut",
     "filters": {
       "all": "Tous",
@@ -429,5 +441,100 @@
       "restore": "{{username}} est de nouveau en liste d'attente."
     },
     "capacity_reached": "Toutes les places sont prises. Annulez une sélection avant d'en faire une autre."
+  },
+  "testing": {
+    "back": "Retour à mes candidatures",
+    "open_space": "Ouvrir mon espace de test",
+    "my_link": "Mon lien de test",
+    "show_link": "Afficher le lien et les instructions",
+    "external_warning": "Ce lien mène vers un site extérieur à TestLinker, fourni par le développeur. Vérifiez l'adresse avant de l'ouvrir et ne saisissez jamais votre mot de passe TestLinker ailleurs.",
+    "viewed_note": "L'ouverture de cette page est enregistrée. Cela indique seulement que vous avez vu le lien, pas que l'application est installée.",
+    "instructions": "Instructions",
+    "my_participation": "Ma participation",
+    "start": "J'ai commencé le test",
+    "complete": "J'ai terminé le test",
+    "complete_confirm": "Déclarer la fin de votre test ? Le développeur pourra ensuite valider ou contester votre participation. Vous ne pourrez plus retirer votre candidature.",
+    "new_report": "Envoyer un rapport",
+    "my_reports": "Mes rapports",
+    "send_report": "Envoyer le rapport",
+    "report_type": "Type de rapport",
+    "description_required": "Décrivez ce que vous avez constaté.",
+    "counter": "Jour {{day}} sur {{days}} (fin indicative le {{date}})",
+    "counter_done": "Les {{days}} jours indicatifs sont écoulés.",
+    "counter_note": "Compteur indicatif et déclaratif, à partir du début que vous avez déclaré. Google peut exiger davantage.",
+    "explain": {
+      "not_started": "Ouvrez le lien, installez l'application, puis déclarez le début de votre test.",
+      "started": "Test en cours. Envoyez vos rapports, puis déclarez la fin quand vous avez terminé.",
+      "feedback_submitted": "Merci pour votre retour. Continuez le test, puis déclarez la fin quand vous avez terminé.",
+      "completed": "Vous avez déclaré la fin du test. Le développeur va valider ou contester votre participation.",
+      "validated": "Le développeur a validé votre participation. Merci !",
+      "disputed": "Le développeur conteste votre participation.",
+      "abandoned": "Cette participation est abandonnée."
+    },
+    "report_types": {
+      "bug": "Bug",
+      "suggestion": "Suggestion",
+      "experience": "Retour d'expérience"
+    },
+    "report_fields": {
+      "features_tested": "Fonctionnalités testées",
+      "description": "Description",
+      "steps": "Étapes pour reproduire",
+      "expected": "Résultat attendu",
+      "actual": "Résultat obtenu",
+      "suggestions": "Suggestions"
+    },
+    "reports_empty": "Aucun rapport pour le moment.",
+    "report_handled": "traité",
+    "developer_reply": "Réponse du développeur",
+    "reports_count_one": "{{count}} rapport",
+    "reports_count_other": "{{count}} rapports",
+    "step_console": "1. Ajout dans la console",
+    "show_email": "Afficher l'e-mail de test",
+    "email_logged": "Chaque affichage de cette adresse est enregistré. Utilisez-la uniquement pour ce test.",
+    "guide": {
+      "android": "Google Play : Play Console → Test → Test fermé (ou interne) → Testeurs → ajoutez l’adresse à une liste de testeurs.",
+      "ios": "TestFlight : App Store Connect → TestFlight → Testeurs externes (ou internes) → ajoutez l’adresse, ou partagez un lien public TestFlight.",
+      "web": "Web : créez un accès pour cette adresse dans votre propre système (compte de test, liste blanche…)."
+    },
+    "confirm_console": "J'ai ajouté ce testeur dans la console",
+    "console_declared": "Ajout dans la console déclaré par le développeur le {{date}}.",
+    "step_link": "2. Lien de test",
+    "send_link": "Envoyer le lien de test",
+    "resend_link": "Renvoyer un nouveau lien",
+    "resend_help": "Le nouveau lien remplace l'ancien, qui reste dans l'historique.",
+    "url": "Lien de test (https)",
+    "url_help": "Visible uniquement par ce testeur, dans son espace. Il ne part jamais par e-mail.",
+    "url_invalid": "Indiquez une adresse complète commençant par https://",
+    "link_sent_on": "Lien envoyé le {{date}}",
+    "link_viewed_on": "consulté le {{date}}",
+    "link_not_viewed": "pas encore consulté",
+    "history": "Historique des liens",
+    "step_participation": "Participation",
+    "started_on": "commencé le {{date}}",
+    "completed_on": "terminé le {{date}}",
+    "see_reports": "Voir les rapports",
+    "validate": "Valider la participation",
+    "contest": "Contester",
+    "contest_help": "Obligatoire. Le motif est transmis au testeur.",
+    "reply": "Répondre / marquer comme traité",
+    "edit_reply": "Modifier la réponse",
+    "reply_label": "Réponse au testeur",
+    "mark_handled": "Marquer comme traité",
+    "done": {
+      "console_added": "Ajout dans la console enregistré.",
+      "link_sent": "Lien envoyé. Le testeur est prévenu.",
+      "validated": "Participation validée.",
+      "contested": "Participation contestée."
+    }
+  },
+  "participation_status": {
+    "not_started": "Pas commencé",
+    "started": "Commencé (déclaré)",
+    "feedback_submitted": "Retour envoyé",
+    "completed": "Terminé (déclaré)",
+    "validated": "Validé",
+    "disputed": "Contesté",
+    "abandoned": "Abandonné"
   }
 }
