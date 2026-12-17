@@ -6,12 +6,18 @@ use App\Models\User;
 use App\Modules\Catalog\Models\Campaign;
 use App\Modules\Identity\Models\Device;
 use App\Modules\Recruitment\Enums\CandidateStatus;
+use App\Modules\Testing\Models\TestInvitation;
+use App\Modules\Testing\Models\TestParticipation;
+use App\Modules\Testing\Models\TestReport;
 use Database\Factories\CampaignCandidateFactory;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[UseFactory(CampaignCandidateFactory::class)]
 class CampaignCandidate extends Model
@@ -55,6 +61,28 @@ class CampaignCandidate extends Model
     public function device(): BelongsTo
     {
         return $this->belongsTo(Device::class);
+    }
+
+    /** Tous les liens envoyés, y compris ceux remplacés (historique, §6.4). */
+    public function invitations(): HasMany
+    {
+        return $this->hasMany(TestInvitation::class)->orderByDesc('sent_at')->orderByDesc('id');
+    }
+
+    /** Lien en vigueur : le dernier envoyé, non remplacé. */
+    public function currentInvitation(): HasOne
+    {
+        return $this->hasOne(TestInvitation::class)->whereNull('superseded_at')->latestOfMany();
+    }
+
+    public function participation(): HasOne
+    {
+        return $this->hasOne(TestParticipation::class)->withCount('reports');
+    }
+
+    public function reports(): HasManyThrough
+    {
+        return $this->hasManyThrough(TestReport::class, TestParticipation::class, 'campaign_candidate_id', 'participation_id');
     }
 
     public function scopeActive(Builder $query): void

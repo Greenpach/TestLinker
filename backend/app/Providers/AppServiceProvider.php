@@ -11,6 +11,7 @@ use App\Modules\Identity\Models\Device;
 use App\Modules\Identity\Models\Profile;
 use App\Modules\Recruitment\Models\CampaignCandidate;
 use App\Modules\Recruitment\Policies\CampaignCandidatePolicy;
+use App\Modules\Testing\Models\TestParticipation;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -37,6 +38,7 @@ class AppServiceProvider extends ServiceProvider
             'application' => Application::class,
             'campaign' => Campaign::class,
             'campaign_candidate' => CampaignCandidate::class,
+            'test_participation' => TestParticipation::class,
         ]);
 
         Gate::policy(Application::class, ApplicationPolicy::class);
@@ -73,6 +75,8 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('uploads', fn (Request $request) => Limit::perMinute(10)->by($request->user()?->id ?: $request->ip()));
         // Création de fiches (applications, campagnes) : assez large pour corriger un formulaire refusé.
         RateLimiter::for('content', fn (Request $request) => Limit::perMinute(30)->by($request->user()?->id ?: $request->ip()));
+        // Affichage des données privées (e-mail de test, lien de test) : journalisé, donc limité.
+        RateLimiter::for('reveal', fn (Request $request) => Limit::perMinute(30)->by($request->user()?->id ?: $request->ip()));
         RateLimiter::for('sensitive', fn (Request $request) => Limit::perMinute(5)->by($request->user()?->id ?: $request->ip()));
     }
 }

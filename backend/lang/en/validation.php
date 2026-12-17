@@ -9,7 +9,7 @@ return [
 
     'platform_not_supported' => 'This platform is not declared in the application details.',
     'demo_credentials_web_only' => 'Demo credentials only apply to Web campaigns.',
-    'campaign_not_editable' => 'Only a draft campaign can be edited.',
+    'campaign_not_editable' => 'This campaign can no longer be edited.',
     'email_not_verified' => 'Verify your email address before publishing.',
     'active_campaigns_limit' => 'The free plan allows :max active campaigns at a time.',
     'compliance_required' => 'You must accept the compliance rules.',
@@ -24,6 +24,13 @@ return [
     'candidacy_already_applied' => 'You have already applied to this campaign.',
     'capacity_reached' => 'All places are taken. Free a place before selecting this candidate.',
     'recruitment_not_open' => 'Recruitment for this campaign is closed.',
+    'capacity_below_selected' => 'The capacity cannot be lower than the number of testers already selected (:count).',
+    'test_url' => 'The test link must be a full https address (no credentials or spaces).',
+    'testing_not_open' => 'Testing is not open for this campaign.',
+    'no_test_link' => 'No test link has been sent yet.',
+    'participation_finished' => 'The tester declared their test finished: validate or contest their participation.',
+    'reports_closed' => 'This participation no longer accepts reports.',
+    'testing_email_hidden' => 'The testing email is only visible for a selected candidate.',
 
     'attributes' => [
         'country_code' => 'country',

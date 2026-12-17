@@ -11,6 +11,7 @@ use App\Modules\Recruitment\Notifications\CandidacyStatusChanged;
 use App\Modules\Recruitment\Notifications\SpotFreed;
 use App\Modules\Recruitment\Support\CapacityReached;
 use App\Modules\Recruitment\Support\RecruitmentLedger;
+use App\Modules\Testing\Support\Participations;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -24,7 +25,10 @@ class DecideCandidacy
     /** Le recrutement est géré tant que la campagne est publiée ou complète. */
     private const RECRUITING = [CampaignStatus::Published, CampaignStatus::RecruitmentFull];
 
-    public function __construct(private readonly RecruitmentLedger $ledger) {}
+    public function __construct(
+        private readonly RecruitmentLedger $ledger,
+        private readonly Participations $participations,
+    ) {}
 
     public function select(CampaignCandidate $candidate, User $actor): CampaignCandidate
     {
@@ -55,6 +59,8 @@ class DecideCandidacy
     {
         return $this->run($candidate, $actor, function (CampaignCandidate $c, $campaign) use ($actor, $reason) {
             $this->requireStatus($c, CandidateStatus::activeValues());
+            $this->participations->ensureNotFinished($c);
+            $this->participations->abandon($c, $actor, $reason);
             $c->forceFill(['rejected_at' => now(), 'status_reason' => $reason]);
 
             return [$this->ledger->transition($c, CandidateStatus::Rejected, $actor, $reason), 'deselected', true];

@@ -13,6 +13,8 @@ use App\Modules\Identity\Http\Controllers\PublicProfileController;
 use App\Modules\Notifications\Http\Controllers\NotificationController;
 use App\Modules\Recruitment\Http\Controllers\CandidacyController;
 use App\Modules\Recruitment\Http\Controllers\CandidateController;
+use App\Modules\Testing\Http\Controllers\MyTestController;
+use App\Modules\Testing\Http\Controllers\TesterManagementController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -58,7 +60,17 @@ Route::prefix('v1')->group(function () {
 
         // Mes candidatures (lot 3)
         Route::get('candidacies', [CandidacyController::class, 'index']);
+        Route::get('candidacies/{candidacy}', [CandidacyController::class, 'show'])->whereNumber('candidacy');
         Route::post('candidacies/{candidacy}/withdraw', [CandidacyController::class, 'withdraw'])->whereNumber('candidacy');
+
+        // Mon test (lot 4) : lien privé, début et fin déclarés, rapports.
+        Route::whereNumber('candidacy')->prefix('candidacies/{candidacy}')->group(function () {
+            Route::get('test-link', [MyTestController::class, 'link'])->middleware('throttle:reveal');
+            Route::post('participation/start', [MyTestController::class, 'start']);
+            Route::post('participation/complete', [MyTestController::class, 'complete']);
+            Route::get('reports', [MyTestController::class, 'reports']);
+            Route::post('reports', [MyTestController::class, 'submitReport'])->middleware('throttle:content');
+        });
     });
 
     // --- Applications et campagnes (membre connecté) -----------------------
@@ -84,6 +96,18 @@ Route::prefix('v1')->group(function () {
             Route::post('campaigns/{campaign}/candidates/{candidate}/reject', [CandidateController::class, 'reject']);
             Route::post('campaigns/{campaign}/candidates/{candidate}/deselect', [CandidateController::class, 'deselect']);
             Route::post('campaigns/{campaign}/candidates/{candidate}/restore', [CandidateController::class, 'restore']);
+
+            // Liens de test et participations (lot 4).
+            Route::prefix('campaigns/{campaign}/candidates/{candidate}')->group(function () {
+                Route::get('testing-email', [TesterManagementController::class, 'testingEmail'])->middleware('throttle:reveal');
+                Route::post('console-added', [TesterManagementController::class, 'consoleAdded']);
+                Route::post('test-link', [TesterManagementController::class, 'sendLink'])->middleware('throttle:content');
+                Route::get('test-links', [TesterManagementController::class, 'links']);
+                Route::get('reports', [TesterManagementController::class, 'reports']);
+                Route::post('reports/{report}/reply', [TesterManagementController::class, 'replyReport'])->whereNumber('report');
+                Route::post('participation/validate', [TesterManagementController::class, 'validateParticipation']);
+                Route::post('participation/contest', [TesterManagementController::class, 'contestParticipation']);
+            });
         });
 
         Route::get('notifications', [NotificationController::class, 'index']);

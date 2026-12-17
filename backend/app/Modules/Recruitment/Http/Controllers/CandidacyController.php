@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Gate;
 /** Côté candidat : candidater, suivre et retirer ses candidatures. */
 class CandidacyController extends Controller
 {
-    private const WITH = ['campaign.application', 'device'];
+    public const WITH = ['campaign.application', 'campaign.platforms', 'device', 'currentInvitation', 'participation'];
 
     public function store(ApplyRequest $request, Campaign $campaign, ApplyToCampaign $apply): JsonResponse
     {
@@ -35,6 +35,13 @@ class CandidacyController extends Controller
             ->latest('applied_at')->latest('id')->paginate(20);
 
         return CandidacyResource::collection($candidacies);
+    }
+
+    public function show(CampaignCandidate $candidacy): CandidacyResource
+    {
+        Gate::authorize('own', $candidacy);
+
+        return new CandidacyResource($candidacy->load(self::WITH));
     }
 
     public function withdraw(Request $request, CampaignCandidate $candidacy, WithdrawCandidacy $withdraw): CandidacyResource
