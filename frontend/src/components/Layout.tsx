@@ -33,7 +33,7 @@ export default function Layout() {
               <>
                 <NavLink to="/candidacies" className={linkClass}>{t('nav.candidacies')}</NavLink>
                 <NavLink to="/dev" className={linkClass}>{t('nav.dev')}</NavLink>
-                {me.can_moderate && <NavLink to="/moderation" className={linkClass}>{t('nav.moderation')}</NavLink>}
+                {me.is_staff && <NavLink to="/admin" className={linkClass}>{t('nav.admin')}</NavLink>}
                 <NavLink to="/messages" className={linkClass}>
                   {t('nav.messages')}
                   {unreadConversations > 0 && (

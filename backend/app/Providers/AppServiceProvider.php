@@ -7,6 +7,7 @@ use App\Modules\Billing\Gateways\CinetPayGateway;
 use App\Modules\Billing\Gateways\FakeGateway;
 use App\Modules\Billing\Gateways\PaymentGateway;
 use App\Modules\Billing\Models\Payment;
+use App\Modules\Billing\Models\Plan;
 use App\Modules\Billing\Models\Subscription;
 use App\Modules\Catalog\Models\Application;
 use App\Modules\Catalog\Models\Campaign;
@@ -14,9 +15,11 @@ use App\Modules\Catalog\Policies\ApplicationPolicy;
 use App\Modules\Catalog\Policies\CampaignPolicy;
 use App\Modules\Community\Models\Conversation;
 use App\Modules\Community\Models\Message;
+use App\Modules\Community\Models\Report;
 use App\Modules\Community\Policies\ConversationPolicy;
 use App\Modules\Identity\Models\Device;
 use App\Modules\Identity\Models\Profile;
+use App\Modules\Moderation\Models\Sanction;
 use App\Modules\Recruitment\Models\CampaignCandidate;
 use App\Modules\Recruitment\Policies\CampaignCandidatePolicy;
 use App\Modules\Rewards\Models\Dispute;
@@ -68,6 +71,9 @@ class AppServiceProvider extends ServiceProvider
             'message' => Message::class,
             'subscription' => Subscription::class,
             'payment' => Payment::class,
+            'plan' => Plan::class,
+            'report' => Report::class,
+            'sanction' => Sanction::class,
         ]);
 
         Gate::policy(Application::class, ApplicationPolicy::class);
@@ -113,6 +119,8 @@ class AppServiceProvider extends ServiceProvider
         // Paiements : quelques essais par heure ; notifications du prestataire limitées par IP.
         RateLimiter::for('checkout', fn (Request $request) => Limit::perHour(10)->by($request->user()?->id ?: $request->ip()));
         RateLimiter::for('webhooks', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
+        // Décisions de l'administration : larges pour traiter une file, mais bornées.
+        RateLimiter::for('admin', fn (Request $request) => Limit::perMinute(60)->by($request->user()?->id ?: $request->ip()));
         RateLimiter::for('sensitive', fn (Request $request) => Limit::perMinute(5)->by($request->user()?->id ?: $request->ip()));
     }
 }

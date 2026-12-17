@@ -18,7 +18,8 @@
     "candidacies": "Mes candidatures",
     "messages": "Messages",
     "unread_conversations": "conversations non lues",
-    "premium": "Offres"
+    "premium": "Offres",
+    "admin": "Administration"
   },
   "common": {
     "save": "Enregistrer",
@@ -381,7 +382,9 @@
       "subscription.activated": "Votre abonnement {{plan}} est actif jusqu'au {{date}}.",
       "subscription.expiring": "Votre abonnement {{plan}} se termine le {{date}}.",
       "subscription.expired": "Votre abonnement {{plan}} est terminé.",
-      "payment.failed": "Votre paiement pour l'offre {{plan}} n'a pas abouti."
+      "payment.failed": "Votre paiement pour l'offre {{plan}} n'a pas abouti.",
+      "report.resolved": "Votre signalement a été examiné : des mesures ont été prises.",
+      "report.dismissed": "Votre signalement a été examiné et classé sans suite."
     }
   },
   "avatar": {
@@ -769,5 +772,172 @@
     "succeeded": "Paiement confirmé : votre abonnement {{plan}} est actif.",
     "failed": "Le prestataire n'a pas confirmé le paiement. Aucun abonnement n'a été activé et rien ne vous est dû. Vous pouvez réessayer.",
     "back": "Voir mon abonnement"
+  },
+  "admin": {
+    "title": "Administration",
+    "sections": {
+      "dashboard": "Tableau de bord",
+      "reports": "Signalements",
+      "moderation": "Campagnes et litiges",
+      "members": "Membres",
+      "staff": "Équipe",
+      "plans": "Offres",
+      "audit": "Journal"
+    },
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {{page}} sur {{last}}",
+    "by": "par {{username}}",
+    "account_status": {
+      "active": "Actif",
+      "suspended": "Suspendu",
+      "banned": "Banni"
+    },
+    "roles": {
+      "admin": "Administrateur",
+      "moderator": "Modérateur"
+    },
+    "permissions": {
+      "campaigns_moderate": "Modérer les campagnes",
+      "reports_handle": "Traiter les signalements",
+      "users_view": "Consulter les membres",
+      "users_suspend": "Suspendre ou bannir un membre, voir son e-mail",
+      "disputes_handle": "Trancher les litiges",
+      "roles_manage": "Gérer l'équipe de modération",
+      "plans_manage": "Modifier les offres, voir les revenus",
+      "audit_view": "Lire le journal d'audit"
+    },
+    "dashboard": {
+      "to_handle": "À traiter",
+      "pending_moderation": "Campagnes à modérer",
+      "reports_open": "Signalements ouverts",
+      "disputes_open": "Litiges ouverts",
+      "members": "Membres",
+      "users_total": "Membres inscrits",
+      "users_new": "Nouveaux (7 jours)",
+      "users_suspended": "Suspendus",
+      "users_banned": "Bannis",
+      "campaigns": "Campagnes",
+      "campaigns_public": "Visibles dans le catalogue",
+      "campaigns_suspended": "Suspendues",
+      "billing": "Abonnements",
+      "premium_active": "Abonnés Premium",
+      "revenue_30d": "Paiements confirmés (30 jours)",
+      "revenue_30d_count_one": "{{count}} paiement confirmé (30 jours)",
+      "revenue_30d_count_other": "{{count}} paiements confirmés (30 jours)"
+    },
+    "members": {
+      "search": "Rechercher",
+      "search_help": "Pseudonyme, ou adresse e-mail exacte (administrateurs).",
+      "status": "Statut",
+      "all": "Tous",
+      "staff_only": "Équipe seulement",
+      "search_button": "Filtrer",
+      "empty": "Aucun membre trouvé.",
+      "since": "Inscrit le {{date}}",
+      "back": "← Tous les membres",
+      "unverified": "e-mail non vérifié",
+      "plan": "Offre : {{plan}}",
+      "public_profile": "Voir le profil public",
+      "stats": {
+        "applications": "Applications",
+        "campaigns": "Campagnes",
+        "candidacies": "Candidatures",
+        "reports_received_open": "Signalements ouverts le visant",
+        "reports_sent": "Signalements envoyés"
+      },
+      "sanctions": "Historique des sanctions",
+      "no_sanction": "Aucune sanction."
+    },
+    "sanction": {
+      "title": "Sanction",
+      "help": "Le membre est déconnecté immédiatement et prévenu par e-mail avec le motif. Bannir suspend aussi ses campagnes visibles ; elles ne sont pas rétablies automatiquement.",
+      "reason": "Motif (envoyé au membre)",
+      "until": "Suspendre jusqu'au",
+      "until_help": "Facultatif. Sans date, la suspension dure jusqu'à ce qu'un administrateur la lève.",
+      "suspend": "Suspendre",
+      "ban": "Bannir",
+      "reinstate": "Rétablir le compte",
+      "confirm_ban": "Bannir ce membre et suspendre ses campagnes visibles ?",
+      "suspension": "Suspension",
+      "ban_label": "Bannissement",
+      "lifted": "Levée le {{date}}",
+      "expired": "fin de la période",
+      "replaced": "remplacée par une nouvelle sanction"
+    },
+    "staff": {
+      "help": "Un modérateur modère les campagnes, tranche les litiges, traite les signalements et consulte les membres. Il ne peut ni sanctionner, ni voir les e-mails.",
+      "role_title": "Rôle de modérateur",
+      "grant": "Donner le rôle de modérateur",
+      "revoke": "Retirer le rôle de modérateur",
+      "permissions_title": "Ce que permet chaque rôle",
+      "admin_cli": "Le rôle d'administrateur se donne uniquement depuis le serveur : php artisan admin:grant adresse@exemple.com"
+    },
+    "plans": {
+      "help": "Les changements valent pour les prochains paiements et pour le quota de campagnes actives. Les périodes déjà payées ne changent pas.",
+      "name_fr": "Nom (français)",
+      "name_en": "Nom (anglais)",
+      "max_active_campaigns": "Campagnes actives au maximum",
+      "price_monthly": "Prix par mois ({{currency}})",
+      "price_yearly": "Prix par an ({{currency}})",
+      "price_help": "Montant entier, multiple de 5, au moins 100.",
+      "is_active": "Proposée à l'achat"
+    },
+    "reports": {
+      "help": "Clore un signalement exige une décision écrite. Les autres signalements ouverts sur le même contenu sont clos avec elle, et leurs auteurs sont prévenus.",
+      "status": {
+        "open": "Ouverts",
+        "resolved": "Fondés",
+        "dismissed": "Sans suite"
+      },
+      "type": {
+        "user": "Membre",
+        "campaign": "Campagne",
+        "message": "Message",
+        "deleted": "Contenu supprimé"
+      },
+      "empty": "Aucun signalement.",
+      "examine": "Examiner",
+      "close": "Fermer",
+      "same_target_one": "{{count}} signalement sur ce contenu",
+      "same_target_other": "{{count}} signalements sur ce contenu",
+      "member": "Membre",
+      "campaign": "Campagne",
+      "message_from": "Message de",
+      "target_deleted": "Le contenu signalé a été supprimé.",
+      "reported_by": "Signalé par {{username}} le {{date}}",
+      "decision": "Décision de {{username}} le {{date}}",
+      "message_logged": "Message privé : cet affichage est journalisé.",
+      "actions_help": "S'il faut agir, suspendez la campagne depuis sa page, ou sanctionnez le membre depuis sa fiche, puis clôturez le signalement.",
+      "resolution": "Décision (visible par l'équipe)",
+      "resolution_required": "Indiquez votre décision.",
+      "resolve": "Signalement fondé",
+      "dismiss": "Classer sans suite"
+    },
+    "audit": {
+      "action": "Action",
+      "action_help": "Par exemple : user, report, campaign.suspended",
+      "actor": "Auteur",
+      "date": "Date",
+      "target": "Cible",
+      "details": "Détails",
+      "empty": "Aucune entrée.",
+      "system": "Système",
+      "actions": {
+        "user_suspended": "Membre suspendu",
+        "user_banned": "Membre banni",
+        "user_reinstated": "Membre rétabli",
+        "user_suspension_expired": "Fin de suspension",
+        "report_resolved": "Signalement fondé",
+        "report_dismissed": "Signalement sans suite",
+        "role_granted": "Rôle donné",
+        "role_revoked": "Rôle retiré",
+        "plan_updated": "Offre modifiée",
+        "dispute_resolved": "Litige tranché",
+        "campaign_published": "Campagne publiée",
+        "campaign_draft": "Modifications demandées",
+        "campaign_suspended": "Campagne suspendue"
+      }
+    }
   }
 }

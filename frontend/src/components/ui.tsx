@@ -184,6 +184,12 @@ const statusStyles: Record<string, string> = {
   dispute_open: 'bg-red-100 text-red-800',
   dispute_resolved: 'bg-emerald-100 text-emerald-800',
   dispute_withdrawn: 'bg-slate-100 text-slate-500',
+  account_active: 'bg-emerald-100 text-emerald-800',
+  account_suspended: 'bg-amber-100 text-amber-800',
+  account_banned: 'bg-red-100 text-red-800',
+  report_open: 'bg-amber-100 text-amber-800',
+  report_resolved: 'bg-emerald-100 text-emerald-800',
+  report_dismissed: 'bg-slate-100 text-slate-500',
 }
 
 export function Badge({ children, tone = 'bg-slate-100 text-slate-700' }: { children: ReactNode; tone?: string }) {

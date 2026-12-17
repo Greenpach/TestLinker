@@ -3,6 +3,7 @@
 namespace App\Modules\Rewards\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Moderation\Models\AdminLog;
 use App\Modules\Rewards\Actions\SettleDispute;
 use App\Modules\Rewards\Enums\DisputeOutcome;
 use App\Modules\Rewards\Enums\DisputeStatus;
@@ -49,6 +50,7 @@ class DisputeModerationController extends Controller
             'resolution' => ['required', 'string', 'max:2000'],
         ]);
         $settle->resolve($dispute, $request->user(), DisputeOutcome::from($data['outcome']), $data['resolution']);
+        AdminLog::record($request->user(), 'dispute.resolved', $dispute, ['outcome' => $data['outcome'], 'resolution' => $data['resolution']]);
 
         return $this->detail($dispute);
     }

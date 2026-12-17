@@ -18,7 +18,8 @@
     "candidacies": "My applications",
     "messages": "Messages",
     "unread_conversations": "unread conversations",
-    "premium": "Plans"
+    "premium": "Plans",
+    "admin": "Administration"
   },
   "common": {
     "save": "Save",
@@ -381,7 +382,9 @@
       "subscription.activated": "Your {{plan}} subscription is active until {{date}}.",
       "subscription.expiring": "Your {{plan}} subscription ends on {{date}}.",
       "subscription.expired": "Your {{plan}} subscription has ended.",
-      "payment.failed": "Your payment for the {{plan}} plan did not go through."
+      "payment.failed": "Your payment for the {{plan}} plan did not go through.",
+      "report.resolved": "Your report was reviewed: action has been taken.",
+      "report.dismissed": "Your report was reviewed and dismissed."
     }
   },
   "avatar": {
@@ -769,5 +772,172 @@
     "succeeded": "Payment confirmed: your {{plan}} subscription is active.",
     "failed": "The provider did not confirm the payment. No subscription was activated and you owe nothing. You can try again.",
     "back": "View my subscription"
+  },
+  "admin": {
+    "title": "Administration",
+    "sections": {
+      "dashboard": "Dashboard",
+      "reports": "Reports",
+      "moderation": "Campaigns and disputes",
+      "members": "Members",
+      "staff": "Team",
+      "plans": "Plans",
+      "audit": "Audit log"
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}} of {{last}}",
+    "by": "by {{username}}",
+    "account_status": {
+      "active": "Active",
+      "suspended": "Suspended",
+      "banned": "Banned"
+    },
+    "roles": {
+      "admin": "Administrator",
+      "moderator": "Moderator"
+    },
+    "permissions": {
+      "campaigns_moderate": "Moderate campaigns",
+      "reports_handle": "Handle reports",
+      "users_view": "View members",
+      "users_suspend": "Suspend or ban a member, see their email",
+      "disputes_handle": "Settle disputes",
+      "roles_manage": "Manage the moderation team",
+      "plans_manage": "Edit plans, see revenue",
+      "audit_view": "Read the audit log"
+    },
+    "dashboard": {
+      "to_handle": "To handle",
+      "pending_moderation": "Campaigns to moderate",
+      "reports_open": "Open reports",
+      "disputes_open": "Open disputes",
+      "members": "Members",
+      "users_total": "Registered members",
+      "users_new": "New (7 days)",
+      "users_suspended": "Suspended",
+      "users_banned": "Banned",
+      "campaigns": "Campaigns",
+      "campaigns_public": "Visible in the catalog",
+      "campaigns_suspended": "Suspended",
+      "billing": "Subscriptions",
+      "premium_active": "Premium subscribers",
+      "revenue_30d": "Confirmed payments (30 days)",
+      "revenue_30d_count_one": "{{count}} confirmed payment (30 days)",
+      "revenue_30d_count_other": "{{count}} confirmed payments (30 days)"
+    },
+    "members": {
+      "search": "Search",
+      "search_help": "Username, or exact email address (administrators).",
+      "status": "Status",
+      "all": "All",
+      "staff_only": "Team only",
+      "search_button": "Filter",
+      "empty": "No member found.",
+      "since": "Joined on {{date}}",
+      "back": "← All members",
+      "unverified": "email not verified",
+      "plan": "Plan: {{plan}}",
+      "public_profile": "View public profile",
+      "stats": {
+        "applications": "Apps",
+        "campaigns": "Campaigns",
+        "candidacies": "Applications sent",
+        "reports_received_open": "Open reports about them",
+        "reports_sent": "Reports sent"
+      },
+      "sanctions": "Sanction history",
+      "no_sanction": "No sanction."
+    },
+    "sanction": {
+      "title": "Sanction",
+      "help": "The member is signed out immediately and notified by email with the reason. Banning also suspends their visible campaigns; they are not reinstated automatically.",
+      "reason": "Reason (sent to the member)",
+      "until": "Suspend until",
+      "until_help": "Optional. Without a date, the suspension lasts until an administrator lifts it.",
+      "suspend": "Suspend",
+      "ban": "Ban",
+      "reinstate": "Reinstate account",
+      "confirm_ban": "Ban this member and suspend their visible campaigns?",
+      "suspension": "Suspension",
+      "ban_label": "Ban",
+      "lifted": "Lifted on {{date}}",
+      "expired": "end of period",
+      "replaced": "replaced by a new sanction"
+    },
+    "staff": {
+      "help": "A moderator moderates campaigns, settles disputes, handles reports and views members. They cannot sanction or see emails.",
+      "role_title": "Moderator role",
+      "grant": "Give moderator role",
+      "revoke": "Remove moderator role",
+      "permissions_title": "What each role allows",
+      "admin_cli": "The administrator role is only given from the server: php artisan admin:grant address@example.com"
+    },
+    "plans": {
+      "help": "Changes apply to future payments and to the active campaign quota. Periods already paid do not change.",
+      "name_fr": "Name (French)",
+      "name_en": "Name (English)",
+      "max_active_campaigns": "Maximum active campaigns",
+      "price_monthly": "Monthly price ({{currency}})",
+      "price_yearly": "Yearly price ({{currency}})",
+      "price_help": "Whole amount, multiple of 5, at least 100.",
+      "is_active": "Available for purchase"
+    },
+    "reports": {
+      "help": "Closing a report requires a written decision. Other open reports on the same content are closed with it, and their authors are notified.",
+      "status": {
+        "open": "Open",
+        "resolved": "Upheld",
+        "dismissed": "Dismissed"
+      },
+      "type": {
+        "user": "Member",
+        "campaign": "Campaign",
+        "message": "Message",
+        "deleted": "Deleted content"
+      },
+      "empty": "No reports.",
+      "examine": "Examine",
+      "close": "Close",
+      "same_target_one": "{{count}} report on this content",
+      "same_target_other": "{{count}} reports on this content",
+      "member": "Member",
+      "campaign": "Campaign",
+      "message_from": "Message from",
+      "target_deleted": "The reported content has been deleted.",
+      "reported_by": "Reported by {{username}} on {{date}}",
+      "decision": "Decision by {{username}} on {{date}}",
+      "message_logged": "Private message: this view is logged.",
+      "actions_help": "If action is needed, suspend the campaign from its page, or sanction the member from their profile, then close the report.",
+      "resolution": "Decision (visible to the team)",
+      "resolution_required": "Enter your decision.",
+      "resolve": "Report upheld",
+      "dismiss": "Dismiss"
+    },
+    "audit": {
+      "action": "Action",
+      "action_help": "For example: user, report, campaign.suspended",
+      "actor": "Author",
+      "date": "Date",
+      "target": "Target",
+      "details": "Details",
+      "empty": "No entries.",
+      "system": "System",
+      "actions": {
+        "user_suspended": "Member suspended",
+        "user_banned": "Member banned",
+        "user_reinstated": "Member reinstated",
+        "user_suspension_expired": "Suspension ended",
+        "report_resolved": "Report upheld",
+        "report_dismissed": "Report dismissed",
+        "role_granted": "Role given",
+        "role_revoked": "Role removed",
+        "plan_updated": "Plan edited",
+        "dispute_resolved": "Dispute settled",
+        "campaign_published": "Campaign published",
+        "campaign_draft": "Changes requested",
+        "campaign_suspended": "Campaign suspended"
+      }
+    }
   }
 }

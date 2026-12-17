@@ -21,6 +21,9 @@ export interface Me {
   show_country: boolean
   roles: string[]
   can_moderate: boolean
+  /** Modérateur ou administrateur : accès à l'espace d'administration (lot 7). */
+  is_staff: boolean
+  permissions: string[]
   created_at: string
 }
 

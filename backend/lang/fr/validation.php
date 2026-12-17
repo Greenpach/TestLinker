@@ -90,6 +90,13 @@ return [
     'blocked' => 'Impossible d\'envoyer ce message : l\'un de vous deux a bloqué l\'autre.',
     'block_self' => 'Vous ne pouvez pas vous bloquer vous-même.',
     'report_self' => 'Vous ne pouvez pas vous signaler vous-même.',
+    'report_closed' => 'Ce signalement est déjà traité.',
+    'sanction_self' => 'Vous ne pouvez pas vous sanctionner vous-même.',
+    'sanction_admin' => 'Un administrateur ne peut pas être sanctionné. Retirez-lui d\'abord son rôle.',
+    'not_sanctioned' => 'Ce compte n\'est ni suspendu ni banni.',
+    'staff_inactive' => 'Ce rôle ne peut être donné qu\'à un compte actif dont l\'e-mail est vérifié.',
+    'free_plan_locked' => 'L\'offre gratuite reste gratuite et toujours disponible.',
+    'paid_plan_price' => 'Une offre payante coûte au moins 100 par période.',
     'reports_closed' => 'Cette participation n\'accepte plus de rapports.',
     'testing_email_hidden' => 'L\'e-mail de test n\'est visible que pour un candidat sélectionné.',
 

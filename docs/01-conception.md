@@ -169,9 +169,9 @@ Toutes les tables utilisent InnoDB, des clés étrangères, des dates en UTC et 
 | `plans` | code, name, max_active_campaigns, features (JSON), prices |
 | `subscriptions` | user_id, plan_id, status, period, starts_at, ends_at, renews, cancelled_at, provider_ref |
 | `payments` | subscription_id, amount, currency, status, provider, provider_ref, raw_event (JSON), timestamps |
-| `reports` (signalements) | reporter_id, reportable (polymorphe), reason, status, handled_by |
-| `sanctions` | user_id, type, reason, starts_at, ends_at, issued_by |
-| `admin_logs` | actor_id, action, target, payload, ip, created_at |
+| `reports` (signalements) | reporter_id, reportable (polymorphe), reason, details, status (`open`/`resolved`/`dismissed`), resolution, handled_by, handled_at |
+| `sanctions` | user_id, type (`suspension`/`ban`), reason, starts_at, ends_at (facultatif), issued_by, lifted_at, lifted_by, lift_reason |
+| `admin_logs` | actor_id, action, target (polymorphe), payload (JSON, jamais de donnée privée), ip, created_at. Lignes immuables |
 | `status_histories` | entity_type, entity_id, from_status, to_status, actor_id, reason, created_at |
 
 ---
@@ -261,7 +261,7 @@ Pour les campagnes Android, un **compteur indicatif de 14 jours** part de la dat
 - **Litiges** (`disputes`) : ouverts par une contestation (participation par le développeur, réception par le testeur). L'autre partie répond ; l'auteur peut retirer son litige ; un modérateur (`disputes.handle`), qui ne peut pas être partie, tranche avec un motif envoyé aux deux. Sur un litige uniquement, le modérateur peut afficher l'e-mail de test, et l'accès est journalisé.
 - **Messagerie** (Q9) : une conversation par candidature, entre le développeur et ce candidat. Messages en texte brut (2000 caractères au plus), lus par interrogation régulière (pas de temps réel en V1).
 - **Blocage** : empêche tout message dans les deux sens ; le membre bloqué n'est pas prévenu. Il n'empêche pas (encore) de candidater.
-- **Signalements** (`reports`) : un membre, une campagne ou un message reçu. Enregistrés pour les modérateurs ; l'écran de traitement arrive au lot 7.
+- **Signalements** (`reports`) : un membre, une campagne ou un message reçu. Enregistrés pour les modérateurs, qui les traitent depuis le lot 7 (§6.8).
 - **Réputation** (Q16), formule publique affichée avec son détail sur le profil :
 
   `note = 50 + min(30, 6 × tests validés) + min(10, 2 × tests avec au moins un rapport) + min(10, mois d'ancienneté) − 10 × abandons décidés par le testeur − 15 × litiges perdus sur une participation`, bornée entre 0 et 100.
@@ -272,13 +272,34 @@ Pour les campagnes Android, un **compteur indicatif de 14 jours** part de la dat
 
 > **Désactivé pour le moment (décision d'Issiaka du 17/12/2026 : « pas de paiement pour le moment, tout doit être gratuit »).** Le code reste en place, mais les routes d'offres et de paiement répondent 404, la PWA n'affiche ni « Offres » ni « Mon abonnement », et chacun a gratuitement le quota de l'offre la plus haute (10 campagnes actives). Pour réactiver : `BILLING_ENABLED=true` dans `backend/.env` et `VITE_BILLING_ENABLED=true` dans `frontend/.env`.
 
-- **Offres** (`plans`) : « Gratuit » (2 campagnes actives) et « Premium » (10 campagnes actives, **3 000 XOF par mois ou 30 000 XOF par an : prix et quota provisoires, à valider**). Elles sont en base et modifiables sans toucher au code (écran d'administration au lot 7).
+- **Offres** (`plans`) : « Gratuit » (2 campagnes actives) et « Premium » (10 campagnes actives, **3 000 XOF par mois ou 30 000 XOF par an : prix et quota provisoires, à valider**). Elles sont en base et modifiables sans toucher au code (écran d'administration depuis le lot 7).
 - **Prestataire** (Q10) : **CinetPay**, qui accepte en Côte d'Ivoire le mobile money (Orange, MTN, Moov, Wave) et la carte bancaire, en XOF. Il est branché derrière l'interface `PaymentGateway` : en changer revient à écrire une autre classe. En local et dans les tests, un prestataire **simulé** (`fake`) le remplace ; il est refusé en production.
 - **Abonnement prépayé**, sans renouvellement automatique (le mobile money ne permet pas de prélever) : on paie 1 mois ou 1 an. Repayer pendant une période en cours la prolonge à partir de sa date de fin. Un rappel est envoyé 7 jours avant la fin.
 - **Activation** : seulement quand le prestataire confirme le paiement. La notification (webhook) est signée et vérifiée, puis le statut est **redemandé à l'API du prestataire** ; le montant et la devise doivent correspondre. Le retour du navigateur ne compte jamais. Le traitement est idempotent : une notification répétée n'active pas deux fois la même période.
 - **Fin de période** : l'offre gratuite s'applique de nouveau. Les campagnes déjà actives continuent ; seules les nouvelles soumissions respectent la limite.
 - **Tâche planifiée** `billing:maintain` (toutes les heures) : revérifie les paiements en attente, abandonne ceux restés sans réponse 48 h, envoie les rappels et clôt les périodes terminées.
 - **Mise en ligne** : ouvrir un compte marchand CinetPay, puis renseigner `BILLING_GATEWAY=cinetpay`, `CINETPAY_API_KEY`, `CINETPAY_SITE_ID` et `CINETPAY_SECRET_KEY` dans le `.env` du serveur (jamais sur GitHub), et ajouter la tâche cron `* * * * * php artisan schedule:run`. L'adresse de notification est `https://api.<domaine>/api/v1/billing/webhooks/cinetpay` (CinetPay refuse les adresses `localhost`).
+
+### 6.8 Administration (lot 7)
+
+Espace `/admin` de la PWA et routes `/api/v1/admin/*`. Chaque route vérifie, côté serveur, un rôle d'administration puis une permission, **avant** de chercher la ressource. Toutes les décisions sont inscrites au journal d'audit `admin_logs` (immuable), en plus de l'historique des statuts.
+
+| Permission | Modérateur | Admin | Ce qu'elle permet |
+|---|:-:|:-:|---|
+| `campaigns.moderate` | ✅ | ✅ | File de modération des campagnes (lot 2) |
+| `disputes.handle` | ✅ | ✅ | Trancher les litiges (lot 5) |
+| `reports.handle` | ✅ | ✅ | Traiter les signalements |
+| `users.view` | ✅ | ✅ | Rechercher et consulter les membres (sans leur e-mail) |
+| `users.suspend` | ❌ | ✅ | Suspendre, bannir, rétablir ; voir l'e-mail d'un membre |
+| `roles.manage` | ❌ | ✅ | Donner ou retirer le rôle de modérateur |
+| `plans.manage` | ❌ | ✅ | Modifier les offres ; voir les abonnés et les revenus |
+| `audit.view` | ❌ | ✅ | Lire le journal d'audit |
+
+- **Tableau de bord** : files à traiter (campagnes à modérer, signalements et litiges ouverts), membres, campagnes ; abonnés et paiements confirmés sur 30 jours pour l'administrateur.
+- **Sanctions** : suspension, avec une date de fin facultative, ou bannissement définitif ; motif obligatoire, envoyé au membre par e-mail. Le membre est déconnecté de tous ses appareils. Une nouvelle sanction remplace celle en cours. Un bannissement suspend aussi les campagnes visibles du membre ; au rétablissement, elles restent suspendues jusqu'à la décision d'un modérateur. Personne ne se sanctionne soi-même, et un administrateur ne peut pas être sanctionné. La tâche `moderation:lift-expired` (toutes les 15 minutes) lève les suspensions arrivées à échéance ; la connexion du membre le fait aussi.
+- **Signalements** : le modérateur les clôt comme fondés ou sans suite, avec une décision écrite. Les autres signalements ouverts sur le même contenu sont clos en même temps ; chaque auteur reçoit une notification, sans détail sur la mesure prise. Le texte d'un message signalé ne s'affiche que dans le détail, et cet affichage est journalisé. Pour agir, le modérateur suspend la campagne (file de modération) ou un administrateur sanctionne le membre.
+- **Équipe** : seul le rôle de modérateur se donne depuis l'écran (compte actif, e-mail vérifié). Le rôle d'administrateur se donne depuis le serveur : `php artisan admin:grant adresse@exemple.com` (`--revoke` pour le retirer, jamais le dernier administrateur).
+- **Offres** : nom, quota de campagnes actives, prix (entiers, multiples de 5) et disponibilité. L'offre gratuite reste gratuite et disponible. Les nouveaux prix valent pour les prochains paiements.
 
 ---
 

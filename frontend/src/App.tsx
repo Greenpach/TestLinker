@@ -2,6 +2,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import Layout from './components/Layout'
 import NotFoundPage from './components/NotFoundPage'
+import AdminDashboardPage from './features/admin/AdminDashboardPage'
+import AdminLayout from './features/admin/AdminLayout'
+import AuditPage from './features/admin/AuditPage'
+import MemberPage from './features/admin/MemberPage'
+import MembersPage from './features/admin/MembersPage'
+import PlansAdminPage from './features/admin/PlansAdminPage'
+import ReportsPage from './features/admin/ReportsPage'
+import StaffPage from './features/admin/StaffPage'
 import ForgotPasswordPage from './features/auth/ForgotPasswordPage'
 import { GuestOnly, RequireAuth } from './features/auth/guards'
 import LoginPage from './features/auth/LoginPage'
@@ -42,6 +50,19 @@ const routes = [
       { path: '/dev/campaigns/:id', element: <RequireAuth><DevCampaignPage /></RequireAuth> },
       { path: '/dev/campaigns/:id/edit', element: <RequireAuth><CampaignFormPage /></RequireAuth> },
       { path: '/moderation', element: <RequireAuth><ModerationPage /></RequireAuth> },
+      {
+        path: '/admin',
+        element: <RequireAuth><AdminLayout /></RequireAuth>,
+        children: [
+          { index: true, element: <AdminDashboardPage /> },
+          { path: 'members', element: <MembersPage /> },
+          { path: 'members/:id', element: <MemberPage /> },
+          { path: 'reports', element: <ReportsPage /> },
+          { path: 'staff', element: <StaffPage /> },
+          { path: 'plans', element: <PlansAdminPage /> },
+          { path: 'audit', element: <AuditPage /> },
+        ],
+      },
       { path: '/candidacies', element: <RequireAuth><MyCandidaciesPage /></RequireAuth> },
       { path: '/candidacies/:id/test', element: <RequireAuth><MyTestPage /></RequireAuth> },
       { path: '/messages', element: <RequireAuth><MessagesPage /></RequireAuth> },

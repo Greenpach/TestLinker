@@ -19,12 +19,16 @@ class DatabaseSeeder extends Seeder
             $admin->profile->update(['username' => 'demo_admin']);
             $admin->roles()->syncWithoutDetaching(Role::where('name', Role::ADMIN)->pluck('id'));
 
+            $moderator = User::factory()->create(['email' => 'moderateur@testlinker.local']);
+            $moderator->profile->update(['username' => 'demo_moderateur']);
+            $moderator->roles()->syncWithoutDetaching(Role::where('name', Role::MODERATOR)->pluck('id'));
+
             $member = User::factory()->create(['email' => 'membre@testlinker.local']);
             $member->profile->update(['username' => 'demo_membre']);
 
             $this->call(DemoCatalogSeeder::class);
 
-            $this->command?->info('Comptes de démo : admin@testlinker.local / membre@testlinker.local — mot de passe : '.UserFactory::PASSWORD);
+            $this->command?->info('Comptes de démo : admin@testlinker.local / moderateur@testlinker.local / membre@testlinker.local — mot de passe : '.UserFactory::PASSWORD);
         }
     }
 }

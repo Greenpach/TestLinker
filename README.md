@@ -25,7 +25,7 @@
 | 4 | Liens de test et participations, rapports, validation ; modifier une campagne publiée la renvoie en modération | ✅ |
 | 5 | Récompenses déclaratives et litiges, messagerie, blocage, signalements, réputation | ✅ |
 | 6 | Offres, abonnement Premium, paiement (CinetPay ou prestataire simulé), quotas. **Paiement désactivé pour le moment : tout est gratuit** | ✅ |
-| 7 | Administration | à faire |
+| 7 | Administration : tableau de bord, membres et sanctions, signalements, équipe de modération, offres, journal d'audit | ✅ |
 | 8 | Stabilisation et mise en ligne | à faire |
 
 ---
@@ -104,16 +104,17 @@ Créés par `php artisan migrate --seed` :
 | E-mail | Mot de passe | Rôle |
 |---|---|---|
 | `admin@testlinker.local` | `password-de-test` | administrateur |
+| `moderateur@testlinker.local` | `password-de-test` | modérateur |
 | `membre@testlinker.local` | `password-de-test` | membre |
 | `dev@testlinker.local` | `password-de-test` | membre, auteur des campagnes de démonstration |
 
-Le compte administrateur peut aussi modérer : il voit le menu **Modération**.
+Les comptes administrateur et modérateur voient le menu **Administration** (la modération des campagnes et des litiges s'y trouve, rubrique **Campagnes et litiges**).
 
 ### Essayer le lot 2
 
 1. Connectez-vous avec `membre@testlinker.local`, ouvrez **Espace développeur** et créez une application, puis une campagne.
 2. Cochez l'engagement de conformité et cliquez sur **Envoyer en modération**.
-3. Déconnectez-vous, connectez-vous avec `admin@testlinker.local`, ouvrez **Modération** : publiez la campagne ou demandez des modifications.
+3. Déconnectez-vous, connectez-vous avec `admin@testlinker.local`, ouvrez **Administration**, puis **Campagnes et litiges** : publiez la campagne ou demandez des modifications.
 4. La campagne apparaît dans le catalogue de la page d'accueil. Le membre reçoit une notification.
 
 ### Essayer le lot 3
@@ -156,6 +157,20 @@ php artisan schedule:work
 ```
 
 Pour la mise en ligne avec CinetPay, voir `docs/01-conception.md` §6.7.
+
+### Essayer le lot 7
+
+1. Avec `membre@testlinker.local`, signalez une campagne du catalogue (bouton **Signaler** sur sa page).
+2. Connectez-vous avec `moderateur@testlinker.local` et ouvrez **Administration** : le tableau de bord compte le signalement ouvert. Dans **Signalements**, examinez-le et clôturez-le (fondé ou sans suite, décision obligatoire). Le membre reçoit une notification.
+3. Le modérateur consulte les **Membres** mais ne peut pas sanctionner. Connectez-vous avec `admin@testlinker.local` : dans la fiche d'un membre, suspendez-le (avec ou sans date de fin), bannissez-le ou rétablissez-le, motif obligatoire. Le membre est déconnecté immédiatement.
+4. L'administrateur gère aussi l'**Équipe** (donner ou retirer le rôle de modérateur depuis la fiche d'un membre), les **Offres** (nom, quota, prix) et lit le **Journal** de toutes les décisions.
+5. Les suspensions datées se lèvent seules : laissez tourner `php artisan schedule:work` (voir le lot 6), ou reconnectez-vous après la date de fin.
+
+**En production**, créez le premier administrateur depuis le serveur, après son inscription sur la PWA :
+
+```bash
+php artisan admin:grant adresse@exemple.com
+```
 
 ### Où voir les e-mails en développement ?
 

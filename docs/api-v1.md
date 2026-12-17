@@ -1,4 +1,4 @@
-# API v1 — routes disponibles (lots 1 à 4)
+# API v1 — routes disponibles (lots 1 à 7)
 
 Préfixe : `/api/v1`. Réponses en JSON. Langue des messages : en-tête `Accept-Language` (`fr` par défaut, ou `en`).
 
@@ -170,7 +170,7 @@ Messagerie (Q9) : uniquement entre le développeur d'une campagne et l'un de ses
 | GET | `/me/blocks` | Membres que j'ai bloqués |
 | POST | `/me/blocks` | `username`. **201** (ou 200 si déjà bloqué). Le membre bloqué n'est pas prévenu |
 | DELETE | `/me/blocks/{username}` | Débloque |
-| POST | `/reports` | `type` (`user`, `campaign`, `message`), `id` (pseudo ou identifiant), `reason` (`spam`, `scam`, `abuse`, `inappropriate`, `other`), `details?`. **201** (200 si déjà signalé et encore ouvert). Un message ne peut être signalé que par son destinataire. Traitement par les modérateurs au lot 7 |
+| POST | `/reports` | `type` (`user`, `campaign`, `message`), `id` (pseudo ou identifiant), `reason` (`spam`, `scam`, `abuse`, `inappropriate`, `other`), `details?`. **201** (200 si déjà signalé et encore ouvert). Un message ne peut être signalé que par son destinataire. Traité par les modérateurs dans `/admin/reports` |
 
 ## Modération (permission `campaigns.moderate`)
 
@@ -192,6 +192,33 @@ Chaque décision est inscrite dans l'historique des statuts et notifiée au dév
 | GET | `/moderation/disputes/{id}` | Détail : les deux versions, la participation, la récompense et les rapports du testeur |
 | POST | `/moderation/disputes/{id}/resolve` | `outcome` (`in_favor_of_opener` ou `in_favor_of_respondent`), `resolution` obligatoire, envoyé aux deux parties. Refusé si le modérateur est partie au litige |
 | GET | `/moderation/disputes/{id}/testing-email` | E-mail de test du testeur, sur un litige uniquement ; chaque affichage est journalisé (`sensitive_accesses`) |
+
+## Administration (lot 7)
+
+Toutes les routes `/admin/*` exigent une session d'un compte actif ayant un rôle d'administration (sinon **401** pour un visiteur, **403** pour un membre), puis la permission indiquée. La permission est vérifiée **avant** de chercher la ressource : un membre reçoit 403 même pour un identifiant inexistant. L'administrateur a toutes les permissions. Chaque décision est inscrite au journal `admin_logs`. 60 requêtes par minute.
+
+| Méthode | Route | Permission | Description |
+|---|---|---|---|
+| GET | `/admin/dashboard` | rôle d'administration | `users` (`total`, `new_7d`, `suspended`, `banned`), `campaigns` (`pending_moderation`, `public`, `suspended`), `reports_open`, `disputes_open` ; `billing` (`premium_active`, `revenue_30d` par devise) avec `plans.manage` |
+| GET | `/admin/users?q=&status=&staff=1&page=` | `users.view` | 20 par page. `q` : partie du pseudonyme, ou e-mail exact (avec `users.suspend`). `email` n'est renvoyé qu'avec `users.suspend` |
+| GET | `/admin/users/{id}` | `users.view` | Fiche : `details` (`stats`, `plan`, `plan_ends_at`, `sanctions`) |
+| POST | `/admin/users/{id}/suspend` | `users.suspend` | `reason`, `until?` (date future, moins de 5 ans). Déconnecte le membre partout et le prévient par e-mail. Remplace une sanction en cours |
+| POST | `/admin/users/{id}/ban` | `users.suspend` | `reason`. Suspend aussi ses campagnes `published`, `recruitment_full` et `in_progress` |
+| POST | `/admin/users/{id}/reinstate` | `users.suspend` | `reason`. Les campagnes suspendues ne sont pas rétablies automatiquement |
+| GET | `/admin/reports?status=open\|resolved\|dismissed&type=&page=` | `reports.handle` | File des signalements (ouverts : les plus anciens d'abord), avec `open_reports_on_target` |
+| GET | `/admin/reports/{id}` | `reports.handle` | Détail. Pour un message, son texte (`target.body`) ; l'affichage est journalisé (`sensitive_accesses`) |
+| POST | `/admin/reports/{id}/resolve` | `reports.handle` | Fondé. `resolution` obligatoire. Clôt aussi les autres signalements ouverts sur le même contenu (`meta.reports_closed`) et prévient leurs auteurs |
+| POST | `/admin/reports/{id}/dismiss` | `reports.handle` | Sans suite. Mêmes règles |
+| GET | `/admin/staff` | `roles.manage` | Membres de l'équipe et permissions de chaque rôle |
+| POST | `/admin/users/{id}/roles` | `roles.manage` | `role` : `moderator` seulement. Compte actif et e-mail vérifié |
+| DELETE | `/admin/users/{id}/roles/moderator` | `roles.manage` | Retire le rôle |
+| GET | `/admin/plans` | `plans.manage` | Toutes les offres, y compris inactives |
+| PUT | `/admin/plans/{id}` | `plans.manage` | `name_fr`, `name_en`, `max_active_campaigns`, `price_monthly`, `price_yearly` (entiers, multiples de 5, au moins 100 pour une offre payante), `is_active`. L'offre gratuite reste à 0 et active |
+| GET | `/admin/audit-logs?action=&actor=&target_type=&target_id=&page=` | `audit.view` | Journal, 50 par page, du plus récent au plus ancien. `action` : exacte ou préfixe (`user`, `report`…) |
+
+Actions journalisées : `campaign.published`, `campaign.draft`, `campaign.suspended` (décisions de modération), `dispute.resolved`, `report.resolved`, `report.dismissed`, `user.suspended`, `user.banned`, `user.reinstated`, `user.suspension_expired` (sans auteur), `role.granted`, `role.revoked`, `plan.updated`.
+
+Le profil `/me` renvoie aussi `is_staff` et `permissions` (vide pour un membre).
 
 ## Offres et abonnement (lot 6)
 
