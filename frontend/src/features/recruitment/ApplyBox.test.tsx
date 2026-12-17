@@ -8,7 +8,7 @@ import ApplyBox from './ApplyBox'
 
 const me: Me = {
   id: 1, username: 'testeuse', email: 'compte@example.com', email_verified: true, country_code: 'CI', locale: 'fr',
-  bio: null, avatar_url: null, show_country: true, roles: [], can_moderate: false, created_at: '2026-12-01T00:00:00Z',
+  bio: null, avatar_url: null, show_country: true, roles: [], can_moderate: false, is_staff: false, permissions: [], created_at: '2026-12-01T00:00:00Z',
 }
 
 const campaign = {
