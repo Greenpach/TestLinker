@@ -7,6 +7,7 @@ use App\Modules\Catalog\Actions\ChangeCampaignStatus;
 use App\Modules\Catalog\Enums\CampaignStatus;
 use App\Modules\Catalog\Http\Resources\CampaignResource;
 use App\Modules\Catalog\Models\Campaign;
+use App\Modules\Moderation\Models\AdminLog;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Gate;
@@ -70,7 +71,9 @@ class ModerationController extends Controller
     {
         $reason = $request->validate(['reason' => [$reasonRequired ? 'required' : 'nullable', 'string', 'max:2000']])['reason'] ?? null;
 
+        $from = $campaign->status;
         $change($campaign, $to, $request->user(), $reason, notifyOwner: true);
+        AdminLog::record($request->user(), 'campaign.'.$to->value, $campaign, array_filter(['from' => $from, 'reason' => $reason]));
 
         $campaign = $campaign->fresh(self::WITH);
         Campaign::preloadCountries([$campaign]);

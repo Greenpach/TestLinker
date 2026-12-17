@@ -16,6 +16,12 @@ use App\Modules\Identity\Http\Controllers\EmailVerificationController;
 use App\Modules\Identity\Http\Controllers\MeController;
 use App\Modules\Identity\Http\Controllers\PasswordResetController;
 use App\Modules\Identity\Http\Controllers\PublicProfileController;
+use App\Modules\Moderation\Http\Controllers\AuditLogController;
+use App\Modules\Moderation\Http\Controllers\DashboardController;
+use App\Modules\Moderation\Http\Controllers\MemberController;
+use App\Modules\Moderation\Http\Controllers\PlanAdminController;
+use App\Modules\Moderation\Http\Controllers\ReportModerationController;
+use App\Modules\Moderation\Http\Controllers\StaffController;
 use App\Modules\Notifications\Http\Controllers\NotificationController;
 use App\Modules\Recruitment\Http\Controllers\CandidacyController;
 use App\Modules\Recruitment\Http\Controllers\CandidateController;
@@ -147,7 +153,7 @@ Route::prefix('v1')->group(function () {
         Route::post('disputes/{dispute}/respond', [DisputeController::class, 'respond'])->whereNumber('dispute');
         Route::post('disputes/{dispute}/withdraw', [DisputeController::class, 'withdraw'])->whereNumber('dispute');
 
-        // Signalements (lot 5) ; traitement par les modérateurs au lot 7.
+        // Signalements (lot 5) ; traités par les modérateurs dans /admin/reports (lot 7).
         Route::post('reports', [ReportController::class, 'store'])->middleware('throttle:content');
 
         Route::get('notifications', [NotificationController::class, 'index']);
@@ -170,6 +176,42 @@ Route::prefix('v1')->group(function () {
                 Route::get('disputes/{dispute}/testing-email', [DisputeModerationController::class, 'testingEmail'])->middleware('throttle:reveal');
             });
         });
+    });
+
+    // --- Administration (lot 7) -------------------------------------------
+    // Toutes ces routes exigent un rôle d'administration ; chacune vérifie en plus sa permission.
+    Route::middleware(['auth:sanctum', 'active', 'permission', 'throttle:admin'])->prefix('admin')->group(function () {
+        Route::get('dashboard', DashboardController::class);
+
+        Route::middleware('permission:users.view')->group(function () {
+            Route::get('users', [MemberController::class, 'index']);
+            Route::get('users/{user}', [MemberController::class, 'show'])->whereNumber('user');
+        });
+        Route::middleware('permission:users.suspend')->whereNumber('user')->group(function () {
+            Route::post('users/{user}/suspend', [MemberController::class, 'suspend']);
+            Route::post('users/{user}/ban', [MemberController::class, 'ban']);
+            Route::post('users/{user}/reinstate', [MemberController::class, 'reinstate']);
+        });
+
+        Route::middleware('permission:reports.handle')->whereNumber('report')->group(function () {
+            Route::get('reports', [ReportModerationController::class, 'index']);
+            Route::get('reports/{report}', [ReportModerationController::class, 'show']);
+            Route::post('reports/{report}/resolve', [ReportModerationController::class, 'resolve']);
+            Route::post('reports/{report}/dismiss', [ReportModerationController::class, 'dismiss']);
+        });
+
+        Route::middleware('permission:roles.manage')->whereNumber('user')->group(function () {
+            Route::get('staff', [StaffController::class, 'index']);
+            Route::post('users/{user}/roles', [StaffController::class, 'grant']);
+            Route::delete('users/{user}/roles/{role}', [StaffController::class, 'revoke'])->where('role', '[a-z_]+');
+        });
+
+        Route::middleware('permission:plans.manage')->group(function () {
+            Route::get('plans', [PlanAdminController::class, 'index']);
+            Route::put('plans/{plan}', [PlanAdminController::class, 'update'])->whereNumber('plan');
+        });
+
+        Route::get('audit-logs', [AuditLogController::class, 'index'])->middleware('permission:audit.view');
     });
 
     // --- Public -----------------------------------------------------------

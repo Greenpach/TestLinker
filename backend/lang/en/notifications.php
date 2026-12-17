@@ -55,4 +55,13 @@ return [
     'billing' => [
         'action' => 'View my subscription',
     ],
+    'account' => [
+        'suspended' => ['subject' => 'Your account is suspended', 'body' => 'An administrator has suspended your TestLinker account. You cannot sign in while it is suspended.'],
+        'banned' => ['subject' => 'Your account is banned', 'body' => 'An administrator has banned your TestLinker account. Your public campaigns are suspended.'],
+        'reinstated' => ['subject' => 'Your account is reinstated', 'body' => 'Your TestLinker account is active again. You can sign in.'],
+        'until' => 'Suspension ends on :date.',
+        'reason' => 'Reason: :reason',
+        'contact' => 'If you think this is a mistake, contact the TestLinker team.',
+        'action' => 'Sign in',
+    ],
 ];

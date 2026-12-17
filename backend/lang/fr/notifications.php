@@ -55,4 +55,13 @@ return [
     'billing' => [
         'action' => 'Voir mon abonnement',
     ],
+    'account' => [
+        'suspended' => ['subject' => 'Votre compte est suspendu', 'body' => 'Un administrateur a suspendu votre compte TestLinker. Vous ne pouvez plus vous connecter pendant la suspension.'],
+        'banned' => ['subject' => 'Votre compte est banni', 'body' => 'Un administrateur a banni votre compte TestLinker. Vos campagnes publiques sont suspendues.'],
+        'reinstated' => ['subject' => 'Votre compte est rétabli', 'body' => 'Votre compte TestLinker est de nouveau actif. Vous pouvez vous reconnecter.'],
+        'until' => 'Fin de la suspension : :date.',
+        'reason' => 'Motif : :reason',
+        'contact' => 'Si vous pensez qu\'il s\'agit d\'une erreur, contactez l\'équipe TestLinker.',
+        'action' => 'Se connecter',
+    ],
 ];

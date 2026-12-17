@@ -1,13 +1,17 @@
 <?php
 
 use App\Http\Middleware\EnsureAccountIsActive;
+use App\Http\Middleware\RequirePermission;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use App\Modules\Billing\Console\MaintainSubscriptions;
+use App\Modules\Moderation\Console\GrantRoleCommand;
+use App\Modules\Moderation\Console\LiftExpiredSanctionsCommand;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -19,13 +23,18 @@ return Application::configure(basePath: dirname(__DIR__))
     // Commandes rangées dans les modules (lot 6).
     ->withCommands([
         MaintainSubscriptions::class,
+        LiftExpiredSanctionsCommand::class,
+        GrantRoleCommand::class,
     ])
     ->withMiddleware(function (Middleware $middleware): void {
         // Sanctum SPA : sessions + CSRF pour les requêtes venant de la PWA.
         $middleware->statefulApi();
         $middleware->append(SecurityHeaders::class);
         $middleware->prependToGroup('api', SetLocale::class);
-        $middleware->alias(['active' => EnsureAccountIsActive::class]);
+        $middleware->alias(['active' => EnsureAccountIsActive::class, 'permission' => RequirePermission::class]);
+        // Les permissions de l'administration sont vérifiées avant de chercher la ressource :
+        // un membre reçoit 403 sans apprendre si l'identifiant existe.
+        $middleware->prependToPriorityList(SubstituteBindings::class, RequirePermission::class);
         // Derrière Cloudflare / Nginx : l'IP réelle vient des en-têtes du proxy.
         $middleware->trustProxies(at: env('TRUSTED_PROXIES', '127.0.0.1'));
         // Un invité qui appelle une route protégée reçoit 401 (pas de redirection).

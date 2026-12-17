@@ -8,6 +8,7 @@ use App\Modules\Identity\Actions\RegisterMember;
 use App\Modules\Identity\Http\Requests\LoginRequest;
 use App\Modules\Identity\Http\Requests\RegisterRequest;
 use App\Modules\Identity\Http\Resources\MeResource;
+use App\Modules\Moderation\Actions\LiftExpiredSanctions;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -27,7 +28,7 @@ class AuthController extends Controller
         return (new MeResource($user->load('profile', 'roles')))->response()->setStatusCode(201);
     }
 
-    public function login(LoginRequest $request): MeResource
+    public function login(LoginRequest $request, LiftExpiredSanctions $lift): MeResource
     {
         $credentials = $request->only('email', 'password');
 
@@ -37,6 +38,11 @@ class AuthController extends Controller
 
         /** @var User $user */
         $user = Auth::guard('web')->user();
+
+        // Une suspension datée terminée est levée dès la connexion, sans attendre la tâche planifiée.
+        if ($user->status === User::STATUS_SUSPENDED && $lift($user) > 0) {
+            $user->refresh();
+        }
 
         if (! $user->isActive()) {
             Auth::guard('web')->logout();
