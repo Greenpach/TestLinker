@@ -4,11 +4,12 @@ import { Link } from 'react-router'
 import { Alert, Card } from '../../components/ui'
 import { useMe } from '../auth/useAuth'
 import AvatarSection from './AvatarSection'
+import BlocksSection from './BlocksSection'
 import DevicesSection from './DevicesSection'
 import ProfileForm from './ProfileForm'
 import SecuritySection from './SecuritySection'
 
-type Tab = 'profile' | 'devices' | 'security'
+type Tab = 'profile' | 'devices' | 'security' | 'blocks'
 
 export default function AccountPage() {
   const { t } = useTranslation()
@@ -28,7 +29,7 @@ export default function AccountPage() {
         </Alert>
       )}
       <div role="tablist" aria-label={t('account.title')} className="flex gap-2 border-b border-slate-200">
-        {(['profile', 'devices', 'security'] as Tab[]).map((key) => (
+        {(['profile', 'devices', 'security', 'blocks'] as Tab[]).map((key) => (
           <button
             key={key}
             role="tab"
@@ -52,6 +53,7 @@ export default function AccountPage() {
           )}
           {tab === 'devices' && <DevicesSection />}
           {tab === 'security' && <SecuritySection />}
+          {tab === 'blocks' && <BlocksSection />}
         </div>
       </Card>
     </div>

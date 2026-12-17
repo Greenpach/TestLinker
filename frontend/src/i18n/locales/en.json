@@ -15,7 +15,9 @@
     "moderation": "Moderation",
     "notifications": "Notifications",
     "unread": "unread",
-    "candidacies": "My applications"
+    "candidacies": "My applications",
+    "messages": "Messages",
+    "unread_conversations": "unread conversations"
   },
   "common": {
     "save": "Save",
@@ -81,7 +83,8 @@
     "tabs": {
       "profile": "Profile",
       "devices": "Devices",
-      "security": "Security"
+      "security": "Security",
+      "blocks": "Blocked members"
     },
     "public_profile": "View my public profile",
     "bio": "Bio",
@@ -118,7 +121,8 @@
     "member_since": "Member since {{date}}",
     "campaigns_published": "Campaigns published",
     "tests_completed": "Tests completed",
-    "not_found": "This profile does not exist."
+    "not_found": "This profile does not exist.",
+    "rewards_confirmed": "Rewards received by their testers"
   },
   "validation": {
     "invalid": "Invalid value.",
@@ -329,7 +333,12 @@
     "reason": "Reason (sent to the developer)",
     "reason_required": "Please give a reason.",
     "submitted_by": "Submitted by {{username}}",
-    "done": "Decision saved."
+    "done": "Decision saved.",
+    "tabs": {
+      "pending_moderation": "Pending",
+      "suspended": "Suspended",
+      "disputes": "Disputes"
+    }
   },
   "notifications": {
     "title": "Notifications",
@@ -357,7 +366,14 @@
       "testing.report_replied": "The developer handled your report on \"{{title}}\".",
       "testing.dev_started": "A tester started \"{{title}}\".",
       "testing.dev_report_submitted": "New report for \"{{title}}\".",
-      "testing.dev_completed": "A tester finished \"{{title}}\": validate or contest their participation."
+      "testing.dev_completed": "A tester finished \"{{title}}\": validate or contest their participation.",
+      "message.received": "New message from {{username}} (\"{{title}}\").",
+      "reward.paid_declared": "The developer says they paid your reward for \"{{title}}\".",
+      "reward.received": "The tester confirms they received their reward for \"{{title}}\".",
+      "reward.contested": "The tester contests the payment of their reward for \"{{title}}\".",
+      "dispute.responded": "New reply to the dispute about \"{{title}}\".",
+      "dispute.withdrawn": "The dispute about \"{{title}}\" was withdrawn.",
+      "dispute.resolved": "A moderator decided the dispute about \"{{title}}\"."
     }
   },
   "avatar": {
@@ -469,7 +485,8 @@
       "completed": "You declared the test finished. The developer will validate or contest your participation.",
       "validated": "The developer validated your participation. Thank you!",
       "disputed": "The developer contests your participation.",
-      "abandoned": "This participation was abandoned."
+      "abandoned": "This participation was abandoned.",
+      "rejected": "After reviewing the dispute, your participation was not validated."
     },
     "report_types": {
       "bug": "Bug",
@@ -535,6 +552,168 @@
     "completed": "Finished (declared)",
     "validated": "Validated",
     "disputed": "Contested",
-    "abandoned": "Abandoned"
+    "abandoned": "Abandoned",
+    "rejected": "Not validated"
+  },
+  "messages": {
+    "title": "Messages",
+    "write": "Write a message",
+    "scope": "You can talk with the candidates of your campaigns, and with the developer of the campaigns you applied to.",
+    "empty": "No conversations yet.",
+    "role": {
+      "tester": "you are a candidate",
+      "developer": "you are the developer"
+    },
+    "you": "You",
+    "no_message": "No messages yet.",
+    "back": "← My messages",
+    "blocked": "This conversation is no longer possible: this member blocked you.",
+    "blocked_by_me": "You blocked this member: no messages can be exchanged. Unblock them to resume the conversation.",
+    "safety": "Never share a password or bank details. Rewards are paid outside TestLinker: report any request for money.",
+    "older": "Older messages",
+    "your_message": "Your message",
+    "chars_one": "{{count}} character left",
+    "chars_other": "{{count}} characters left",
+    "send": "Send"
+  },
+  "blocks": {
+    "block": "Block",
+    "unblock": "Unblock",
+    "confirm": "Block {{username}}? No more messages can be exchanged between you. {{username}} will not be notified.",
+    "help": "No messages pass between you and these members. They are not notified.",
+    "empty": "You have not blocked anyone."
+  },
+  "reports": {
+    "open": {
+      "user": "Report this member",
+      "campaign": "Report this campaign",
+      "message": "report"
+    },
+    "reason": "Reason",
+    "reasons": {
+      "spam": "Spam or advertising",
+      "scam": "Scam or request for money",
+      "abuse": "Harassment or insults",
+      "inappropriate": "Inappropriate content",
+      "other": "Other"
+    },
+    "details": "Details",
+    "send": "Send report",
+    "sent": "Report sent to the moderators. Thank you."
+  },
+  "rewards": {
+    "title": "Reward",
+    "status": {
+      "announced": "Announced",
+      "due": "Due",
+      "paid_declared": "Payment declared",
+      "received": "Received",
+      "contested": "Contested",
+      "cancelled": "Cancelled"
+    },
+    "explain_tester": {
+      "announced": "This reward will be due if the developer validates your participation.",
+      "due": "Your participation is validated: the developer must now pay you, outside TestLinker.",
+      "paid_declared": "The developer says they paid you. Confirm you received it, or contest it if you received nothing.",
+      "received": "You confirmed you received it. Thank you!",
+      "contested": "You contested the payment: a dispute is open and a moderator will decide.",
+      "cancelled": "This reward is cancelled (participation abandoned or not validated)."
+    },
+    "explain_developer": {
+      "announced": "It will become due when you validate the participation.",
+      "due": "Participation validated: pay the tester outside TestLinker, then declare the payment.",
+      "paid_declared": "You declared the payment. Waiting for the tester's confirmation.",
+      "received": "The tester confirmed they received it.",
+      "contested": "The tester says they did not receive it: a dispute is open, give your side.",
+      "cancelled": "This reward is cancelled (participation abandoned or not validated)."
+    },
+    "paid_declared_on": "Payment declared on {{date}}",
+    "received_on": "Receipt confirmed on {{date}}",
+    "declare_paid": "I paid this tester",
+    "confirm_received": "I received the reward",
+    "contest": "I received nothing",
+    "confirm_received_prompt": "Confirm you received the reward? This confirmation is final.",
+    "payment_note": "Payment reference",
+    "payment_note_help": "For example the transaction reference. Never enter an account or card number.",
+    "contest_help": "Explain what is missing. A dispute opens: the developer can reply and a moderator will decide.",
+    "offplatform_note": "Payment happens outside TestLinker. The platform only records what both parties declare: \"paid\" is never automatic."
+  },
+  "disputes": {
+    "title": "Dispute",
+    "kind": {
+      "participation": "Dispute about the participation",
+      "reward": "Dispute about the reward"
+    },
+    "status": {
+      "open": "Open",
+      "resolved": "Decided",
+      "withdrawn": "Withdrawn"
+    },
+    "opened_on": "Opened on {{date}}",
+    "my_reason": "Your reason",
+    "their_reason": "The other party's reason",
+    "my_response": "Your reply",
+    "their_response": "The other party's reply",
+    "open_help": "A moderator will review both sides and decide. You can also settle it: the author of the dispute can withdraw it.",
+    "won": "The dispute was decided in your favour.",
+    "lost": "The dispute was decided in favour of the other party.",
+    "withdrawn_note": "The dispute was withdrawn by its author.",
+    "respond": "Give my side",
+    "edit_response": "Edit my side",
+    "response_label": "Your side of the story",
+    "response_required": "Write your side.",
+    "send_response": "Send",
+    "withdraw": "Withdraw the dispute",
+    "withdraw_confirm": {
+      "participation": "Withdraw your contest? The participation will be validated and any reward will become due.",
+      "reward": "Withdraw your contest? The reward will be considered received."
+    },
+    "moderation_help": "Review both sides, the participation and the reports, then decide with a reason sent to both parties. You cannot decide a dispute you are a party to.",
+    "empty": "No disputes here.",
+    "examine": "Review",
+    "parties": "Developer: {{developer}} · Tester: {{tester}}",
+    "opened_by": {
+      "tester": "opened by the tester",
+      "developer": "opened by the developer"
+    },
+    "version_of": {
+      "tester": "Tester's side",
+      "developer": "Developer's side"
+    },
+    "no_response": "no reply yet",
+    "dates": "Declared start → end",
+    "tester_reports": "Tester's reports",
+    "no_reports": "The tester sent no reports.",
+    "resolution_label": "Reason for the decision (sent to both parties)",
+    "resolution_required": "Give the reason for your decision.",
+    "resolution_help": "Stick to the facts. This decision counts in the tester's reputation if they lose a dispute about their participation.",
+    "decide_for": {
+      "tester": "Rule for the tester",
+      "developer": "Rule for the developer"
+    },
+    "effects": {
+      "participation": "For the tester: participation validated, reward due. For the developer: participation not validated, reward cancelled.",
+      "reward": "For the tester: the reward becomes due again (payment to redo). For the developer: the reward is considered received."
+    },
+    "decision": "Decision",
+    "resolved_by": "Decided by {{username}} on {{date}}"
+  },
+  "reputation": {
+    "title": "Reputation",
+    "detail": "How it is calculated",
+    "lines": {
+      "base": "Starting points",
+      "tests_validated_one": "{{count}} validated test (6 points each, 30 max)",
+      "tests_validated_other": "{{count}} validated tests (6 points each, 30 max)",
+      "tests_with_reports_one": "{{count}} test with a report (2 points each, 10 max)",
+      "tests_with_reports_other": "{{count}} tests with a report (2 points each, 10 max)",
+      "months_one": "{{count}} month of membership (1 point per month, 10 max)",
+      "months_other": "{{count}} months of membership (1 point per month, 10 max)",
+      "abandons_one": "{{count}} test abandoned by the tester (−10 each)",
+      "abandons_other": "{{count}} tests abandoned by the tester (−10 each)",
+      "disputes_lost_one": "{{count}} dispute lost about a participation (−15 each)",
+      "disputes_lost_other": "{{count}} disputes lost about a participation (−15 each)"
+    },
+    "formula": "Score calculated automatically, between 0 and 100, never from a personal opinion. Reporting a bug or giving negative feedback never lowers it. A developer cancelling a selection does not count as an abandonment."
   }
 }

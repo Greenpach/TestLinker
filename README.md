@@ -23,7 +23,7 @@
 | 2 | Applications et campagnes, catalogue avec recherche et filtres, modération préalable, notifications, photo de profil et icônes | ✅ |
 | 3 | Candidatures, sélection manuelle, liste d'attente | ✅ |
 | 4 | Liens de test et participations, rapports, validation ; modifier une campagne publiée la renvoie en modération | ✅ |
-| 5 | Récompenses, messagerie, réputation | à faire |
+| 5 | Récompenses déclaratives et litiges, messagerie, blocage, signalements, réputation | ✅ |
 | 6 | Freemium et abonnements | à faire |
 | 7 | Administration | à faire |
 | 8 | Stabilisation et mise en ligne | à faire |

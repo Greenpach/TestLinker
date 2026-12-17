@@ -251,7 +251,22 @@ L'URL n'apparaît jamais dans les journaux applicatifs, les pages publiques ou l
 
 `not_started → started → in_progress → feedback_submitted → completed`, avec à tout moment possibilité de passer à `abandoned` ou `disputed`.
 
+Depuis le lot 5, une participation `disputed` sort du litige en `validated` (raison au testeur, ou contestation retirée) ou en `rejected` (non validée, raison au développeur).
+
 Pour les campagnes Android, un **compteur indicatif de 14 jours** part de la date de début déclarée. Il porte la mention : « indicatif et déclaratif — Google peut exiger davantage ».
+
+### 6.6 Récompenses, litiges et communauté (lot 5)
+
+- **Récompense** (`reward_records`) : annoncée à l'envoi du lien si la campagne en propose une, due à la validation, puis **paiement déclaré** par le développeur et **réception confirmée ou contestée** par le testeur. La plateforme ne fait transiter aucun argent et ne marque jamais une récompense comme payée d'elle-même. Un abandon ou une participation non validée annule la récompense annoncée.
+- **Litiges** (`disputes`) : ouverts par une contestation (participation par le développeur, réception par le testeur). L'autre partie répond ; l'auteur peut retirer son litige ; un modérateur (`disputes.handle`), qui ne peut pas être partie, tranche avec un motif envoyé aux deux. Sur un litige uniquement, le modérateur peut afficher l'e-mail de test, et l'accès est journalisé.
+- **Messagerie** (Q9) : une conversation par candidature, entre le développeur et ce candidat. Messages en texte brut (2000 caractères au plus), lus par interrogation régulière (pas de temps réel en V1).
+- **Blocage** : empêche tout message dans les deux sens ; le membre bloqué n'est pas prévenu. Il n'empêche pas (encore) de candidater.
+- **Signalements** (`reports`) : un membre, une campagne ou un message reçu. Enregistrés pour les modérateurs ; l'écran de traitement arrive au lot 7.
+- **Réputation** (Q16), formule publique affichée avec son détail sur le profil :
+
+  `note = 50 + min(30, 6 × tests validés) + min(10, 2 × tests avec au moins un rapport) + min(10, mois d'ancienneté) − 10 × abandons décidés par le testeur − 15 × litiges perdus sur une participation`, bornée entre 0 et 100.
+
+  Une annulation de sélection par le développeur ne compte pas comme abandon ; envoyer un rapport ne fait jamais baisser la note. **Formule proposée, à valider** (voir Q16).
 
 ---
 
@@ -308,7 +323,7 @@ Chaque lot se termine par des tests automatiques qui passent, une démo que vous
 | Q13 | PHP local | WAMP avec PHP ≥ 8.3 : compatible avec Laravel 13 |
 | Q14 | Hébergement | **Serveur Hetzner + Cloudflare.** Voir 9.1 ci-dessous |
 | Q15 | Nom et apparence | « TestLinker » provisoire, design sobre, facile à changer |
-| Q16 | Réputation | **Note calculée automatiquement** selon une formule publique (tests terminés, abandons, rapports envoyés, litiges confirmés contre le testeur, ancienneté), jamais à partir d'un avis personnel. Signaler un bug ou donner un avis négatif ne fait jamais baisser la note. La formule exacte vous sera soumise au lot 5. Conformément au §14, la note est affichée publiquement une fois les règles de contestation en place |
+| Q16 | Réputation | **Note calculée automatiquement** selon une formule publique (tests terminés, abandons, rapports envoyés, litiges confirmés contre le testeur, ancienneté), jamais à partir d'un avis personnel. Signaler un bug ou donner un avis négatif ne fait jamais baisser la note. La formule proposée au lot 5 est décrite au §6.6 (à valider). Conformément au §14, la note est affichée publiquement une fois les règles de contestation en place (litiges, lot 5) |
 | Q17 | Dépôt GitHub | Public, pour permettre à Claude d'envoyer le code. Aucun secret dans le dépôt |
 
 ### 9.1 Hébergement : serveur Hetzner + Cloudflare

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import MessageButton from '../messages/MessageButton'
 import { Alert, AppIcon, Button, Card, Spinner, StatusBadge } from '../../components/ui'
 import { formatDate } from '../../lib/format'
 import type { Candidacy } from '../../lib/types'
@@ -67,6 +68,7 @@ export default function MyCandidaciesPage() {
               {c.has_test_link && (
                 <Link to={`/candidacies/${c.id}/test`} className="inline-flex items-center rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800">{t('testing.open_space')}</Link>
               )}
+              <div><MessageButton candidateId={c.id} /></div>
               {canWithdraw(c.status, c.campaign.status, c.participation?.status) && (
                 <Button variant="secondary" onClick={() => void onWithdraw(c)} disabled={withdraw.isPending}>{t('recruitment.withdraw')}</Button>
               )}

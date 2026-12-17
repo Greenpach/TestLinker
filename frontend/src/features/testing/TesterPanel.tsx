@@ -4,6 +4,8 @@ import { Alert, Button, StatusBadge, TextArea, TextField } from '../../component
 import { formatDate } from '../../lib/format'
 import type { Campaign, Candidate, TestReport } from '../../lib/types'
 import { apiErrorMessage } from '../recruitment/errors'
+import DisputeBox from '../rewards/DisputeBox'
+import RewardBox from '../rewards/RewardBox'
 import { canReview } from './participation'
 import ReportList from './ReportList'
 import { type OwnerAction, useCandidateReports, useOwnerTestingAction, useReplyToReport, useRevealTestingEmail, useTestLinks } from './queries'
@@ -151,7 +153,7 @@ export default function TesterPanel({ campaign, candidate }: { campaign: Campaig
             {participation.completed_at && ` · ${t('testing.completed_on', { date: formatDate(participation.completed_at, locale) })}`}
             {` · ${t('testing.reports_count', { count: participation.reports_count })}`}
           </p>
-          {participation.reason && participation.status === 'disputed' && (
+          {participation.reason && (participation.status === 'disputed' || participation.status === 'rejected') && (
             <p className="whitespace-pre-line text-xs text-slate-600"><strong>{t('recruitment.reason')} :</strong> {participation.reason}</p>
           )}
           <div className="flex flex-wrap gap-2">
@@ -176,6 +178,15 @@ export default function TesterPanel({ campaign, candidate }: { campaign: Campaig
           )}
           {showReports && reports.data && (
             <ReportList reports={reports.data} renderActions={(r) => <ReplyForm campaignId={campaign.id} candidateId={candidate.id} report={r} />} />
+          )}
+          {participation.dispute && <DisputeBox dispute={participation.dispute} />}
+          {participation.reward && (
+            <RewardBox
+              role="developer"
+              reward={participation.reward}
+              busy={busy}
+              onDeclarePaid={(note) => action.mutateAsync({ candidate, action: 'reward/paid', body: { note } })}
+            />
           )}
         </div>
       )}

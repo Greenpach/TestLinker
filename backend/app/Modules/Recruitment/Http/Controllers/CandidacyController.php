@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Gate;
 /** Côté candidat : candidater, suivre et retirer ses candidatures. */
 class CandidacyController extends Controller
 {
-    public const WITH = ['campaign.application', 'campaign.platforms', 'device', 'currentInvitation', 'participation'];
+    public const WITH = ['campaign.application', 'campaign.platforms', 'device', 'currentInvitation', 'participation.reward.latestDispute', 'participation.latestDispute'];
 
     public function store(ApplyRequest $request, Campaign $campaign, ApplyToCampaign $apply): JsonResponse
     {

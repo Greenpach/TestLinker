@@ -15,7 +15,9 @@
     "moderation": "Modération",
     "notifications": "Notifications",
     "unread": "non lues",
-    "candidacies": "Mes candidatures"
+    "candidacies": "Mes candidatures",
+    "messages": "Messages",
+    "unread_conversations": "conversations non lues"
   },
   "common": {
     "save": "Enregistrer",
@@ -81,7 +83,8 @@
     "tabs": {
       "profile": "Profil",
       "devices": "Appareils",
-      "security": "Sécurité"
+      "security": "Sécurité",
+      "blocks": "Membres bloqués"
     },
     "public_profile": "Voir mon profil public",
     "bio": "Biographie",
@@ -118,7 +121,8 @@
     "member_since": "Membre depuis {{date}}",
     "campaigns_published": "Campagnes publiées",
     "tests_completed": "Tests terminés",
-    "not_found": "Ce profil n'existe pas."
+    "not_found": "Ce profil n'existe pas.",
+    "rewards_confirmed": "Récompenses reçues par ses testeurs"
   },
   "validation": {
     "invalid": "Valeur invalide.",
@@ -329,7 +333,12 @@
     "reason": "Motif (envoyé au développeur)",
     "reason_required": "Indiquez un motif.",
     "submitted_by": "Soumise par {{username}}",
-    "done": "Décision enregistrée."
+    "done": "Décision enregistrée.",
+    "tabs": {
+      "pending_moderation": "En attente",
+      "suspended": "Suspendues",
+      "disputes": "Litiges"
+    }
   },
   "notifications": {
     "title": "Notifications",
@@ -357,7 +366,14 @@
       "testing.report_replied": "Le développeur a traité votre rapport sur « {{title}} ».",
       "testing.dev_started": "Un testeur a commencé « {{title}} ».",
       "testing.dev_report_submitted": "Nouveau rapport pour « {{title}} ».",
-      "testing.dev_completed": "Un testeur a terminé « {{title}} » : validez ou contestez sa participation."
+      "testing.dev_completed": "Un testeur a terminé « {{title}} » : validez ou contestez sa participation.",
+      "message.received": "Nouveau message de {{username}} (« {{title}} »).",
+      "reward.paid_declared": "Le développeur déclare avoir payé votre récompense pour « {{title}} ».",
+      "reward.received": "Le testeur confirme avoir reçu sa récompense pour « {{title}} ».",
+      "reward.contested": "Le testeur conteste la réception de sa récompense pour « {{title}} ».",
+      "dispute.responded": "Nouvelle réponse au litige sur « {{title}} ».",
+      "dispute.withdrawn": "Le litige sur « {{title}} » a été retiré.",
+      "dispute.resolved": "Un modérateur a tranché le litige sur « {{title}} »."
     }
   },
   "avatar": {
@@ -469,7 +485,8 @@
       "completed": "Vous avez déclaré la fin du test. Le développeur va valider ou contester votre participation.",
       "validated": "Le développeur a validé votre participation. Merci !",
       "disputed": "Le développeur conteste votre participation.",
-      "abandoned": "Cette participation est abandonnée."
+      "abandoned": "Cette participation est abandonnée.",
+      "rejected": "Après examen du litige, votre participation n'a pas été validée."
     },
     "report_types": {
       "bug": "Bug",
@@ -535,6 +552,168 @@
     "completed": "Terminé (déclaré)",
     "validated": "Validé",
     "disputed": "Contesté",
-    "abandoned": "Abandonné"
+    "abandoned": "Abandonné",
+    "rejected": "Non validé"
+  },
+  "messages": {
+    "title": "Messages",
+    "write": "Écrire un message",
+    "scope": "Vous pouvez échanger avec les candidats de vos campagnes, et avec le développeur des campagnes où vous avez candidaté.",
+    "empty": "Aucune conversation pour le moment.",
+    "role": {
+      "tester": "vous êtes candidat",
+      "developer": "vous êtes le développeur"
+    },
+    "you": "Vous",
+    "no_message": "Aucun message pour le moment.",
+    "back": "← Mes messages",
+    "blocked": "Cet échange n'est plus possible : ce membre vous a bloqué.",
+    "blocked_by_me": "Vous avez bloqué ce membre : aucun message ne peut plus être échangé. Débloquez-le pour reprendre la conversation.",
+    "safety": "Ne communiquez jamais de mot de passe ni de coordonnées bancaires. Le paiement des récompenses se fait en dehors de TestLinker : signalez toute demande d'argent.",
+    "older": "Messages plus anciens",
+    "your_message": "Votre message",
+    "chars_one": "{{count}} caractère restant",
+    "chars_other": "{{count}} caractères restants",
+    "send": "Envoyer"
+  },
+  "blocks": {
+    "block": "Bloquer",
+    "unblock": "Débloquer",
+    "confirm": "Bloquer {{username}} ? Plus aucun message ne pourra être échangé entre vous. {{username}} ne sera pas prévenu.",
+    "help": "Plus aucun message ne passe entre vous et ces membres. Ils ne sont pas prévenus.",
+    "empty": "Vous n'avez bloqué personne."
+  },
+  "reports": {
+    "open": {
+      "user": "Signaler ce membre",
+      "campaign": "Signaler cette campagne",
+      "message": "signaler"
+    },
+    "reason": "Motif",
+    "reasons": {
+      "spam": "Spam ou publicité",
+      "scam": "Arnaque ou demande d'argent",
+      "abuse": "Harcèlement ou propos insultants",
+      "inappropriate": "Contenu inapproprié",
+      "other": "Autre"
+    },
+    "details": "Précisions",
+    "send": "Envoyer le signalement",
+    "sent": "Signalement envoyé aux modérateurs. Merci."
+  },
+  "rewards": {
+    "title": "Récompense",
+    "status": {
+      "announced": "Annoncée",
+      "due": "Due",
+      "paid_declared": "Paiement déclaré",
+      "received": "Reçue",
+      "contested": "Contestée",
+      "cancelled": "Annulée"
+    },
+    "explain_tester": {
+      "announced": "Cette récompense vous sera due si le développeur valide votre participation.",
+      "due": "Votre participation est validée : le développeur doit maintenant vous payer, en dehors de TestLinker.",
+      "paid_declared": "Le développeur déclare vous avoir payé. Confirmez la réception, ou contestez-la si vous n'avez rien reçu.",
+      "received": "Vous avez confirmé la réception. Merci !",
+      "contested": "Vous avez contesté la réception : un litige est ouvert, un modérateur va trancher.",
+      "cancelled": "Cette récompense est annulée (participation abandonnée ou non validée)."
+    },
+    "explain_developer": {
+      "announced": "Elle deviendra due quand vous validerez la participation.",
+      "due": "Participation validée : payez le testeur en dehors de TestLinker, puis déclarez le paiement.",
+      "paid_declared": "Vous avez déclaré le paiement. En attente de la confirmation du testeur.",
+      "received": "Le testeur a confirmé la réception.",
+      "contested": "Le testeur conteste la réception : un litige est ouvert, donnez votre version.",
+      "cancelled": "Cette récompense est annulée (participation abandonnée ou non validée)."
+    },
+    "paid_declared_on": "Paiement déclaré le {{date}}",
+    "received_on": "Réception confirmée le {{date}}",
+    "declare_paid": "J'ai payé ce testeur",
+    "confirm_received": "J'ai bien reçu la récompense",
+    "contest": "Je n'ai rien reçu",
+    "confirm_received_prompt": "Confirmer que vous avez bien reçu la récompense ? Cette confirmation est définitive.",
+    "payment_note": "Référence du paiement",
+    "payment_note_help": "Par exemple la référence de la transaction. N'indiquez jamais de numéro de compte ou de carte.",
+    "contest_help": "Expliquez ce qui manque. Un litige s'ouvre : le développeur pourra répondre et un modérateur tranchera.",
+    "offplatform_note": "Le paiement se fait en dehors de TestLinker. La plateforme enregistre seulement les déclarations des deux parties : « payé » n'est jamais automatique."
+  },
+  "disputes": {
+    "title": "Litige",
+    "kind": {
+      "participation": "Litige sur la participation",
+      "reward": "Litige sur la récompense"
+    },
+    "status": {
+      "open": "Ouvert",
+      "resolved": "Tranché",
+      "withdrawn": "Retiré"
+    },
+    "opened_on": "Ouvert le {{date}}",
+    "my_reason": "Votre motif",
+    "their_reason": "Motif de l'autre partie",
+    "my_response": "Votre réponse",
+    "their_response": "Réponse de l'autre partie",
+    "open_help": "Un modérateur va examiner les deux versions et trancher. Vous pouvez aussi vous mettre d'accord : l'auteur du litige peut le retirer.",
+    "won": "Le litige a été tranché en votre faveur.",
+    "lost": "Le litige a été tranché en faveur de l'autre partie.",
+    "withdrawn_note": "Le litige a été retiré par son auteur.",
+    "respond": "Donner ma version",
+    "edit_response": "Modifier ma version",
+    "response_label": "Votre version des faits",
+    "response_required": "Écrivez votre version.",
+    "send_response": "Envoyer",
+    "withdraw": "Retirer le litige",
+    "withdraw_confirm": {
+      "participation": "Retirer votre contestation ? La participation sera validée et la récompense éventuelle deviendra due.",
+      "reward": "Retirer votre contestation ? La récompense sera considérée comme reçue."
+    },
+    "moderation_help": "Examinez les deux versions, la participation et les rapports, puis tranchez avec un motif envoyé aux deux parties. Vous ne pouvez pas trancher un litige qui vous concerne.",
+    "empty": "Aucun litige ici.",
+    "examine": "Examiner",
+    "parties": "Développeur : {{developer}} · Testeur : {{tester}}",
+    "opened_by": {
+      "tester": "ouvert par le testeur",
+      "developer": "ouvert par le développeur"
+    },
+    "version_of": {
+      "tester": "Version du testeur",
+      "developer": "Version du développeur"
+    },
+    "no_response": "pas encore de réponse",
+    "dates": "Début → fin déclarés",
+    "tester_reports": "Rapports du testeur",
+    "no_reports": "Le testeur n'a envoyé aucun rapport.",
+    "resolution_label": "Motif de la décision (envoyé aux deux parties)",
+    "resolution_required": "Indiquez le motif de votre décision.",
+    "resolution_help": "Restez factuel. Cette décision compte dans la réputation du testeur s'il perd un litige sur sa participation.",
+    "decide_for": {
+      "tester": "Donner raison au testeur",
+      "developer": "Donner raison au développeur"
+    },
+    "effects": {
+      "participation": "Raison au testeur : participation validée, récompense due. Raison au développeur : participation non validée, récompense annulée.",
+      "reward": "Raison au testeur : la récompense redevient due (paiement à refaire). Raison au développeur : la récompense est considérée comme reçue."
+    },
+    "decision": "Décision",
+    "resolved_by": "Tranché par {{username}} le {{date}}"
+  },
+  "reputation": {
+    "title": "Réputation",
+    "detail": "Détail du calcul",
+    "lines": {
+      "base": "Point de départ",
+      "tests_validated_one": "{{count}} test validé (6 points chacun, 30 au plus)",
+      "tests_validated_other": "{{count}} tests validés (6 points chacun, 30 au plus)",
+      "tests_with_reports_one": "{{count}} test avec rapport (2 points chacun, 10 au plus)",
+      "tests_with_reports_other": "{{count}} tests avec rapport (2 points chacun, 10 au plus)",
+      "months_one": "{{count}} mois d'ancienneté (1 point par mois, 10 au plus)",
+      "months_other": "{{count}} mois d'ancienneté (1 point par mois, 10 au plus)",
+      "abandons_one": "{{count}} abandon décidé par le testeur (−10 chacun)",
+      "abandons_other": "{{count}} abandons décidés par le testeur (−10 chacun)",
+      "disputes_lost_one": "{{count}} litige perdu sur une participation (−15 chacun)",
+      "disputes_lost_other": "{{count}} litiges perdus sur une participation (−15 chacun)"
+    },
+    "formula": "Note calculée automatiquement, entre 0 et 100, jamais à partir d'un avis personnel. Envoyer un rapport de bug ou un avis négatif ne la fait jamais baisser. Une annulation de sélection par le développeur ne compte pas comme un abandon."
   }
 }

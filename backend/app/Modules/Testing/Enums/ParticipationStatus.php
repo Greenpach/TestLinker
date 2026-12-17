@@ -15,6 +15,8 @@ enum ParticipationStatus: string
     case Validated = 'validated';
     case Disputed = 'disputed';
     case Abandoned = 'abandoned';
+    // Contestation tranchée en faveur du développeur : la participation n'est pas validée (lot 5).
+    case Rejected = 'rejected';
 
     /** Transitions autorisées : statut d'origine => statuts cibles. */
     public static function transitions(): array
@@ -25,8 +27,9 @@ enum ParticipationStatus: string
             'feedback_submitted' => ['completed', 'abandoned'],
             'completed' => ['validated', 'disputed'],
             'validated' => [],
-            // La résolution d'une contestation arrive avec les litiges (lot 5).
-            'disputed' => [],
+            // Le litige se règle : retrait de la contestation ou décision d'un modérateur (lot 5).
+            'disputed' => ['validated', 'rejected'],
+            'rejected' => [],
             // Un testeur de nouveau sélectionné reçoit un nouveau lien : la participation repart de zéro.
             'abandoned' => ['not_started'],
         ];
@@ -41,7 +44,7 @@ enum ParticipationStatus: string
     /** Le testeur a déclaré la fin : la participation ne peut plus être abandonnée. */
     public function isFinished(): bool
     {
-        return in_array($this, [self::Completed, self::Validated, self::Disputed], true);
+        return in_array($this, [self::Completed, self::Validated, self::Disputed, self::Rejected], true);
     }
 
     /** Le testeur peut encore envoyer des rapports. */

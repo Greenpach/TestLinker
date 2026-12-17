@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Alert, Button, Spinner, StatusBadge, TextArea } from '../../components/ui'
 import { formatDate } from '../../lib/format'
 import type { Campaign, Candidate } from '../../lib/types'
+import MessageButton from '../messages/MessageButton'
 import TesterPanel from '../testing/TesterPanel'
 import { ACTIVE_STATUSES, type CandidateAction, REASON_REQUIRED, candidateActions } from './candidacy'
 import { apiErrorMessage } from './errors'
@@ -105,6 +106,7 @@ export default function CandidatesSection({ campaign }: { campaign: Campaign }) 
                   {t(`recruitment.actions.${name}`)}
                 </Button>
               ))}
+              {c.member.username && <MessageButton candidateId={c.id} />}
             </div>
             {ACTIVE_STATUSES.includes(c.status) && <TesterPanel campaign={campaign} candidate={c} />}
             {pending?.candidate.id === c.id && (

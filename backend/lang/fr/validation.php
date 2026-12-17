@@ -76,6 +76,13 @@ return [
     'testing_not_open' => 'Les tests de cette campagne ne sont pas ouverts.',
     'no_test_link' => 'Aucun lien de test n\'a encore été envoyé.',
     'participation_finished' => 'Le testeur a déclaré la fin de son test : validez ou contestez sa participation.',
+    'no_reward' => 'Aucune récompense n\'est prévue pour cette participation.',
+    'dispute_already_open' => 'Un litige est déjà ouvert sur ce point.',
+    'dispute_closed' => 'Ce litige est déjà clos.',
+    'dispute_own' => 'Vous ne pouvez pas trancher un litige dans lequel vous êtes partie.',
+    'blocked' => 'Impossible d\'envoyer ce message : l\'un de vous deux a bloqué l\'autre.',
+    'block_self' => 'Vous ne pouvez pas vous bloquer vous-même.',
+    'report_self' => 'Vous ne pouvez pas vous signaler vous-même.',
     'reports_closed' => 'Cette participation n\'accepte plus de rapports.',
     'testing_email_hidden' => 'L\'e-mail de test n\'est visible que pour un candidat sélectionné.',
 

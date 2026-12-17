@@ -3,10 +3,14 @@
 namespace App\Modules\Testing\Models;
 
 use App\Modules\Recruitment\Models\CampaignCandidate;
+use App\Modules\Rewards\Models\Dispute;
+use App\Modules\Rewards\Models\RewardRecord;
 use App\Modules\Testing\Enums\ParticipationStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 /** Participation d'un testeur à qui un lien a été envoyé (§6.5). */
 class TestParticipation extends Model
@@ -21,6 +25,7 @@ class TestParticipation extends Model
             'validated_at' => 'datetime',
             'disputed_at' => 'datetime',
             'abandoned_at' => 'datetime',
+            'abandoned_by_tester' => 'boolean',
         ];
     }
 
@@ -37,5 +42,16 @@ class TestParticipation extends Model
     public function reports(): HasMany
     {
         return $this->hasMany(TestReport::class, 'participation_id');
+    }
+
+    public function reward(): HasOne
+    {
+        return $this->hasOne(RewardRecord::class, 'participation_id');
+    }
+
+    /** Dernier litige sur la participation elle-même (contestation du développeur). */
+    public function latestDispute(): MorphOne
+    {
+        return $this->morphOne(Dispute::class, 'disputable')->latestOfMany();
     }
 }
