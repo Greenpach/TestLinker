@@ -25,6 +25,9 @@ class MeResource extends JsonResource
             'show_country' => $profile->show_country,
             'roles' => $this->roles->pluck('name')->values(),
             'can_moderate' => $this->hasPermission('campaigns.moderate'),
+            // Espace d'administration (lot 7) : la PWA masque les écrans, le serveur vérifie chaque route.
+            'is_staff' => $this->isStaff(),
+            'permissions' => $this->isStaff() ? $this->permissionNames() : [],
             'created_at' => $this->created_at->toIso8601ZuluString(),
         ];
     }

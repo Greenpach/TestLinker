@@ -3,12 +3,12 @@
 namespace App\Modules\Identity\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Permission extends Model
 {
     /**
      * Permissions connues. Les modérateurs ne reçoivent que celles nécessaires à leur mission (§4.5).
-     * D'autres seront ajoutées avec les lots suivants.
      */
     public const ALL = [
         'campaigns.moderate',
@@ -16,7 +16,16 @@ class Permission extends Model
         'users.view',
         'users.suspend',
         'disputes.handle',
+        // Lot 7 : réservées aux administrateurs par défaut.
+        'roles.manage',
+        'plans.manage',
+        'audit.view',
     ];
 
     protected $fillable = ['name'];
+
+    public function roles(): BelongsToMany
+    {
+        return $this->belongsToMany(Role::class);
+    }
 }

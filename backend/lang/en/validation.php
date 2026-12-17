@@ -42,6 +42,13 @@ return [
     'blocked' => 'This message cannot be sent: one of you has blocked the other.',
     'block_self' => 'You cannot block yourself.',
     'report_self' => 'You cannot report yourself.',
+    'report_closed' => 'This report has already been handled.',
+    'sanction_self' => 'You cannot sanction yourself.',
+    'sanction_admin' => 'An administrator cannot be sanctioned. Remove their role first.',
+    'not_sanctioned' => 'This account is neither suspended nor banned.',
+    'staff_inactive' => 'This role can only be given to an active account with a verified email.',
+    'free_plan_locked' => 'The free plan stays free and always available.',
+    'paid_plan_price' => 'A paid plan costs at least 100 per period.',
     'reports_closed' => 'This participation no longer accepts reports.',
     'testing_email_hidden' => 'The testing email is only visible for a selected candidate.',
 

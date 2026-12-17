@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use App\Modules\Identity\Models\Device;
+use App\Modules\Identity\Models\Permission;
 use App\Modules\Identity\Models\Profile;
 use App\Modules\Identity\Models\Role;
 use App\Modules\Identity\Notifications\ResetPasswordNotification;
 use App\Modules\Identity\Notifications\VerifyEmailNotification;
+use App\Modules\Moderation\Models\Sanction;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Contracts\Translation\HasLocalePreference;
@@ -71,6 +73,29 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     public function hasRole(string $name): bool
     {
         return $this->roles->contains('name', $name);
+    }
+
+    /** Modérateur ou administrateur : accès à l'espace d'administration (lot 7). */
+    public function isStaff(): bool
+    {
+        return $this->roles->isNotEmpty();
+    }
+
+    /** @return list<string> permissions effectives (toutes pour un administrateur). */
+    public function permissionNames(): array
+    {
+        if ($this->hasRole(Role::ADMIN)) {
+            return Permission::ALL;
+        }
+
+        return Permission::query()
+            ->whereHas('roles', fn ($q) => $q->whereIn('roles.id', $this->roles->modelKeys()))
+            ->orderBy('name')->pluck('name')->all();
+    }
+
+    public function sanctions(): HasMany
+    {
+        return $this->hasMany(Sanction::class);
     }
 
     public function hasPermission(string $permission): bool

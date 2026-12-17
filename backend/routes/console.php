@@ -11,3 +11,6 @@ Artisan::command('inspire', function () {
 // Abonnements (lot 6) : paiements en attente, rappels et fins de période. Nécessite « php artisan schedule:work »
 // en local, ou une tâche cron « * * * * * php artisan schedule:run » sur le serveur.
 Schedule::command('billing:maintain')->hourly()->withoutOverlapping();
+
+// Administration (lot 7) : fin des suspensions datées.
+Schedule::command('moderation:lift-expired')->everyFifteenMinutes()->withoutOverlapping();
