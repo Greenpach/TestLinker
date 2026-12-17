@@ -17,6 +17,13 @@ return [
     'reason_required' => 'A reason is required.',
 
     'invalid_transition' => 'This status change is not allowed.',
+    'candidacy_email_not_verified' => 'Verify your email address before applying.',
+    'candidacy_own_campaign' => 'You cannot apply to your own campaign.',
+    'candidacy_closed' => 'This campaign no longer accepts applications.',
+    'candidacy_country_not_targeted' => 'This campaign is not recruiting in your country.',
+    'candidacy_already_applied' => 'You have already applied to this campaign.',
+    'capacity_reached' => 'All places are taken. Free a place before selecting this candidate.',
+    'recruitment_not_open' => 'Recruitment for this campaign is closed.',
 
     'attributes' => [
         'country_code' => 'country',
@@ -28,6 +35,9 @@ return [
         'public_url' => 'public URL',
         'short_description' => 'short description',
         'version_to_test' => 'version to test',
+        'testing_email' => 'testing email address',
+        'consent' => 'consent',
+        'device_id' => 'device',
         'capacity' => 'number of testers',
         'duration_days' => 'duration',
         'apply_deadline' => 'deadline',

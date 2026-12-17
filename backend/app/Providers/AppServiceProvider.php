@@ -9,6 +9,8 @@ use App\Modules\Catalog\Policies\ApplicationPolicy;
 use App\Modules\Catalog\Policies\CampaignPolicy;
 use App\Modules\Identity\Models\Device;
 use App\Modules\Identity\Models\Profile;
+use App\Modules\Recruitment\Models\CampaignCandidate;
+use App\Modules\Recruitment\Policies\CampaignCandidatePolicy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -34,10 +36,12 @@ class AppServiceProvider extends ServiceProvider
             'device' => Device::class,
             'application' => Application::class,
             'campaign' => Campaign::class,
+            'campaign_candidate' => CampaignCandidate::class,
         ]);
 
         Gate::policy(Application::class, ApplicationPolicy::class);
         Gate::policy(Campaign::class, CampaignPolicy::class);
+        Gate::policy(CampaignCandidate::class, CampaignCandidatePolicy::class);
 
         Password::defaults(function () {
             $rule = Password::min(10)->max(128);

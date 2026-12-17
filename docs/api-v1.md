@@ -1,4 +1,4 @@
-# API v1 — routes disponibles (lots 1 et 2)
+# API v1 — routes disponibles (lots 1 à 3)
 
 Préfixe : `/api/v1`. Réponses en JSON. Langue des messages : en-tête `Accept-Language` (`fr` par défaut, ou `en`).
 
@@ -73,7 +73,37 @@ Seul un brouillon est modifiable.
 
 Chaque élément de `platforms[]` : `platform` (doit être déclarée par l'application), `options` (`track` pour Android ; `invite_mode` obligatoire pour iOS, `build_number?`, `expires_on?` ; `browsers[]` et `operating_systems[]` pour le Web), `demo_credentials?` (Web seulement, chiffré, visible du seul propriétaire).
 
+Le détail d'une campagne (`GET /campaigns/{id}`) contient `my_candidacy` : `{ id, status }` de la candidature du membre connecté, sinon `null`.
+
 **Le lien privé de test n'est jamais saisi dans la campagne** : il sera transmis à chaque testeur sélectionné (lot 4).
+
+## Candidatures (lot 3)
+
+Statuts : `pending` (en attente de décision), `waitlisted` (liste d'attente), `selected`, `console_added` et `link_sent` (lot 4), `rejected`, `withdrawn`.
+Les trois statuts « sélectionné actif » (`selected`, `console_added`, `link_sent`) ne dépassent jamais la capacité.
+Chaque opération verrouille la campagne en base (`SELECT … FOR UPDATE`) : deux sélections simultanées ne peuvent pas dépasser la capacité.
+
+**Côté candidat (membre connecté)**
+
+| Méthode | Route | Description |
+|---|---|---|
+| POST | `/campaigns/{id}/candidacies` | `testing_email` (chiffré en base), `consent: true`, `device_id?` (un de ses appareils). E-mail du compte vérifié obligatoire. Refusé (**422**, `errors.candidacy`) : sa propre campagne, recrutement fermé ou date limite passée, pays non ciblé, candidature déjà envoyée. **404** si la campagne n'est pas publique. Statut `pending`, ou `waitlisted` si toutes les places sont prises. **201** (30/min) |
+| GET | `/me/candidacies` | Mes candidatures, 20 par page, avec mon e-mail de test, ma position et le dernier motif |
+| POST | `/me/candidacies/{id}/withdraw` | Retire ma candidature (sauf si refusée, déjà retirée, ou campagne terminée). Si j'étais sélectionné, la place est libérée et le développeur est prévenu. Pas de nouvelle candidature possible ensuite |
+
+**Côté propriétaire de la campagne** (sinon **404**)
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/campaigns/{id}/candidates?status=` | Candidats par ordre d'arrivée, 50 par page. `status` : un statut, ou `active`. `meta.capacity` et `meta.active`. **L'e-mail de test n'est pas renvoyé** (affichage journalisé au lot 4) |
+| POST | `/campaigns/{id}/candidates/{candidate}/select` | Candidature `pending` ou `waitlisted`, campagne `published` ou `recruitment_full`. **409** `{ "code": "capacity_reached" }` si toutes les places sont prises |
+| POST | `/campaigns/{id}/candidates/{candidate}/reject` | Candidature `pending` ou `waitlisted`. `reason?` |
+| POST | `/campaigns/{id}/candidates/{candidate}/deselect` | Annule une sélection. `reason` obligatoire. La place est libérée, sans promotion automatique |
+| POST | `/campaigns/{id}/candidates/{candidate}/restore` | Revient sur un refus. `reason` obligatoire. Retour en `waitlisted` à la position d'origine |
+
+Quand la capacité est atteinte, la campagne passe en `recruitment_full` et toutes les candidatures `pending` passent en `waitlisted`, dans leur ordre d'arrivée. Dès qu'une place se libère, elle repasse en `published`.
+
+Notifications : nouvelle candidature (développeur, interne), décision (candidat, interne et e-mail sans données privées), place libérée (développeur ; e-mail quand c'est le candidat qui s'est retiré).
 
 ## Modération (permission `campaigns.moderate`)
 

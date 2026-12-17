@@ -30,7 +30,7 @@ export default function NotificationsPage() {
             <div className="mt-2 flex items-center gap-3 text-xs text-slate-500">
               <span>{formatDate(n.created_at, i18n.resolvedLanguage ?? 'fr')}</span>
               {n.data.campaign_id && (
-                <Link to={`/dev/campaigns/${n.data.campaign_id}`} onClick={() => !n.read && markRead.mutate(n.id)} className="text-brand-700 underline">
+                <Link to={n.data.kind.startsWith('candidacy.') ? '/candidacies' : `/dev/campaigns/${n.data.campaign_id}`} onClick={() => !n.read && markRead.mutate(n.id)} className="text-brand-700 underline">
                   {t('notifications.open')}
                 </Link>
               )}

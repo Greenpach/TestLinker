@@ -10,4 +10,15 @@ return [
         'reason' => 'Motif : :reason',
         'action' => 'Voir ma campagne',
     ],
+    'candidacy' => [
+        'selected' => ['subject' => 'Vous êtes sélectionné pour « :title »', 'body' => 'Le développeur vous a sélectionné pour tester « :title ». Il va vous ajouter dans sa console de test, puis vous transmettre le lien dans votre espace.'],
+        'rejected' => ['subject' => 'Votre candidature à « :title »', 'body' => 'Le développeur n\'a pas retenu votre candidature à « :title ».'],
+        'deselected' => ['subject' => 'Sélection annulée pour « :title »', 'body' => 'Le développeur a annulé votre sélection pour « :title ».'],
+        'restored' => ['subject' => 'Candidature remise en liste d\'attente pour « :title »', 'body' => 'Le développeur est revenu sur son refus : votre candidature à « :title » est de nouveau en liste d\'attente, à sa place d\'origine.'],
+        'waitlisted' => ['subject' => 'Liste d\'attente pour « :title »', 'body' => 'Toutes les places de « :title » sont prises : votre candidature est en liste d\'attente.'],
+        'action' => 'Voir mes candidatures',
+    ],
+    'recruitment' => [
+        'spot_freed' => ['subject' => 'Une place s\'est libérée dans « :title »', 'body' => 'Un testeur sélectionné a retiré sa candidature à « :title ». Vous pouvez choisir un autre candidat dans la liste d\'attente.'],
+    ],
 ];

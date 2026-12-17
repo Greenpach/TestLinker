@@ -107,6 +107,7 @@ export interface Campaign extends CampaignSummary {
   waitlist_enabled: boolean
   platform_details: { platform: Platform; options: PlatformOptions }[]
   is_mine: boolean
+  my_candidacy: { id: number; status: CandidateStatus } | null
   owner?: {
     moderation_note: string | null
     inactivity_reminder_days: number
@@ -134,4 +135,49 @@ export interface AppNotification {
   data: { kind: string; campaign_id?: number; campaign_title?: string; reason?: string | null }
   read: boolean
   created_at: string
+}
+
+export type CandidateStatus = 'pending' | 'waitlisted' | 'selected' | 'console_added' | 'link_sent' | 'rejected' | 'withdrawn'
+
+export interface DeviceSummary {
+  kind: DeviceKind
+  model: string | null
+  os_name: string | null
+  os_version: string | null
+  browser: string | null
+}
+
+/** Ma candidature, vue par moi (avec mon e-mail de test). */
+export interface Candidacy {
+  id: number
+  status: CandidateStatus
+  queue_position: number
+  testing_email: string
+  device: DeviceSummary | null
+  reason: string | null
+  applied_at: string
+  selected_at: string | null
+  rejected_at: string | null
+  withdrawn_at: string | null
+  campaign: {
+    id: number
+    title: string
+    status: CampaignStatus
+    application: { name: string; icon_url: string | null }
+  }
+}
+
+/** Un candidat, vu par le développeur (sans e-mail de test avant le lot 4). */
+export interface Candidate {
+  id: number
+  status: CandidateStatus
+  queue_position: number
+  member: { username: string | null; avatar_url: string | null; country_code: string | null }
+  device: DeviceSummary | null
+  consent: boolean
+  reason: string | null
+  applied_at: string
+  selected_at: string | null
+  rejected_at: string | null
+  withdrawn_at: string | null
 }

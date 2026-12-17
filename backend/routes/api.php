@@ -11,6 +11,8 @@ use App\Modules\Identity\Http\Controllers\MeController;
 use App\Modules\Identity\Http\Controllers\PasswordResetController;
 use App\Modules\Identity\Http\Controllers\PublicProfileController;
 use App\Modules\Notifications\Http\Controllers\NotificationController;
+use App\Modules\Recruitment\Http\Controllers\CandidacyController;
+use App\Modules\Recruitment\Http\Controllers\CandidateController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -53,6 +55,10 @@ Route::prefix('v1')->group(function () {
         // Espace développeur
         Route::get('applications', [ApplicationController::class, 'mine']);
         Route::get('campaigns', [CampaignController::class, 'mine']);
+
+        // Mes candidatures (lot 3)
+        Route::get('candidacies', [CandidacyController::class, 'index']);
+        Route::post('candidacies/{candidacy}/withdraw', [CandidacyController::class, 'withdraw'])->whereNumber('candidacy');
     });
 
     // --- Applications et campagnes (membre connecté) -----------------------
@@ -69,6 +75,16 @@ Route::prefix('v1')->group(function () {
         Route::post('campaigns/{campaign}/close', [CampaignController::class, 'close']);
         Route::post('campaigns/{campaign}/complete', [CampaignController::class, 'complete']);
         Route::post('campaigns/{campaign}/archive', [CampaignController::class, 'archive']);
+
+        // Recrutement (lot 3) : candidater, puis décisions du propriétaire.
+        Route::post('campaigns/{campaign}/candidacies', [CandidacyController::class, 'store'])->whereNumber('campaign')->middleware('throttle:content');
+        Route::get('campaigns/{campaign}/candidates', [CandidateController::class, 'index'])->whereNumber('campaign');
+        Route::scopeBindings()->whereNumber(['campaign', 'candidate'])->group(function () {
+            Route::post('campaigns/{campaign}/candidates/{candidate}/select', [CandidateController::class, 'select']);
+            Route::post('campaigns/{campaign}/candidates/{candidate}/reject', [CandidateController::class, 'reject']);
+            Route::post('campaigns/{campaign}/candidates/{candidate}/deselect', [CandidateController::class, 'deselect']);
+            Route::post('campaigns/{campaign}/candidates/{candidate}/restore', [CandidateController::class, 'restore']);
+        });
 
         Route::get('notifications', [NotificationController::class, 'index']);
         Route::patch('notifications/read-all', [NotificationController::class, 'markAllRead']);
