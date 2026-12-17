@@ -64,6 +64,13 @@ return [
     'reason_required' => 'Un motif est obligatoire.',
 
     'invalid_transition' => 'Ce changement de statut n\'est pas possible.',
+    'candidacy_email_not_verified' => 'Vérifiez votre adresse e-mail avant de candidater.',
+    'candidacy_own_campaign' => 'Vous ne pouvez pas candidater à votre propre campagne.',
+    'candidacy_closed' => 'Cette campagne n\'accepte plus de candidatures.',
+    'candidacy_country_not_targeted' => 'Cette campagne ne recrute pas dans votre pays.',
+    'candidacy_already_applied' => 'Vous avez déjà candidaté à cette campagne.',
+    'capacity_reached' => 'Toutes les places sont prises. Libérez une place avant de sélectionner ce candidat.',
+    'recruitment_not_open' => 'Le recrutement de cette campagne est fermé.',
 
     'attributes' => [
         'username' => 'pseudonyme',
@@ -89,6 +96,9 @@ return [
         'short_description' => 'description courte',
         'instructions' => 'instructions',
         'version_to_test' => 'version à tester',
+        'testing_email' => 'adresse e-mail de test',
+        'consent' => 'consentement',
+        'device_id' => 'appareil',
         'capacity' => 'nombre de testeurs',
         'duration_days' => 'durée',
         'apply_deadline' => 'date limite',

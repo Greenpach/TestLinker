@@ -33,6 +33,8 @@ class CampaignResource extends CampaignSummaryResource
                 'payment_delay_days' => $this->reward_payment_delay_days,
             ] : null,
             'is_mine' => $isOwner,
+            // Candidature du membre connecté à cette campagne (lot 3), sinon null.
+            'my_candidacy' => $this->myCandidacy($request),
         ]);
 
         if ($isOwner) {
@@ -54,5 +56,17 @@ class CampaignResource extends CampaignSummaryResource
         }
 
         return $data;
+    }
+
+    /** @return array{id: int, status: string}|null */
+    private function myCandidacy(Request $request): ?array
+    {
+        $user = $request->user();
+        if ($user === null) {
+            return null;
+        }
+        $candidate = $this->resource->candidates()->where('user_id', $user->id)->first(['id', 'status']);
+
+        return $candidate ? ['id' => $candidate->id, 'status' => $candidate->status] : null;
     }
 }

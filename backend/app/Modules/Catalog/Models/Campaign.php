@@ -4,6 +4,7 @@ namespace App\Modules\Catalog\Models;
 
 use App\Models\User;
 use App\Modules\Catalog\Enums\CampaignStatus;
+use App\Modules\Recruitment\Models\CampaignCandidate;
 use Database\Factories\CampaignFactory;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -66,6 +67,11 @@ class Campaign extends Model
     public function platforms(): HasMany
     {
         return $this->hasMany(CampaignPlatform::class)->orderBy('platform');
+    }
+
+    public function candidates(): HasMany
+    {
+        return $this->hasMany(CampaignCandidate::class);
     }
 
     public function owner(): ?User
