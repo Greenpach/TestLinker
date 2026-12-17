@@ -136,7 +136,11 @@ class AdministrationTest extends TestCase
             ->assertJsonPath('data.campaigns.pending_moderation', 1)
             ->assertJsonPath('data.campaigns.public', 1)
             ->assertJsonPath('data.reports_open', 0)
-            ->assertJsonPath('data.billing.premium_active', 0);
+            // Paiement désactivé par défaut (tout est gratuit) : pas de bloc abonnements.
+            ->assertJsonMissingPath('data.billing');
+
+        config(['billing.enabled' => true]);
+        $this->getJson('/api/v1/admin/dashboard')->assertOk()->assertJsonPath('data.billing.premium_active', 0);
     }
 
     public function test_recherche_des_membres(): void
@@ -305,6 +309,9 @@ class AdministrationTest extends TestCase
         $this->putJson("/api/v1/admin/plans/{$premium->id}", $payload)->assertOk()->assertJsonPath('data.max_active_campaigns', 12)->assertJsonPath('data.price_monthly', 3500);
         $log = AdminLog::query()->where('action', 'plan.updated')->firstOrFail();
         $this->assertSame(['from' => 10, 'to' => 12], $log->payload['changes']['max_active_campaigns']);
+        // La page publique des offres n'existe que si le paiement est réactivé (tout est gratuit pour le moment).
+        $this->getJson('/api/v1/plans')->assertNotFound();
+        config(['billing.enabled' => true]);
         $this->getJson('/api/v1/plans')->assertOk()->assertJsonFragment(['max_active_campaigns' => 12]);
 
         $this->putJson("/api/v1/admin/plans/{$free->id}", [...$payload, 'name_fr' => 'Gratuit', 'name_en' => 'Free', 'max_active_campaigns' => 3])

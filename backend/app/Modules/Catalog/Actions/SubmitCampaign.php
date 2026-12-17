@@ -37,7 +37,8 @@ class SubmitCampaign
             // Quota de l'offre en vigueur : 2 en gratuit, davantage en Premium (lot 6).
             $max = $this->plans->maxActiveCampaigns($owner);
             if ($this->plans->activeCampaigns($owner) >= $max) {
-                throw ValidationException::withMessages(['campaign' => __('validation.active_campaigns_limit', ['max' => $max])]);
+                $key = Plans::billingEnabled() ? 'validation.active_campaigns_limit' : 'validation.active_campaigns_limit_all';
+                throw ValidationException::withMessages(['campaign' => __($key, ['max' => $max])]);
             }
 
             $campaign->forceFill([

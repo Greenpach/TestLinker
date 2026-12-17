@@ -25,6 +25,7 @@ class SubscriptionController extends Controller
         $plan = $plans->effectivePlan($user);
 
         return response()->json(['data' => [
+            'billing_enabled' => Plans::billingEnabled(),
             'plan' => $plan ? new PlanResource($plan) : null,
             'subscription' => $subscription ? [
                 'period' => $subscription->period,

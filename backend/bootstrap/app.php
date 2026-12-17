@@ -5,6 +5,7 @@ use App\Http\Middleware\RequirePermission;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use App\Modules\Billing\Console\MaintainSubscriptions;
+use App\Modules\Billing\Http\EnsureBillingEnabled;
 use App\Modules\Moderation\Console\GrantRoleCommand;
 use App\Modules\Moderation\Console\LiftExpiredSanctionsCommand;
 use Illuminate\Foundation\Application;
@@ -31,7 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
         $middleware->append(SecurityHeaders::class);
         $middleware->prependToGroup('api', SetLocale::class);
-        $middleware->alias(['active' => EnsureAccountIsActive::class, 'permission' => RequirePermission::class]);
+        $middleware->alias(['active' => EnsureAccountIsActive::class, 'permission' => RequirePermission::class, 'billing' => EnsureBillingEnabled::class]);
         // Les permissions de l'administration sont vérifiées avant de chercher la ressource :
         // un membre reçoit 403 sans apprendre si l'identifiant existe.
         $middleware->prependToPriorityList(SubstituteBindings::class, RequirePermission::class);

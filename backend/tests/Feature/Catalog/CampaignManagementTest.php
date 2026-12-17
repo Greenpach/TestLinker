@@ -265,8 +265,9 @@ class CampaignManagementTest extends TestCase
             ->assertUnprocessable()->assertJsonValidationErrors('campaign');
     }
 
-    public function test_l_offre_gratuite_limite_a_2_campagnes_actives(): void
+    public function test_l_offre_gratuite_limite_a_2_campagnes_actives_quand_le_paiement_est_active(): void
     {
+        config(['billing.enabled' => true]);
         $app = $this->app();
         Campaign::factory()->for($app)->status('published')->create();
         Campaign::factory()->for($app)->status('pending_moderation')->create();
@@ -277,6 +278,21 @@ class CampaignManagementTest extends TestCase
             ->assertUnprocessable()
             ->assertJsonPath('errors.campaign.0', 'Votre offre permet 2 campagnes actives à la fois. Passez en Premium pour en ouvrir davantage.');
         $this->assertSame('draft', $third->fresh()->status);
+    }
+
+    public function test_tout_est_gratuit_quand_le_paiement_est_desactive(): void
+    {
+        // Décision du 17/12/2026 : pas de paiement pour le moment, chacun a le quota de l'offre la plus haute (10).
+        $app = $this->app();
+        Campaign::factory()->for($app)->count(9)->status('published')->create();
+        $tenth = Campaign::factory()->for($app)->create();
+        $eleventh = Campaign::factory()->for($app)->create();
+
+        $this->actingAs($this->dev, 'web')->postJson("/api/v1/campaigns/{$tenth->id}/publish", ['compliance_accepted' => true])
+            ->assertOk();
+        $this->postJson("/api/v1/campaigns/{$eleventh->id}/publish", ['compliance_accepted' => true])
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.campaign.0', 'Vous pouvez avoir au plus 10 campagnes actives à la fois.');
     }
 
     public function test_cycle_de_vie_par_le_proprietaire(): void

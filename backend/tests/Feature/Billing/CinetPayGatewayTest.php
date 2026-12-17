@@ -26,6 +26,7 @@ class CinetPayGatewayTest extends TestCase
     {
         parent::setUp();
         Notification::fake();
+        config(['billing.enabled' => true]);
         config(['billing.gateway' => 'cinetpay', 'billing.cinetpay' => [
             'base_url' => 'https://api-checkout.cinetpay.com',
             'api_key' => 'cle-api', 'site_id' => '123456', 'secret_key' => self::SECRET, 'channels' => 'ALL',

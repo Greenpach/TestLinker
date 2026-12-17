@@ -10,7 +10,7 @@ Route::get('/', fn () => response()->json(['name' => config('app.name'), 'api' =
 Route::get('/login', fn () => redirect(rtrim(config('app.frontend_url'), '/').'/login'))->name('login');
 
 // Page de paiement simulée (prestataire « fake », développement local uniquement, introuvable en production).
-Route::middleware('signed')->prefix('billing/fake-checkout/{reference}')->group(function () {
+Route::middleware(['billing', 'signed'])->prefix('billing/fake-checkout/{reference}')->group(function () {
     Route::get('/', [FakeCheckoutController::class, 'show'])->name('billing.fake-checkout');
     Route::get('{outcome}', [FakeCheckoutController::class, 'decide'])->name('billing.fake-decide');
 });

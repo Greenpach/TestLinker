@@ -24,7 +24,7 @@
 | 3 | Candidatures, sélection manuelle, liste d'attente | ✅ |
 | 4 | Liens de test et participations, rapports, validation ; modifier une campagne publiée la renvoie en modération | ✅ |
 | 5 | Récompenses déclaratives et litiges, messagerie, blocage, signalements, réputation | ✅ |
-| 6 | Offres, abonnement Premium, paiement (CinetPay ou prestataire simulé), quotas | ✅ |
+| 6 | Offres, abonnement Premium, paiement (CinetPay ou prestataire simulé), quotas. **Paiement désactivé pour le moment : tout est gratuit** | ✅ |
 | 7 | Administration : tableau de bord, membres et sanctions, signalements, équipe de modération, offres, journal d'audit | ✅ |
 | 8 | Stabilisation et mise en ligne | à faire |
 
@@ -141,6 +141,8 @@ php artisan test --group=concurrency
 ```
 
 ### Essayer le lot 6
+
+> **Le paiement est désactivé pour le moment : tout est gratuit** (10 campagnes actives pour chacun). Pour essayer quand même le parcours de paiement, mettez `BILLING_ENABLED=true` dans `backend\.env` et `VITE_BILLING_ENABLED=true` dans `frontend\.env`, puis relancez les deux.
 
 En local, le paiement passe par un **prestataire simulé** (`BILLING_GATEWAY=fake` dans `backend\.env`) : aucun argent n'est débité.
 

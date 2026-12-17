@@ -238,7 +238,8 @@
     "quota": "{{plan}} plan: {{used}} of {{max}} active campaigns (in moderation, published or running).",
     "verify_first": "Verify your email address to publish a campaign.",
     "quota_upgrade": "Upgrade to Premium to run more",
-    "quota_details": "My subscription"
+    "quota_details": "My subscription",
+    "quota_free": "{{used}} of at most {{max}} active campaigns (in moderation, published or running). Everything is free."
   },
   "app_form": {
     "title_new": "New app",

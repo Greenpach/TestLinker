@@ -2,6 +2,11 @@
 
 // Abonnements et paiement (lot 6, Q10). Les offres elles-mêmes (prix, quotas) sont en base, table « plans ».
 return [
+    // Paiement désactivé (décision d'Issiaka du 17/12/2026 : tout est gratuit pour le moment).
+    // Désactivé : aucune offre payante, aucun paiement, et chacun a le quota de l'offre la plus haute.
+    // Pour réactiver : BILLING_ENABLED=true (serveur) et VITE_BILLING_ENABLED=true (PWA).
+    'enabled' => (bool) env('BILLING_ENABLED', false),
+
     // Prestataire : « cinetpay » en production, « fake » (simulé) en local et dans les tests.
     'gateway' => env('BILLING_GATEWAY', 'fake'),
 

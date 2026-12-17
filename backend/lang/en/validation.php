@@ -17,6 +17,7 @@ return [
         'other_plan_active' => 'You already have another subscription running.',
         'gateway_unavailable' => 'The payment service is unavailable right now. Try again later.',
     ],
+    'active_campaigns_limit_all' => 'You can have at most :max active campaigns at a time.',
     'active_campaigns_limit' => 'Your plan allows :max active campaigns at a time. Upgrade to Premium to run more.',
     'compliance_required' => 'You must accept the compliance rules.',
     'application_has_campaigns' => 'This application has published campaigns and cannot be deleted.',

@@ -64,6 +64,7 @@ return [
         'other_plan_active' => 'Vous avez déjà un autre abonnement en cours.',
         'gateway_unavailable' => 'Le service de paiement est indisponible pour le moment. Réessayez plus tard.',
     ],
+    'active_campaigns_limit_all' => 'Vous pouvez avoir au plus :max campagnes actives à la fois.',
     'active_campaigns_limit' => 'Votre offre permet :max campagnes actives à la fois. Passez en Premium pour en ouvrir davantage.',
     'compliance_required' => 'Vous devez accepter les règles de conformité.',
     'application_has_campaigns' => 'Cette application a des campagnes publiées : elle ne peut pas être supprimée.',

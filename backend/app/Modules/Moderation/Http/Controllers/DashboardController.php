@@ -8,6 +8,7 @@ use App\Modules\Billing\Enums\PaymentStatus;
 use App\Modules\Billing\Models\Payment;
 use App\Modules\Billing\Models\Plan;
 use App\Modules\Billing\Models\Subscription;
+use App\Modules\Billing\Support\Plans;
 use App\Modules\Catalog\Enums\CampaignStatus;
 use App\Modules\Catalog\Models\Campaign;
 use App\Modules\Community\Models\Report;
@@ -47,7 +48,8 @@ class DashboardController extends Controller
             'disputes_open' => Dispute::query()->where('status', DisputeStatus::Open->value)->count(),
         ];
 
-        if ($request->user()->hasPermission('plans.manage')) {
+        // Paiement désactivé (tout est gratuit) : pas de bloc abonnements ni de recettes.
+        if (Plans::billingEnabled() && $request->user()->hasPermission('plans.manage')) {
             $data['billing'] = [
                 'premium_active' => Subscription::query()->current()
                     ->whereHas('plan', fn ($q) => $q->where('code', '!=', Plan::FREE))

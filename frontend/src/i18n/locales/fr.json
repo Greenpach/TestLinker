@@ -238,7 +238,8 @@
     "quota": "Offre {{plan}} : {{used}} campagne(s) active(s) sur {{max}} (en modération, publiées ou en cours).",
     "verify_first": "Vérifiez votre adresse e-mail pour pouvoir publier une campagne.",
     "quota_upgrade": "Passer en Premium pour en ouvrir davantage",
-    "quota_details": "Mon abonnement"
+    "quota_details": "Mon abonnement",
+    "quota_free": "{{used}} campagne(s) active(s) sur {{max}} au plus (en modération, publiées ou en cours). Tout est gratuit."
   },
   "app_form": {
     "title_new": "Nouvelle application",

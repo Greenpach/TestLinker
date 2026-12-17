@@ -222,6 +222,8 @@ Le profil `/me` renvoie aussi `is_staff` et `permissions` (vide pour un membre).
 
 ## Offres et abonnement (lot 6)
 
+> **Désactivé pour le moment : tout est gratuit.** Tant que `BILLING_ENABLED` n'est pas à `true`, `/plans`, `/me/subscription/checkout`, `/me/payments/{reference}` et `/billing/webhooks/{provider}` répondent **404**. `/me/subscription` renvoie `billing_enabled: false`, `plan: null` et le quota commun (celui de l'offre la plus haute).
+
 | Méthode | Route | Description |
 |---|---|---|
 | GET | `/plans` | Public. Offres disponibles : `code`, `name`, `max_active_campaigns`, `features`, `price_monthly`, `price_yearly`, `currency` |
