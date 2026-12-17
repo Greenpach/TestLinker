@@ -3,6 +3,11 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Modules\Billing\Gateways\CinetPayGateway;
+use App\Modules\Billing\Gateways\FakeGateway;
+use App\Modules\Billing\Gateways\PaymentGateway;
+use App\Modules\Billing\Models\Payment;
+use App\Modules\Billing\Models\Subscription;
 use App\Modules\Catalog\Models\Application;
 use App\Modules\Catalog\Models\Campaign;
 use App\Modules\Catalog\Policies\ApplicationPolicy;
@@ -29,7 +34,19 @@ use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
-    public function register(): void {}
+    public function register(): void
+    {
+        // Prestataire de paiement (Q10) : choisi par BILLING_GATEWAY. Le prestataire simulé est refusé en production.
+        $this->app->singleton(PaymentGateway::class, function ($app) {
+            return match (config('billing.gateway')) {
+                'cinetpay' => new CinetPayGateway(config('billing.cinetpay')),
+                'fake' => $app->isProduction()
+                    ? throw new \LogicException('BILLING_GATEWAY=fake is not allowed in production.')
+                    : new FakeGateway,
+                default => throw new \LogicException('Unknown BILLING_GATEWAY.'),
+            };
+        });
+    }
 
     public function boot(): void
     {
@@ -49,6 +66,8 @@ class AppServiceProvider extends ServiceProvider
             'dispute' => Dispute::class,
             'conversation' => Conversation::class,
             'message' => Message::class,
+            'subscription' => Subscription::class,
+            'payment' => Payment::class,
         ]);
 
         Gate::policy(Application::class, ApplicationPolicy::class);
@@ -91,6 +110,9 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('reveal', fn (Request $request) => Limit::perMinute(30)->by($request->user()?->id ?: $request->ip()));
         // Messagerie : assez pour une conversation normale, trop peu pour du spam.
         RateLimiter::for('messages', fn (Request $request) => Limit::perMinute(20)->by($request->user()?->id ?: $request->ip()));
+        // Paiements : quelques essais par heure ; notifications du prestataire limitées par IP.
+        RateLimiter::for('checkout', fn (Request $request) => Limit::perHour(10)->by($request->user()?->id ?: $request->ip()));
+        RateLimiter::for('webhooks', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
         RateLimiter::for('sensitive', fn (Request $request) => Limit::perMinute(5)->by($request->user()?->id ?: $request->ip()));
     }
 }

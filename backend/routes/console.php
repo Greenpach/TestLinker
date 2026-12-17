@@ -2,7 +2,12 @@
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
+
+// Abonnements (lot 6) : paiements en attente, rappels et fins de période. Nécessite « php artisan schedule:work »
+// en local, ou une tâche cron « * * * * * php artisan schedule:run » sur le serveur.
+Schedule::command('billing:maintain')->hourly()->withoutOverlapping();
