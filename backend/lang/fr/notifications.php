@@ -33,4 +33,15 @@ return [
         'dev_completed' => ['subject' => 'Un testeur a terminé « :title »', 'body' => ':username déclare avoir terminé le test de « :title ». Validez ou contestez sa participation.'],
         'action' => 'Voir mon test',
     ],
+    'reward' => [
+        'paid_declared' => ['subject' => 'Paiement déclaré pour « :title »', 'body' => 'Le développeur déclare vous avoir payé la récompense de « :title ». Confirmez la réception, ou contestez-la si vous n\'avez rien reçu.'],
+        'received' => ['subject' => 'Récompense reçue pour « :title »', 'body' => 'Le testeur confirme avoir reçu sa récompense pour « :title ».'],
+        'contested' => ['subject' => 'Récompense contestée pour « :title »', 'body' => 'Le testeur déclare ne pas avoir reçu la récompense de « :title ». Un litige est ouvert : donnez votre version.'],
+    ],
+    'dispute' => [
+        'opened' => ['subject' => 'Litige ouvert pour « :title »', 'body' => 'Un litige est ouvert pour « :title ». Donnez votre version.'],
+        'responded' => ['subject' => 'Réponse au litige pour « :title »', 'body' => 'L\'autre partie a répondu au litige pour « :title ».'],
+        'withdrawn' => ['subject' => 'Litige retiré pour « :title »', 'body' => 'Le litige pour « :title » a été retiré par son auteur.'],
+        'resolved' => ['subject' => 'Litige tranché pour « :title »', 'body' => 'Un modérateur a tranché le litige pour « :title ».'],
+    ],
 ];

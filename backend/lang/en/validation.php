@@ -29,6 +29,13 @@ return [
     'testing_not_open' => 'Testing is not open for this campaign.',
     'no_test_link' => 'No test link has been sent yet.',
     'participation_finished' => 'The tester declared their test finished: validate or contest their participation.',
+    'no_reward' => 'No reward is set for this participation.',
+    'dispute_already_open' => 'A dispute is already open on this.',
+    'dispute_closed' => 'This dispute is already closed.',
+    'dispute_own' => 'You cannot decide a dispute you are a party to.',
+    'blocked' => 'This message cannot be sent: one of you has blocked the other.',
+    'block_self' => 'You cannot block yourself.',
+    'report_self' => 'You cannot report yourself.',
     'reports_closed' => 'This participation no longer accepts reports.',
     'testing_email_hidden' => 'The testing email is only visible for a selected candidate.',
 

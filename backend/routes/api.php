@@ -4,6 +4,9 @@ use App\Modules\Catalog\Http\Controllers\ApplicationController;
 use App\Modules\Catalog\Http\Controllers\CampaignController;
 use App\Modules\Catalog\Http\Controllers\CategoryController;
 use App\Modules\Catalog\Http\Controllers\ModerationController;
+use App\Modules\Community\Http\Controllers\BlockController;
+use App\Modules\Community\Http\Controllers\ConversationController;
+use App\Modules\Community\Http\Controllers\ReportController;
 use App\Modules\Identity\Http\Controllers\AuthController;
 use App\Modules\Identity\Http\Controllers\DeviceController;
 use App\Modules\Identity\Http\Controllers\EmailVerificationController;
@@ -13,6 +16,9 @@ use App\Modules\Identity\Http\Controllers\PublicProfileController;
 use App\Modules\Notifications\Http\Controllers\NotificationController;
 use App\Modules\Recruitment\Http\Controllers\CandidacyController;
 use App\Modules\Recruitment\Http\Controllers\CandidateController;
+use App\Modules\Rewards\Http\Controllers\DisputeController;
+use App\Modules\Rewards\Http\Controllers\DisputeModerationController;
+use App\Modules\Rewards\Http\Controllers\RewardController;
 use App\Modules\Testing\Http\Controllers\MyTestController;
 use App\Modules\Testing\Http\Controllers\TesterManagementController;
 use Illuminate\Support\Facades\Route;
@@ -70,7 +76,18 @@ Route::prefix('v1')->group(function () {
             Route::post('participation/complete', [MyTestController::class, 'complete']);
             Route::get('reports', [MyTestController::class, 'reports']);
             Route::post('reports', [MyTestController::class, 'submitReport'])->middleware('throttle:content');
+
+            // Ma récompense (lot 5) : réception confirmée ou contestée (ouvre un litige).
+            Route::post('reward/received', [RewardController::class, 'confirmReceived']);
+            Route::post('reward/contest', [RewardController::class, 'contest']);
         });
+
+        // Messagerie et blocage (lot 5).
+        Route::get('conversations', [ConversationController::class, 'index']);
+        Route::get('conversations/unread-count', [ConversationController::class, 'unreadCount']);
+        Route::get('blocks', [BlockController::class, 'index']);
+        Route::post('blocks', [BlockController::class, 'store']);
+        Route::delete('blocks/{username}', [BlockController::class, 'destroy']);
     });
 
     // --- Applications et campagnes (membre connecté) -----------------------
@@ -107,8 +124,23 @@ Route::prefix('v1')->group(function () {
                 Route::post('reports/{report}/reply', [TesterManagementController::class, 'replyReport'])->whereNumber('report');
                 Route::post('participation/validate', [TesterManagementController::class, 'validateParticipation']);
                 Route::post('participation/contest', [TesterManagementController::class, 'contestParticipation']);
+
+                // Récompense (lot 5) : le développeur déclare l'avoir payée, hors de la plateforme.
+                Route::post('reward/paid', [RewardController::class, 'declarePaid']);
             });
         });
+
+        // Messagerie (lot 5) : entre un développeur et les candidats de ses campagnes (Q9).
+        Route::post('conversations', [ConversationController::class, 'open']);
+        Route::get('conversations/{conversation}', [ConversationController::class, 'show'])->whereNumber('conversation');
+        Route::post('conversations/{conversation}/messages', [ConversationController::class, 'send'])->whereNumber('conversation')->middleware('throttle:messages');
+
+        // Litiges : les deux parties (lot 5).
+        Route::post('disputes/{dispute}/respond', [DisputeController::class, 'respond'])->whereNumber('dispute');
+        Route::post('disputes/{dispute}/withdraw', [DisputeController::class, 'withdraw'])->whereNumber('dispute');
+
+        // Signalements (lot 5) ; traitement par les modérateurs au lot 7.
+        Route::post('reports', [ReportController::class, 'store'])->middleware('throttle:content');
 
         Route::get('notifications', [NotificationController::class, 'index']);
         Route::patch('notifications/read-all', [NotificationController::class, 'markAllRead']);
@@ -121,6 +153,14 @@ Route::prefix('v1')->group(function () {
             Route::post('campaigns/{campaign}/request-changes', [ModerationController::class, 'requestChanges']);
             Route::post('campaigns/{campaign}/suspend', [ModerationController::class, 'suspend']);
             Route::post('campaigns/{campaign}/reinstate', [ModerationController::class, 'reinstate']);
+
+            // Litiges (permission disputes.handle), lot 5.
+            Route::whereNumber('dispute')->group(function () {
+                Route::get('disputes', [DisputeModerationController::class, 'index']);
+                Route::get('disputes/{dispute}', [DisputeModerationController::class, 'show']);
+                Route::post('disputes/{dispute}/resolve', [DisputeModerationController::class, 'resolve']);
+                Route::get('disputes/{dispute}/testing-email', [DisputeModerationController::class, 'testingEmail'])->middleware('throttle:reveal');
+            });
         });
     });
 

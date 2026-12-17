@@ -7,10 +7,16 @@ use App\Modules\Catalog\Models\Application;
 use App\Modules\Catalog\Models\Campaign;
 use App\Modules\Catalog\Policies\ApplicationPolicy;
 use App\Modules\Catalog\Policies\CampaignPolicy;
+use App\Modules\Community\Models\Conversation;
+use App\Modules\Community\Models\Message;
+use App\Modules\Community\Policies\ConversationPolicy;
 use App\Modules\Identity\Models\Device;
 use App\Modules\Identity\Models\Profile;
 use App\Modules\Recruitment\Models\CampaignCandidate;
 use App\Modules\Recruitment\Policies\CampaignCandidatePolicy;
+use App\Modules\Rewards\Models\Dispute;
+use App\Modules\Rewards\Models\RewardRecord;
+use App\Modules\Rewards\Policies\DisputePolicy;
 use App\Modules\Testing\Models\TestParticipation;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
@@ -39,11 +45,17 @@ class AppServiceProvider extends ServiceProvider
             'campaign' => Campaign::class,
             'campaign_candidate' => CampaignCandidate::class,
             'test_participation' => TestParticipation::class,
+            'reward_record' => RewardRecord::class,
+            'dispute' => Dispute::class,
+            'conversation' => Conversation::class,
+            'message' => Message::class,
         ]);
 
         Gate::policy(Application::class, ApplicationPolicy::class);
         Gate::policy(Campaign::class, CampaignPolicy::class);
         Gate::policy(CampaignCandidate::class, CampaignCandidatePolicy::class);
+        Gate::policy(Dispute::class, DisputePolicy::class);
+        Gate::policy(Conversation::class, ConversationPolicy::class);
 
         Password::defaults(function () {
             $rule = Password::min(10)->max(128);
@@ -77,6 +89,8 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('content', fn (Request $request) => Limit::perMinute(30)->by($request->user()?->id ?: $request->ip()));
         // Affichage des données privées (e-mail de test, lien de test) : journalisé, donc limité.
         RateLimiter::for('reveal', fn (Request $request) => Limit::perMinute(30)->by($request->user()?->id ?: $request->ip()));
+        // Messagerie : assez pour une conversation normale, trop peu pour du spam.
+        RateLimiter::for('messages', fn (Request $request) => Limit::perMinute(20)->by($request->user()?->id ?: $request->ip()));
         RateLimiter::for('sensitive', fn (Request $request) => Limit::perMinute(5)->by($request->user()?->id ?: $request->ip()));
     }
 }

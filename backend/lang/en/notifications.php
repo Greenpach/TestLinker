@@ -33,4 +33,15 @@ return [
         'dev_completed' => ['subject' => 'A tester finished ":title"', 'body' => ':username says they finished testing ":title". Validate or contest their participation.'],
         'action' => 'View my test',
     ],
+    'reward' => [
+        'paid_declared' => ['subject' => 'Payment declared for ":title"', 'body' => 'The developer declares they paid your reward for ":title". Confirm you received it, or contest it if you received nothing.'],
+        'received' => ['subject' => 'Reward received for ":title"', 'body' => 'The tester confirms they received their reward for ":title".'],
+        'contested' => ['subject' => 'Reward contested for ":title"', 'body' => 'The tester says they did not receive the reward for ":title". A dispute is open: give your side.'],
+    ],
+    'dispute' => [
+        'opened' => ['subject' => 'Dispute opened for ":title"', 'body' => 'A dispute is open for ":title". Give your side.'],
+        'responded' => ['subject' => 'Reply to the dispute for ":title"', 'body' => 'The other party replied to the dispute for ":title".'],
+        'withdrawn' => ['subject' => 'Dispute withdrawn for ":title"', 'body' => 'The dispute for ":title" was withdrawn by its author.'],
+        'resolved' => ['subject' => 'Dispute decided for ":title"', 'body' => 'A moderator decided the dispute for ":title".'],
+    ],
 ];
