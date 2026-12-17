@@ -160,6 +160,13 @@ const statusStyles: Record<string, string> = {
   completed: 'bg-slate-200 text-slate-800',
   suspended: 'bg-red-100 text-red-800',
   archived: 'bg-slate-100 text-slate-500',
+  candidate_pending: 'bg-amber-100 text-amber-800',
+  candidate_waitlisted: 'bg-sky-100 text-sky-800',
+  candidate_selected: 'bg-emerald-100 text-emerald-800',
+  candidate_console_added: 'bg-emerald-100 text-emerald-800',
+  candidate_link_sent: 'bg-indigo-100 text-indigo-800',
+  candidate_rejected: 'bg-red-100 text-red-800',
+  candidate_withdrawn: 'bg-slate-100 text-slate-500',
 }
 
 export function Badge({ children, tone = 'bg-slate-100 text-slate-700' }: { children: ReactNode; tone?: string }) {

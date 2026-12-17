@@ -27,6 +27,7 @@ export default function Layout() {
             <NavLink to="/" end className={linkClass}>{t('nav.home')}</NavLink>
             {me ? (
               <>
+                <NavLink to="/candidacies" className={linkClass}>{t('nav.candidacies')}</NavLink>
                 <NavLink to="/dev" className={linkClass}>{t('nav.dev')}</NavLink>
                 {me.can_moderate && <NavLink to="/moderation" className={linkClass}>{t('nav.moderation')}</NavLink>}
                 <NavLink to="/notifications" className={linkClass}>

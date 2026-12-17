@@ -21,7 +21,7 @@
 |---|---|---|
 | 1 | Fondations : comptes, vérification de l'e-mail, mot de passe oublié, profils, appareils, rôles d'administration, historique des statuts, français et anglais, PWA de base | ✅ |
 | 2 | Applications et campagnes, catalogue avec recherche et filtres, modération préalable, notifications, photo de profil et icônes | ✅ |
-| 3 | Candidatures, sélection manuelle, liste d'attente | à faire |
+| 3 | Candidatures, sélection manuelle, liste d'attente | ✅ |
 | 4 | Liens de test et participations | à faire |
 | 5 | Récompenses, messagerie, réputation | à faire |
 | 6 | Freemium et abonnements | à faire |
@@ -115,6 +115,21 @@ Le compte administrateur peut aussi modérer : il voit le menu **Modération**.
 2. Cochez l'engagement de conformité et cliquez sur **Envoyer en modération**.
 3. Déconnectez-vous, connectez-vous avec `admin@testlinker.local`, ouvrez **Modération** : publiez la campagne ou demandez des modifications.
 4. La campagne apparaît dans le catalogue de la page d'accueil. Le membre reçoit une notification.
+
+### Essayer le lot 3
+
+1. Connectez-vous avec `membre@testlinker.local`, ouvrez une campagne du catalogue et cliquez sur **Candidater pour tester**. Gardez ou changez l'adresse e-mail de test, cochez le consentement et envoyez.
+2. Le menu **Mes candidatures** affiche le statut, l'ordre d'arrivée et permet de retirer sa candidature.
+3. Connectez-vous avec `dev@testlinker.local`, ouvrez **Espace développeur**, puis la campagne : la section **Candidats** permet de sélectionner, refuser, annuler une sélection (motif obligatoire) ou revenir sur un refus (motif obligatoire).
+4. Quand toutes les places sont prises, la campagne passe en « Recrutement complet » et les candidatures en attente passent en liste d'attente. Personne n'est promu automatiquement.
+
+Le test des sélections simultanées a besoin de MySQL. Sous WAMP, créez une base `testlinker_test`, puis lancez dans `backend` :
+
+```
+set DB_CONNECTION=mysql
+set DB_DATABASE=testlinker_test
+php artisan test --group=concurrency
+```
 
 ### Où voir les e-mails en développement ?
 

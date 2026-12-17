@@ -7,6 +7,7 @@ import type { Campaign } from '../../lib/types'
 import { useMe } from '../auth/useAuth'
 import CampaignDetails from '../catalog/CampaignDetails'
 import { useCampaign } from '../catalog/queries'
+import CandidatesSection from '../recruitment/CandidatesSection'
 import { type CampaignAction, useCampaignAction } from './queries'
 
 const linkButton = 'inline-flex items-center rounded-lg px-4 py-2 text-sm font-medium'
@@ -124,6 +125,8 @@ function Manage({ campaign }: { campaign: Campaign }) {
         </dl>
         <p className="mt-2 text-xs text-slate-500">{t('catalog.declarative_help')}</p>
       </section>
+
+      {status !== 'draft' && status !== 'pending_moderation' && <CandidatesSection campaign={campaign} />}
 
       {owner.demo_credentials.web && (
         <section>

@@ -14,7 +14,8 @@
     "dev": "Espace développeur",
     "moderation": "Modération",
     "notifications": "Notifications",
-    "unread": "non lues"
+    "unread": "non lues",
+    "candidacies": "Mes candidatures"
   },
   "common": {
     "save": "Enregistrer",
@@ -178,7 +179,6 @@
   },
   "campaign": {
     "apply": "Candidater pour tester",
-    "apply_soon": "Les candidatures ouvriront prochainement.",
     "closed": "Cette campagne n'accepte pas de candidatures.",
     "about_app": "À propos de l'application",
     "instructions": "Instructions",
@@ -338,7 +338,14 @@
       "campaign.changes_requested": "Modifications demandées pour « {{title}} ».",
       "campaign.suspended": "Votre campagne « {{title}} » est suspendue.",
       "campaign.reinstated": "Votre campagne « {{title}} » est rétablie.",
-      "campaign.status_changed": "Le statut de « {{title}} » a changé."
+      "campaign.status_changed": "Le statut de « {{title}} » a changé.",
+      "recruitment.candidacy_received": "Nouvelle candidature pour « {{title}} ».",
+      "recruitment.spot_freed": "Une place s'est libérée dans « {{title}} ».",
+      "candidacy.selected": "Vous êtes sélectionné pour « {{title}} ».",
+      "candidacy.rejected": "Votre candidature à « {{title}} » n'a pas été retenue.",
+      "candidacy.deselected": "Votre sélection pour « {{title}} » a été annulée.",
+      "candidacy.restored": "Votre candidature à « {{title}} » est de nouveau en liste d'attente.",
+      "candidacy.waitlisted": "Votre candidature à « {{title}} » est en liste d'attente."
     }
   },
   "avatar": {
@@ -346,5 +353,81 @@
     "upload": "Changer la photo",
     "remove": "Retirer la photo",
     "help": "PNG, JPG ou WebP, 2 Mo maximum."
+  },
+  "candidate_status": {
+    "pending": "En attente de décision",
+    "waitlisted": "Liste d'attente",
+    "selected": "Sélectionné",
+    "console_added": "Ajouté à la console (déclaré)",
+    "link_sent": "Lien transmis",
+    "rejected": "Non retenu",
+    "withdrawn": "Retirée"
+  },
+  "recruitment": {
+    "form_title": "Votre candidature",
+    "testing_email": "Adresse e-mail de test",
+    "testing_email_help": "L'adresse que le développeur ajoutera à sa console de test (Google Play, TestFlight…). Elle peut être différente de celle de votre compte.",
+    "device": "Appareil utilisé",
+    "no_device": "Ne pas préciser",
+    "consent": "J'accepte que mon adresse e-mail de test soit partagée avec {{developer}}, uniquement pour ce test.",
+    "submit": "Envoyer ma candidature",
+    "no_auto": "Le développeur choisit lui-même ses testeurs. Vous serez prévenu de sa décision.",
+    "login_to_apply": "Se connecter pour candidater",
+    "verify_first": "Vérifiez votre adresse e-mail avant de candidater.",
+    "already_applied": "Vous avez candidaté à cette campagne.",
+    "see_mine": "Voir mes candidatures",
+    "mine_title": "Mes candidatures",
+    "mine_empty": "Vous n'avez encore candidaté à aucune campagne.",
+    "browse": "Parcourir les campagnes",
+    "applied_on": "candidature du {{date}}",
+    "position": "Ordre d'arrivée",
+    "reason": "Motif",
+    "withdraw": "Retirer ma candidature",
+    "withdraw_confirm": "Retirer votre candidature ? Vous ne pourrez pas candidater de nouveau à cette campagne.",
+    "withdraw_confirm_selected": "Vous êtes sélectionné. Retirer votre candidature libérera votre place, et vous ne pourrez pas candidater de nouveau. Continuer ?",
+    "explain": {
+      "pending": "Le développeur n'a pas encore pris sa décision.",
+      "waitlisted": "Toutes les places sont prises pour l'instant. Si une place se libère, le développeur peut vous choisir.",
+      "selected": "Vous êtes sélectionné. Le développeur va vous ajouter dans sa console de test, puis vous transmettre le lien ici.",
+      "console_added": "Le développeur indique vous avoir ajouté dans sa console de test.",
+      "link_sent": "Le lien de test est disponible.",
+      "rejected": "Le développeur n'a pas retenu votre candidature.",
+      "withdrawn": "Vous avez retiré votre candidature."
+    },
+    "candidates": "Candidats",
+    "places": "{{active}} / {{capacity}} places occupées",
+    "manual_help": "Vous choisissez vous-même vos testeurs. Quand une place se libère, personne n'est promu automatiquement. Les adresses e-mail de test seront visibles à l'étape d'ajout dans la console.",
+    "filter": "Filtrer par statut",
+    "filters": {
+      "all": "Tous",
+      "pending": "En attente",
+      "waitlisted": "Liste d'attente",
+      "active": "Sélectionnés",
+      "rejected": "Non retenus",
+      "withdrawn": "Retirés"
+    },
+    "no_candidates": "Aucun candidat pour ce filtre.",
+    "deleted_member": "Membre supprimé",
+    "actions": {
+      "select": "Sélectionner",
+      "reject": "Refuser",
+      "deselect": "Annuler la sélection",
+      "restore": "Revenir sur le refus"
+    },
+    "reason_label": "Motif (transmis au candidat)",
+    "reason_required": "Indiquez un motif.",
+    "reason_help": {
+      "reject": "Facultatif.",
+      "deselect": "Obligatoire. La place sera libérée.",
+      "restore": "Obligatoire. La candidature revient en liste d'attente, à sa place d'origine.",
+      "select": ""
+    },
+    "done": {
+      "select": "{{username}} est sélectionné.",
+      "reject": "Candidature de {{username}} refusée.",
+      "deselect": "Sélection de {{username}} annulée. La place est libérée.",
+      "restore": "{{username}} est de nouveau en liste d'attente."
+    },
+    "capacity_reached": "Toutes les places sont prises. Annulez une sélection avant d'en faire une autre."
   }
 }

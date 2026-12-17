@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
-import { Alert, AppIcon, Badge, Button, Card, Spinner, StatusBadge } from '../../components/ui'
+import { Alert, AppIcon, Badge, Card, Spinner, StatusBadge } from '../../components/ui'
 import { formatDate } from '../../lib/format'
 import { useMe } from '../auth/useAuth'
 import { SuspendBox } from '../moderation/ModerationPage'
+import ApplyBox from '../recruitment/ApplyBox'
 import { CampaignStats } from './CampaignCard'
 import CampaignDetails from './CampaignDetails'
 import { useCampaign } from './queries'
@@ -54,13 +55,8 @@ export default function CampaignPage() {
             <Link to={`/dev/campaigns/${campaign.id}`} className="block rounded-lg bg-brand-700 px-4 py-2 text-center text-sm font-medium text-white hover:bg-brand-800">
               {t('dev.manage')}
             </Link>
-          ) : campaign.accepts_applications ? (
-            <>
-              <Button className="w-full" disabled>{t('campaign.apply')}</Button>
-              <p className="text-xs text-slate-500">{t('campaign.apply_soon')}</p>
-            </>
           ) : (
-            <p className="text-sm text-slate-600">{t('campaign.closed')}</p>
+            <ApplyBox campaign={campaign} />
           )}
           <CampaignStats stats={campaign.stats} capacity={campaign.capacity} />
           <p className="text-xs text-slate-500">{t('catalog.declarative_help')}</p>

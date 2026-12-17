@@ -14,7 +14,8 @@
     "dev": "Developer space",
     "moderation": "Moderation",
     "notifications": "Notifications",
-    "unread": "unread"
+    "unread": "unread",
+    "candidacies": "My applications"
   },
   "common": {
     "save": "Save",
@@ -178,7 +179,6 @@
   },
   "campaign": {
     "apply": "Apply to test",
-    "apply_soon": "Applications will open soon.",
     "closed": "This campaign does not accept applications.",
     "about_app": "About the app",
     "instructions": "Instructions",
@@ -338,7 +338,14 @@
       "campaign.changes_requested": "Changes requested for \"{{title}}\".",
       "campaign.suspended": "Your campaign \"{{title}}\" is suspended.",
       "campaign.reinstated": "Your campaign \"{{title}}\" is reinstated.",
-      "campaign.status_changed": "The status of \"{{title}}\" changed."
+      "campaign.status_changed": "The status of \"{{title}}\" changed.",
+      "recruitment.candidacy_received": "New application for \"{{title}}\".",
+      "recruitment.spot_freed": "A place is free in \"{{title}}\".",
+      "candidacy.selected": "You are selected for \"{{title}}\".",
+      "candidacy.rejected": "Your application to \"{{title}}\" was not accepted.",
+      "candidacy.deselected": "Your selection for \"{{title}}\" was cancelled.",
+      "candidacy.restored": "Your application to \"{{title}}\" is back on the waiting list.",
+      "candidacy.waitlisted": "Your application to \"{{title}}\" is on the waiting list."
     }
   },
   "avatar": {
@@ -346,5 +353,81 @@
     "upload": "Change picture",
     "remove": "Remove picture",
     "help": "PNG, JPG or WebP, 2 MB max."
+  },
+  "candidate_status": {
+    "pending": "Awaiting decision",
+    "waitlisted": "Waiting list",
+    "selected": "Selected",
+    "console_added": "Added to console (declared)",
+    "link_sent": "Link sent",
+    "rejected": "Not accepted",
+    "withdrawn": "Withdrawn"
+  },
+  "recruitment": {
+    "form_title": "Your application",
+    "testing_email": "Testing email address",
+    "testing_email_help": "The address the developer will add to their testing console (Google Play, TestFlight…). It can differ from your account address.",
+    "device": "Device used",
+    "no_device": "Not specified",
+    "consent": "I agree that my testing email address is shared with {{developer}}, only for this test.",
+    "submit": "Send my application",
+    "no_auto": "The developer chooses their testers. You will be notified of their decision.",
+    "login_to_apply": "Log in to apply",
+    "verify_first": "Verify your email address before applying.",
+    "already_applied": "You applied to this campaign.",
+    "see_mine": "See my applications",
+    "mine_title": "My applications",
+    "mine_empty": "You have not applied to any campaign yet.",
+    "browse": "Browse campaigns",
+    "applied_on": "applied on {{date}}",
+    "position": "Arrival order",
+    "reason": "Reason",
+    "withdraw": "Withdraw my application",
+    "withdraw_confirm": "Withdraw your application? You will not be able to apply to this campaign again.",
+    "withdraw_confirm_selected": "You are selected. Withdrawing frees your place, and you will not be able to apply again. Continue?",
+    "explain": {
+      "pending": "The developer has not decided yet.",
+      "waitlisted": "All places are taken for now. If a place frees up, the developer may choose you.",
+      "selected": "You are selected. The developer will add you to their testing console, then share the link here.",
+      "console_added": "The developer says they added you to their testing console.",
+      "link_sent": "The testing link is available.",
+      "rejected": "The developer did not accept your application.",
+      "withdrawn": "You withdrew your application."
+    },
+    "candidates": "Candidates",
+    "places": "{{active}} / {{capacity}} places taken",
+    "manual_help": "You choose your testers yourself. When a place frees up, nobody is promoted automatically. Testing email addresses will be shown at the console step.",
+    "filter": "Filter by status",
+    "filters": {
+      "all": "All",
+      "pending": "Pending",
+      "waitlisted": "Waiting list",
+      "active": "Selected",
+      "rejected": "Not accepted",
+      "withdrawn": "Withdrawn"
+    },
+    "no_candidates": "No candidates for this filter.",
+    "deleted_member": "Deleted member",
+    "actions": {
+      "select": "Select",
+      "reject": "Reject",
+      "deselect": "Cancel selection",
+      "restore": "Reverse rejection"
+    },
+    "reason_label": "Reason (sent to the candidate)",
+    "reason_required": "Enter a reason.",
+    "reason_help": {
+      "reject": "Optional.",
+      "deselect": "Required. The place will be freed.",
+      "restore": "Required. The application goes back to the waiting list, at its original place.",
+      "select": ""
+    },
+    "done": {
+      "select": "{{username}} is selected.",
+      "reject": "{{username}}'s application rejected.",
+      "deselect": "{{username}}'s selection cancelled. The place is free.",
+      "restore": "{{username}} is back on the waiting list."
+    },
+    "capacity_reached": "All places are taken. Cancel a selection before making another."
   }
 }
