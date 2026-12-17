@@ -11,7 +11,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call(RolesAndPermissionsSeeder::class);
+        $this->call([RolesAndPermissionsSeeder::class, CategorySeeder::class]);
 
         // Comptes de démonstration, uniquement en développement local.
         if (app()->environment('local')) {
@@ -21,6 +21,8 @@ class DatabaseSeeder extends Seeder
 
             $member = User::factory()->create(['email' => 'membre@testlinker.local']);
             $member->profile->update(['username' => 'demo_membre']);
+
+            $this->call(DemoCatalogSeeder::class);
 
             $this->command?->info('Comptes de démo : admin@testlinker.local / membre@testlinker.local — mot de passe : '.UserFactory::PASSWORD);
         }

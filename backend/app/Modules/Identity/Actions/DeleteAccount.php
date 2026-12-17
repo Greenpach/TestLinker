@@ -3,8 +3,8 @@
 namespace App\Modules\Identity\Actions;
 
 use App\Models\User;
+use App\Support\Media\ImageStore;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * Suppression du compte (§5.1). Profil, appareils, rôles et sessions sont supprimés.
@@ -12,17 +12,24 @@ use Illuminate\Support\Facades\Storage;
  */
 class DeleteAccount
 {
+    public function __construct(private readonly ImageStore $images) {}
+
     public function __invoke(User $user): void
     {
         DB::transaction(function () use ($user) {
-            $avatar = $user->profile?->avatar_path;
+            $files = array_filter([
+                $user->profile?->avatar_path,
+                ...DB::table('applications')->where('owner_id', $user->id)->pluck('icon_path')->all(),
+            ]);
             DB::table('sessions')->where('user_id', $user->id)->delete();
             DB::table('password_reset_tokens')->where('email', $user->email)->delete();
             $user->delete();
 
-            if ($avatar) {
-                DB::afterCommit(fn () => Storage::delete($avatar));
-            }
+            DB::afterCommit(function () use ($files) {
+                foreach ($files as $path) {
+                    $this->images->delete($path);
+                }
+            });
         });
     }
 }

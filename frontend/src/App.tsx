@@ -8,7 +8,15 @@ import LoginPage from './features/auth/LoginPage'
 import RegisterPage from './features/auth/RegisterPage'
 import ResetPasswordPage from './features/auth/ResetPasswordPage'
 import VerifyEmailPage from './features/auth/VerifyEmailPage'
-import HomePage from './features/home/HomePage'
+import ApplicationPage from './features/catalog/ApplicationPage'
+import CampaignPage from './features/catalog/CampaignPage'
+import CatalogPage from './features/catalog/CatalogPage'
+import ApplicationFormPage from './features/dev/ApplicationFormPage'
+import CampaignFormPage from './features/dev/CampaignFormPage'
+import DevCampaignPage from './features/dev/DevCampaignPage'
+import DevDashboardPage from './features/dev/DevDashboardPage'
+import ModerationPage from './features/moderation/ModerationPage'
+import NotificationsPage from './features/notifications/NotificationsPage'
 import AccountPage from './features/profile/AccountPage'
 import PublicProfilePage from './features/profile/PublicProfilePage'
 
@@ -16,7 +24,17 @@ const routes = [
   {
     element: <Layout />,
     children: [
-      { path: '/', element: <HomePage /> },
+      { path: '/', element: <CatalogPage /> },
+      { path: '/campaigns/:id', element: <CampaignPage /> },
+      { path: '/apps/:id', element: <ApplicationPage /> },
+      { path: '/dev', element: <RequireAuth><DevDashboardPage /></RequireAuth> },
+      { path: '/dev/apps/new', element: <RequireAuth><ApplicationFormPage /></RequireAuth> },
+      { path: '/dev/apps/:id', element: <RequireAuth><ApplicationFormPage /></RequireAuth> },
+      { path: '/dev/campaigns/new', element: <RequireAuth><CampaignFormPage /></RequireAuth> },
+      { path: '/dev/campaigns/:id', element: <RequireAuth><DevCampaignPage /></RequireAuth> },
+      { path: '/dev/campaigns/:id/edit', element: <RequireAuth><CampaignFormPage /></RequireAuth> },
+      { path: '/moderation', element: <RequireAuth><ModerationPage /></RequireAuth> },
+      { path: '/notifications', element: <RequireAuth><NotificationsPage /></RequireAuth> },
       { path: '/login', element: <GuestOnly><LoginPage /></GuestOnly> },
       { path: '/register', element: <GuestOnly><RegisterPage /></GuestOnly> },
       { path: '/forgot-password', element: <GuestOnly><ForgotPasswordPage /></GuestOnly> },

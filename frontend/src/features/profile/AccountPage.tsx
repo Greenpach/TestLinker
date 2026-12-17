@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Alert, Card } from '../../components/ui'
 import { useMe } from '../auth/useAuth'
+import AvatarSection from './AvatarSection'
 import DevicesSection from './DevicesSection'
 import ProfileForm from './ProfileForm'
 import SecuritySection from './SecuritySection'
@@ -43,7 +44,12 @@ export default function AccountPage() {
       </div>
       <Card>
         <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
-          {tab === 'profile' && <ProfileForm me={me} />}
+          {tab === 'profile' && (
+            <>
+              <AvatarSection me={me} />
+              <ProfileForm me={me} />
+            </>
+          )}
           {tab === 'devices' && <DevicesSection />}
           {tab === 'security' && <SecuritySection />}
         </div>

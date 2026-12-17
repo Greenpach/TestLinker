@@ -1,0 +1,43 @@
+import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
+import { Alert, Button, Card, Spinner } from '../../components/ui'
+import { formatDate } from '../../lib/format'
+import { useMarkRead, useNotifications } from './queries'
+
+export default function NotificationsPage() {
+  const { t, i18n } = useTranslation()
+  const { data, isLoading, isError } = useNotifications()
+  const markRead = useMarkRead()
+
+  return (
+    <div className="mx-auto max-w-2xl space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-2xl font-semibold">{t('notifications.title')}</h1>
+        {!!data?.unread_count && (
+          <Button variant="secondary" onClick={() => markRead.mutate('all')} disabled={markRead.isPending}>{t('notifications.mark_all')}</Button>
+        )}
+      </div>
+      {isLoading && <Spinner label={t('common.loading')} />}
+      {isError && <Alert>{t('errors.generic')}</Alert>}
+      {data?.data.length === 0 && <Card><p className="text-sm text-slate-600">{t('notifications.empty')}</p></Card>}
+      <ul className="space-y-2">
+        {data?.data.map((n) => (
+          <li key={n.id} className={`rounded-xl border p-4 ${n.read ? 'border-slate-200 bg-white' : 'border-brand-100 bg-brand-50'}`}>
+            <p className="text-sm font-medium text-slate-800">
+              {t(`notifications.kinds.${n.data.kind}`, { title: n.data.campaign_title ?? '', defaultValue: n.data.kind })}
+            </p>
+            {n.data.reason && <p className="mt-1 whitespace-pre-line text-sm text-slate-600">{n.data.reason}</p>}
+            <div className="mt-2 flex items-center gap-3 text-xs text-slate-500">
+              <span>{formatDate(n.created_at, i18n.resolvedLanguage ?? 'fr')}</span>
+              {n.data.campaign_id && (
+                <Link to={`/dev/campaigns/${n.data.campaign_id}`} onClick={() => !n.read && markRead.mutate(n.id)} className="text-brand-700 underline">
+                  {t('notifications.open')}
+                </Link>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

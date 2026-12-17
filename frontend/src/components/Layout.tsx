@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router'
 import { useLogout, useMe } from '../features/auth/useAuth'
+import { useNotifications } from '../features/notifications/queries'
 import { OfflineBanner, UpdatePrompt } from './PwaStatus'
 
 export default function Layout() {
@@ -8,6 +9,8 @@ export default function Layout() {
   const { data: me } = useMe()
   const logout = useLogout()
   const navigate = useNavigate()
+  const notifications = useNotifications(!!me)
+  const unread = notifications.data?.unread_count ?? 0
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'bg-brand-50 text-brand-800' : 'text-slate-700 hover:bg-slate-100'}`
 
@@ -24,6 +27,17 @@ export default function Layout() {
             <NavLink to="/" end className={linkClass}>{t('nav.home')}</NavLink>
             {me ? (
               <>
+                <NavLink to="/dev" className={linkClass}>{t('nav.dev')}</NavLink>
+                {me.can_moderate && <NavLink to="/moderation" className={linkClass}>{t('nav.moderation')}</NavLink>}
+                <NavLink to="/notifications" className={linkClass}>
+                  {t('nav.notifications')}
+                  {unread > 0 && (
+                    <span className="ml-1.5 rounded-full bg-red-600 px-1.5 py-0.5 text-xs font-semibold text-white">
+                      {unread > 99 ? '99+' : unread}
+                      <span className="sr-only"> {t('nav.unread')}</span>
+                    </span>
+                  )}
+                </NavLink>
                 <NavLink to="/account" className={linkClass}>{t('nav.account')}</NavLink>
                 <button
                   className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"

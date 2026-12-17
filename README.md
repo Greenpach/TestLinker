@@ -20,7 +20,7 @@
 | Lot | Contenu | État |
 |---|---|---|
 | 1 | Fondations : comptes, vérification de l'e-mail, mot de passe oublié, profils, appareils, rôles d'administration, historique des statuts, français et anglais, PWA de base | ✅ |
-| 2 | Applications et campagnes, catalogue, modération préalable | à faire |
+| 2 | Applications et campagnes, catalogue avec recherche et filtres, modération préalable, notifications, photo de profil et icônes | ✅ |
 | 3 | Candidatures, sélection manuelle, liste d'attente | à faire |
 | 4 | Liens de test et participations | à faire |
 | 5 | Récompenses, messagerie, réputation | à faire |
@@ -68,10 +68,20 @@ composer install
 copy .env.example .env
 php artisan key:generate
 php artisan migrate --seed
+php artisan storage:link
 php artisan serve
 ```
 
 Laissez cette fenêtre ouverte. L'API tourne sur http://localhost:8000.
+
+Ouvrez une **autre** fenêtre PowerShell pour le traitement en arrière-plan (notifications et e-mails) :
+
+```powershell
+cd C:\wamp64\www\TestLinker\backend
+php artisan queue:work
+```
+
+Sans cette fenêtre, les notifications de modération n'arrivent pas.
 
 > Si votre MySQL WAMP a un mot de passe, renseignez-le dans `backend\.env` à la ligne `DB_PASSWORD=`.
 
@@ -95,6 +105,16 @@ Créés par `php artisan migrate --seed` :
 |---|---|---|
 | `admin@testlinker.local` | `password-de-test` | administrateur |
 | `membre@testlinker.local` | `password-de-test` | membre |
+| `dev@testlinker.local` | `password-de-test` | membre, auteur des campagnes de démonstration |
+
+Le compte administrateur peut aussi modérer : il voit le menu **Modération**.
+
+### Essayer le lot 2
+
+1. Connectez-vous avec `membre@testlinker.local`, ouvrez **Espace développeur** et créez une application, puis une campagne.
+2. Cochez l'engagement de conformité et cliquez sur **Envoyer en modération**.
+3. Déconnectez-vous, connectez-vous avec `admin@testlinker.local`, ouvrez **Modération** : publiez la campagne ou demandez des modifications.
+4. La campagne apparaît dans le catalogue de la page d'accueil. Le membre reçoit une notification.
 
 ### Où voir les e-mails en développement ?
 

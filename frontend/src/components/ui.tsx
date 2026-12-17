@@ -150,3 +150,39 @@ export const Checkbox = forwardRef<HTMLInputElement, { label: ReactNode; error?:
     )
   },
 )
+
+const statusStyles: Record<string, string> = {
+  draft: 'bg-slate-100 text-slate-700',
+  pending_moderation: 'bg-amber-100 text-amber-800',
+  published: 'bg-emerald-100 text-emerald-800',
+  recruitment_full: 'bg-sky-100 text-sky-800',
+  in_progress: 'bg-indigo-100 text-indigo-800',
+  completed: 'bg-slate-200 text-slate-800',
+  suspended: 'bg-red-100 text-red-800',
+  archived: 'bg-slate-100 text-slate-500',
+}
+
+export function Badge({ children, tone = 'bg-slate-100 text-slate-700' }: { children: ReactNode; tone?: string }) {
+  return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${tone}`}>{children}</span>
+}
+
+export function StatusBadge({ status, label }: { status: string; label: string }) {
+  return <Badge tone={statusStyles[status]}>{label}</Badge>
+}
+
+export function AppIcon({ url, name, size = 48 }: { url: string | null; name: string; size?: number }) {
+  if (url) return <img src={url} alt="" width={size} height={size} className="shrink-0 rounded-xl border border-slate-200 object-cover" style={{ width: size, height: size }} />
+  return (
+    <span
+      aria-hidden="true"
+      className="flex shrink-0 items-center justify-center rounded-xl bg-brand-50 font-semibold text-brand-800"
+      style={{ width: size, height: size, fontSize: size / 2.5 }}
+    >
+      {name.slice(0, 1).toUpperCase()}
+    </span>
+  )
+}
+
+export function Spinner({ label }: { label: string }) {
+  return <p role="status" className="py-6 text-sm text-slate-500">{label}</p>
+}

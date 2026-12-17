@@ -1,4 +1,4 @@
-# API v1 — routes disponibles (lot 1)
+# API v1 — routes disponibles (lots 1 et 2)
 
 Préfixe : `/api/v1`. Réponses en JSON. Langue des messages : en-tête `Accept-Language` (`fr` par défaut, ou `en`).
 
@@ -42,11 +42,71 @@ Préfixe : `/api/v1`. Réponses en JSON. Langue des messages : en-tête `Accept-
 | POST | `/me/devices` | `kind` (`android`, `ios`, `desktop` ou `tablet`), `model?`, `os_name?`, `os_version?`, `browser?`. 20 appareils maximum. **201** |
 | PUT | `/me/devices/{id}` | Mêmes champs. **404** si l'appareil appartient à un autre membre |
 | DELETE | `/me/devices/{id}` | **204**, ou **404** si l'appareil appartient à un autre membre |
+| POST | `/me/avatar` | Fichier `avatar` (PNG, JPG ou WebP, 2 Mo max., 64 à 4096 px). Recadré en carré de 256 px, converti en WebP (10/min) |
+| DELETE | `/me/avatar` | Retire la photo |
+| GET | `/me/applications` | Mes applications |
+| GET | `/me/campaigns` | Mes campagnes, tous statuts, avec le bloc privé `owner` |
+
+## Applications (membre connecté)
+
+| Méthode | Route | Description |
+|---|---|---|
+| POST | `/applications` | `name` (≤ 80), `description` (≤ 5000), `category_id`, `public_url?` (http ou https), `platforms[]` (`android`, `ios`, `web`). **201** (30/min) |
+| PUT | `/applications/{id}` | Mêmes champs. **404** si l'application appartient à un autre membre |
+| POST | `/applications/{id}/icon` | Fichier `icon`, mêmes règles que l'avatar, 512 px (10/min) |
+| DELETE | `/applications/{id}` | **204**. Refusé (**422**) si une campagne n'est plus en brouillon |
+
+## Campagnes (propriétaire)
+
+Statuts : `draft` → `pending_moderation` → `published` ⇄ `recruitment_full` → `in_progress` → `completed` → `archived`, plus `suspended` (décision de modération).
+Seul un brouillon est modifiable.
+
+| Méthode | Route | Description |
+|---|---|---|
+| POST | `/campaigns` | Crée un brouillon. Champs : `application_id`, `title` (≤ 120), `short_description` (≤ 280), `instructions?`, `version_to_test?`, `capacity` (1 à 500), `duration_days` (1 à 365), `apply_deadline?`, `target_countries[]?` (vide = tous les pays), `target_devices[]?`, `waitlist_enabled`, `inactivity_reminder_days` (1 à 60, 7 par défaut), `platforms[]` (voir ci-dessous), `reward_enabled` et, si activée, `reward_amount`, `reward_currency` (EUR, USD, GBP, XOF), `reward_conditions`, `reward_payment_method`, `reward_payment_delay_days`. **201** (30/min) |
+| PUT | `/campaigns/{id}` | Mêmes champs sauf `application_id`. **422** si la campagne n'est plus un brouillon |
+| POST | `/campaigns/{id}/publish` | `compliance_accepted: true`. Exige un e-mail vérifié. Offre gratuite : 2 campagnes actives au plus. Passe en `pending_moderation` |
+| POST | `/campaigns/{id}/withdraw` | Retire de la modération (retour en brouillon) |
+| POST | `/campaigns/{id}/close` | Ferme le recrutement (`in_progress`) |
+| POST | `/campaigns/{id}/complete` | Termine la campagne |
+| POST | `/campaigns/{id}/archive` | Archive (brouillon, terminée ou suspendue) |
+
+Chaque élément de `platforms[]` : `platform` (doit être déclarée par l'application), `options` (`track` pour Android ; `invite_mode` obligatoire pour iOS, `build_number?`, `expires_on?` ; `browsers[]` et `operating_systems[]` pour le Web), `demo_credentials?` (Web seulement, chiffré, visible du seul propriétaire).
+
+**Le lien privé de test n'est jamais saisi dans la campagne** : il sera transmis à chaque testeur sélectionné (lot 4).
+
+## Modération (permission `campaigns.moderate`)
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/moderation/campaigns?status=pending_moderation\|suspended` | File d'attente, les plus anciennes d'abord |
+| POST | `/moderation/campaigns/{id}/approve` | Publie. `reason?` |
+| POST | `/moderation/campaigns/{id}/request-changes` | Retour en brouillon. `reason` obligatoire, transmis au développeur |
+| POST | `/moderation/campaigns/{id}/suspend` | Campagne publique uniquement. `reason` obligatoire |
+| POST | `/moderation/campaigns/{id}/reinstate` | Rétablit une campagne suspendue |
+
+Chaque décision est inscrite dans l'historique des statuts et notifiée au développeur (notification interne et e-mail).
+
+## Notifications (membre connecté)
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/notifications` | 20 par page, plus `unread_count` |
+| PATCH | `/notifications/{id}/read` | **204** |
+| PATCH | `/notifications/read-all` | **204** |
 
 ## Public
 
 | Méthode | Route | Description |
 |---|---|---|
 | GET | `/profiles/{username}` | Profil public : `username`, `avatar_url`, `bio`, `country_code` (si le membre l'autorise), `member_since`, `stats`. **Jamais d'adresse e-mail.** 404 si le compte est banni |
+| GET | `/categories` | Catégories, traduites selon `Accept-Language` |
+| GET | `/campaigns` | Catalogue, 12 par page. Filtres : `q`, `platform`, `category` (slug), `country`, `reward` (`with` ou `without`), `open=1`, `sort` (`recent` ou `oldest`), `page` |
+| GET | `/campaigns/{id}` | Détail d'une campagne publique (ou de la sienne, ou pour un modérateur). Sinon **404** |
+| GET | `/applications/{id}` | Fiche d'une application et ses campagnes publiques |
 
-> La documentation OpenAPI générée automatiquement sera ajoutée quand les routes métier arriveront (lot 2).
+Les indicateurs `selected`, `console_added` et `started` restent séparés. Les deux derniers sont **déclaratifs** : TestLinker ne les vérifie pas auprès de Google ou d'Apple.
+
+## Documentation OpenAPI
+
+En local, la documentation générée automatiquement est consultable sur http://localhost:8000/docs/api (fichier brut : `/docs/api.json`).

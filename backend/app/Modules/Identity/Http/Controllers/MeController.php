@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\Identity\Actions\DeleteAccount;
 use App\Modules\Identity\Http\Requests\UpdateProfileRequest;
 use App\Modules\Identity\Http\Resources\MeResource;
+use App\Support\Media\ImageStore;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
@@ -30,6 +31,27 @@ class MeController extends Controller
         });
 
         return new MeResource($user->fresh()->load('profile', 'roles'));
+    }
+
+    /** Photo de profil facultative (§5.2), réencodée par ImageStore. */
+    public function uploadAvatar(Request $request, ImageStore $images): MeResource
+    {
+        $request->validate(['avatar' => ['required', ...ImageStore::rules()]]);
+        $profile = $request->user()->profile;
+        $old = $profile->avatar_path;
+        $profile->update(['avatar_path' => $images->store($request->file('avatar'), 'avatars', 256)]);
+        $images->delete($old);
+
+        return new MeResource($request->user()->load('profile', 'roles'));
+    }
+
+    public function deleteAvatar(Request $request, ImageStore $images): MeResource
+    {
+        $profile = $request->user()->profile;
+        $images->delete($profile->avatar_path);
+        $profile->update(['avatar_path' => null]);
+
+        return new MeResource($request->user()->load('profile', 'roles'));
     }
 
     public function updatePassword(Request $request): Response

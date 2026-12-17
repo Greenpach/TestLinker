@@ -16,6 +16,13 @@ return [
     'default' => env('FILESYSTEM_DISK', 'local'),
 
     /*
+    | Disque des images publiques (icônes, avatars) : « public » en local,
+    | « s3 » en production (Hetzner Object Storage ou Cloudflare R2, compatibles S3).
+    */
+
+    'media_disk' => env('MEDIA_DISK', 'public'),
+
+    /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
