@@ -270,6 +270,8 @@ Pour les campagnes Android, un **compteur indicatif de 14 jours** part de la dat
 
 ### 6.7 Offres, abonnements et paiement (lot 6)
 
+> **Désactivé pour le moment (décision d'Issiaka du 17/12/2026 : « pas de paiement pour le moment, tout doit être gratuit »).** Le code reste en place, mais les routes d'offres et de paiement répondent 404, la PWA n'affiche ni « Offres » ni « Mon abonnement », et chacun a gratuitement le quota de l'offre la plus haute (10 campagnes actives). Pour réactiver : `BILLING_ENABLED=true` dans `backend/.env` et `VITE_BILLING_ENABLED=true` dans `frontend/.env`.
+
 - **Offres** (`plans`) : « Gratuit » (2 campagnes actives) et « Premium » (10 campagnes actives, **3 000 XOF par mois ou 30 000 XOF par an : prix et quota provisoires, à valider**). Elles sont en base et modifiables sans toucher au code (écran d'administration au lot 7).
 - **Prestataire** (Q10) : **CinetPay**, qui accepte en Côte d'Ivoire le mobile money (Orange, MTN, Moov, Wave) et la carte bancaire, en XOF. Il est branché derrière l'interface `PaymentGateway` : en changer revient à écrire une autre classe. En local et dans les tests, un prestataire **simulé** (`fake`) le remplace ; il est refusé en production.
 - **Abonnement prépayé**, sans renouvellement automatique (le mobile money ne permet pas de prélever) : on paie 1 mois ou 1 an. Repayer pendant une période en cours la prolonge à partir de sa date de fin. Un rappel est envoyé 7 jours avant la fin.

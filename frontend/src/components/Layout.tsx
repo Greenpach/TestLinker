@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router'
 import { useLogout, useMe } from '../features/auth/useAuth'
+import { billingEnabled } from '../features/billing/flags'
 import { useUnreadConversations } from '../features/messages/queries'
 import { useNotifications } from '../features/notifications/queries'
 import { OfflineBanner, UpdatePrompt } from './PwaStatus'
@@ -27,7 +28,7 @@ export default function Layout() {
           <Link to="/" className="text-lg font-semibold text-brand-800">{t('app.name')}</Link>
           <div className="flex flex-wrap items-center gap-1">
             <NavLink to="/" end className={linkClass}>{t('nav.home')}</NavLink>
-            <NavLink to="/premium" className={linkClass}>{t('nav.premium')}</NavLink>
+            {billingEnabled && <NavLink to="/premium" className={linkClass}>{t('nav.premium')}</NavLink>}
             {me ? (
               <>
                 <NavLink to="/candidacies" className={linkClass}>{t('nav.candidacies')}</NavLink>

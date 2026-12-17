@@ -360,6 +360,7 @@ export interface Payment {
 }
 
 export interface MySubscription {
+  billing_enabled: boolean
   plan: Plan | null
   subscription: { period: BillingPeriod; starts_at: string; ends_at: string; renews: boolean } | null
   usage: { active_campaigns: number; max_active_campaigns: number }

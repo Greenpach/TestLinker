@@ -94,8 +94,8 @@ Route::prefix('v1')->group(function () {
 
         // Mon abonnement (lot 6) : le Premium n'est activé qu'après confirmation du prestataire.
         Route::get('subscription', [SubscriptionController::class, 'show']);
-        Route::post('subscription/checkout', [SubscriptionController::class, 'checkout'])->middleware('throttle:checkout');
-        Route::get('payments/{reference}', [SubscriptionController::class, 'payment'])->where('reference', '[A-Z0-9]{10,40}')->middleware('throttle:reveal');
+        Route::post('subscription/checkout', [SubscriptionController::class, 'checkout'])->middleware(['billing', 'throttle:checkout']);
+        Route::get('payments/{reference}', [SubscriptionController::class, 'payment'])->where('reference', '[A-Z0-9]{10,40}')->middleware(['billing', 'throttle:reveal']);
     });
 
     // --- Applications et campagnes (membre connecté) -----------------------
@@ -173,10 +173,10 @@ Route::prefix('v1')->group(function () {
     });
 
     // --- Public -----------------------------------------------------------
-    Route::get('plans', [PlanController::class, 'index']);
+    Route::get('plans', [PlanController::class, 'index'])->middleware('billing');
     // Notifications du prestataire de paiement (sans session ; signature vérifiée par le prestataire choisi).
     Route::match(['get', 'post'], 'billing/webhooks/{provider}', PaymentWebhookController::class)
-        ->where('provider', '[a-z]+')->middleware('throttle:webhooks')->name('billing.webhook');
+        ->where('provider', '[a-z]+')->middleware(['billing', 'throttle:webhooks'])->name('billing.webhook');
     Route::get('profiles/{username}', [PublicProfileController::class, 'show']);
     Route::get('categories', [CategoryController::class, 'index']);
     Route::get('campaigns', [CampaignController::class, 'index']);

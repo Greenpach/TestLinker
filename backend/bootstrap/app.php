@@ -4,6 +4,7 @@ use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use App\Modules\Billing\Console\MaintainSubscriptions;
+use App\Modules\Billing\Http\EnsureBillingEnabled;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -25,7 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
         $middleware->append(SecurityHeaders::class);
         $middleware->prependToGroup('api', SetLocale::class);
-        $middleware->alias(['active' => EnsureAccountIsActive::class]);
+        $middleware->alias(['active' => EnsureAccountIsActive::class, 'billing' => EnsureBillingEnabled::class]);
         // Derrière Cloudflare / Nginx : l'IP réelle vient des en-têtes du proxy.
         $middleware->trustProxies(at: env('TRUSTED_PROXIES', '127.0.0.1'));
         // Un invité qui appelle une route protégée reçoit 401 (pas de redirection).

@@ -29,6 +29,7 @@ class SubscriptionTest extends TestCase
     {
         parent::setUp();
         Notification::fake();
+        config(['billing.enabled' => true]);
         $this->dev = User::factory()->create();
     }
 
