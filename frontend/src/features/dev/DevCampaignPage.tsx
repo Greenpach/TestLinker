@@ -91,7 +91,7 @@ function Manage({ campaign }: { campaign: Campaign }) {
         )}
         {status === 'pending_moderation' && (
           <>
-            <p className="text-sm text-slate-700">{t('dev_campaign.pending_info')}</p>
+            <p className="text-sm text-slate-700">{t(campaign.published_at ? 'dev_campaign.pending_edit_info' : 'dev_campaign.pending_info')}</p>
             <Button variant="secondary" onClick={() => void run('withdraw')} disabled={action.isPending}>{t('dev_campaign.withdraw')}</Button>
           </>
         )}
@@ -105,7 +105,10 @@ function Manage({ campaign }: { campaign: Campaign }) {
           <div className="flex flex-wrap gap-2">
             <Link to={`/campaigns/${campaign.id}`} className={`${linkButton} border border-slate-300 bg-white hover:bg-slate-50`}>{t('dev_campaign.public_page')}</Link>
             {(status === 'published' || status === 'recruitment_full') && (
-              <Button variant="secondary" onClick={() => void run('close')} disabled={action.isPending}>{t('dev_campaign.close')}</Button>
+              <>
+                <Link to={`/dev/campaigns/${campaign.id}/edit`} className={`${linkButton} border border-slate-300 bg-white hover:bg-slate-50`}>{t('dev.edit')}</Link>
+                <Button variant="secondary" onClick={() => void run('close')} disabled={action.isPending}>{t('dev_campaign.close')}</Button>
+              </>
             )}
             {status === 'in_progress' && <Button variant="secondary" onClick={() => void run('complete')} disabled={action.isPending}>{t('dev_campaign.complete')}</Button>}
             {status === 'completed' && <Button variant="secondary" onClick={() => void run('archive')} disabled={action.isPending}>{t('dev_campaign.archive')}</Button>}
@@ -126,7 +129,8 @@ function Manage({ campaign }: { campaign: Campaign }) {
         <p className="mt-2 text-xs text-slate-500">{t('catalog.declarative_help')}</p>
       </section>
 
-      {status !== 'draft' && status !== 'pending_moderation' && <CandidatesSection campaign={campaign} />}
+      {/* Une campagne déjà publiée garde ses candidats et ses tests pendant la relecture d'une modification. */}
+      {(campaign.published_at || (status !== 'draft' && status !== 'pending_moderation')) && <CandidatesSection campaign={campaign} />}
 
       {owner.demo_credentials.web && (
         <section>

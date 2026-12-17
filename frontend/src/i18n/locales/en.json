@@ -288,7 +288,9 @@
     "reward_payment_delay": "Payment delay (days)",
     "reward_external": "You will pay each tester directly, outside TestLinker.",
     "save_draft": "Save draft",
-    "saved": "Draft saved."
+    "saved": "Draft saved.",
+    "remoderation_warning": "This campaign is published: saving will send it back to moderation and remove it from the catalogue during the review. Your testers and their tests are not affected.",
+    "save_and_resubmit": "Save and resubmit for moderation"
   },
   "dev_campaign": {
     "back": "Back to developer space",
@@ -312,7 +314,8 @@
     "stats_started": "Tests started (self-reported)",
     "stats_completed": "Tests completed",
     "public_page": "View public page",
-    "not_editable": "Only draft campaigns can be edited. Withdraw it from review to edit it."
+    "not_editable": "This campaign cannot be edited in its current state.",
+    "pending_edit_info": "Moderation is reviewing your change. The campaign is removed from the catalogue during the review; tests already under way continue."
   },
   "moderation": {
     "title": "Campaign moderation",
@@ -345,7 +348,16 @@
       "candidacy.rejected": "Your application to \"{{title}}\" was not accepted.",
       "candidacy.deselected": "Your selection for \"{{title}}\" was cancelled.",
       "candidacy.restored": "Your application to \"{{title}}\" is back on the waiting list.",
-      "candidacy.waitlisted": "Your application to \"{{title}}\" is on the waiting list."
+      "candidacy.waitlisted": "Your application to \"{{title}}\" is on the waiting list.",
+      "testing.console_added": "You were added to the testing console of \"{{title}}\".",
+      "testing.link_sent": "Your test link for \"{{title}}\" is available.",
+      "testing.link_resent": "New test link for \"{{title}}\".",
+      "testing.validated": "Your participation in \"{{title}}\" is validated.",
+      "testing.contested": "Your participation in \"{{title}}\" is contested.",
+      "testing.report_replied": "The developer handled your report on \"{{title}}\".",
+      "testing.dev_started": "A tester started \"{{title}}\".",
+      "testing.dev_report_submitted": "New report for \"{{title}}\".",
+      "testing.dev_completed": "A tester finished \"{{title}}\": validate or contest their participation."
     }
   },
   "avatar": {
@@ -396,7 +408,7 @@
     },
     "candidates": "Candidates",
     "places": "{{active}} / {{capacity}} places taken",
-    "manual_help": "You choose your testers yourself. When a place frees up, nobody is promoted automatically. Testing email addresses will be shown at the console step.",
+    "manual_help": "You choose your testers yourself. When a place frees up, nobody is promoted automatically. A selected candidate's testing email is shown on request, and every display is recorded.",
     "filter": "Filter by status",
     "filters": {
       "all": "All",
@@ -429,5 +441,100 @@
       "restore": "{{username}} is back on the waiting list."
     },
     "capacity_reached": "All places are taken. Cancel a selection before making another."
+  },
+  "testing": {
+    "back": "Back to my applications",
+    "open_space": "Open my test space",
+    "my_link": "My test link",
+    "show_link": "Show the link and instructions",
+    "external_warning": "This link leads to a site outside TestLinker, provided by the developer. Check the address before opening it and never type your TestLinker password elsewhere.",
+    "viewed_note": "Opening this page is recorded. It only shows that you saw the link, not that the app is installed.",
+    "instructions": "Instructions",
+    "my_participation": "My participation",
+    "start": "I started the test",
+    "complete": "I finished the test",
+    "complete_confirm": "Declare your test finished? The developer can then validate or contest your participation. You will no longer be able to withdraw.",
+    "new_report": "Send a report",
+    "my_reports": "My reports",
+    "send_report": "Send the report",
+    "report_type": "Report type",
+    "description_required": "Describe what you noticed.",
+    "counter": "Day {{day}} of {{days}} (indicative end on {{date}})",
+    "counter_done": "The {{days}} indicative days are over.",
+    "counter_note": "Indicative, self-declared counter, starting from the start you declared. Google may require more.",
+    "explain": {
+      "not_started": "Open the link, install the app, then declare that you started testing.",
+      "started": "Test in progress. Send your reports, then declare the end when you are done.",
+      "feedback_submitted": "Thanks for your feedback. Keep testing, then declare the end when you are done.",
+      "completed": "You declared the test finished. The developer will validate or contest your participation.",
+      "validated": "The developer validated your participation. Thank you!",
+      "disputed": "The developer contests your participation.",
+      "abandoned": "This participation was abandoned."
+    },
+    "report_types": {
+      "bug": "Bug",
+      "suggestion": "Suggestion",
+      "experience": "Experience feedback"
+    },
+    "report_fields": {
+      "features_tested": "Features tested",
+      "description": "Description",
+      "steps": "Steps to reproduce",
+      "expected": "Expected result",
+      "actual": "Actual result",
+      "suggestions": "Suggestions"
+    },
+    "reports_empty": "No reports yet.",
+    "report_handled": "handled",
+    "developer_reply": "Developer's reply",
+    "reports_count_one": "{{count}} report",
+    "reports_count_other": "{{count}} reports",
+    "step_console": "1. Add to the console",
+    "show_email": "Show the testing email",
+    "email_logged": "Every display of this address is recorded. Use it only for this test.",
+    "guide": {
+      "android": "Google Play: Play Console → Test → Closed (or internal) testing → Testers → add the address to a tester list.",
+      "ios": "TestFlight: App Store Connect → TestFlight → External (or internal) testers → add the address, or share a public TestFlight link.",
+      "web": "Web: create access for this address in your own system (test account, allow list…)."
+    },
+    "confirm_console": "I added this tester to the console",
+    "console_declared": "Added to the console, as declared by the developer on {{date}}.",
+    "step_link": "2. Test link",
+    "send_link": "Send the test link",
+    "resend_link": "Send a new link",
+    "resend_help": "The new link replaces the old one, which stays in the history.",
+    "url": "Test link (https)",
+    "url_help": "Only visible to this tester, in their space. It is never sent by email.",
+    "url_invalid": "Enter a full address starting with https://",
+    "link_sent_on": "Link sent on {{date}}",
+    "link_viewed_on": "opened on {{date}}",
+    "link_not_viewed": "not opened yet",
+    "history": "Link history",
+    "step_participation": "Participation",
+    "started_on": "started on {{date}}",
+    "completed_on": "finished on {{date}}",
+    "see_reports": "See reports",
+    "validate": "Validate participation",
+    "contest": "Contest",
+    "contest_help": "Required. The reason is shared with the tester.",
+    "reply": "Reply / mark as handled",
+    "edit_reply": "Edit the reply",
+    "reply_label": "Reply to the tester",
+    "mark_handled": "Mark as handled",
+    "done": {
+      "console_added": "Console addition recorded.",
+      "link_sent": "Link sent. The tester has been notified.",
+      "validated": "Participation validated.",
+      "contested": "Participation contested."
+    }
+  },
+  "participation_status": {
+    "not_started": "Not started",
+    "started": "Started (declared)",
+    "feedback_submitted": "Feedback sent",
+    "completed": "Finished (declared)",
+    "validated": "Validated",
+    "disputed": "Contested",
+    "abandoned": "Abandoned"
   }
 }

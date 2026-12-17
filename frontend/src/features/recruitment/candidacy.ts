@@ -1,4 +1,4 @@
-import type { CampaignStatus, CandidateStatus } from '../../lib/types'
+import type { CampaignStatus, CandidateStatus, ParticipationStatus } from '../../lib/types'
 
 export type CandidateAction = 'select' | 'reject' | 'deselect' | 'restore'
 
@@ -14,17 +14,21 @@ const RECRUITING: CampaignStatus[] = ['published', 'recruitment_full']
  * Actions proposées au développeur pour un candidat. Le serveur revérifie tout :
  * cette liste ne sert qu'à n'afficher que des boutons utiles.
  */
-export function candidateActions(status: CandidateStatus, campaignStatus: CampaignStatus, full: boolean): CandidateAction[] {
+/** Après la fin déclarée du test, le développeur valide ou conteste : il ne peut plus annuler la sélection. */
+const FINISHED: ParticipationStatus[] = ['completed', 'validated', 'disputed']
+
+export function candidateActions(status: CandidateStatus, campaignStatus: CampaignStatus, full: boolean, participation?: ParticipationStatus): CandidateAction[] {
   const recruiting = RECRUITING.includes(campaignStatus)
   if (status === 'pending' || status === 'waitlisted') {
     return recruiting && !full ? ['select', 'reject'] : ['reject']
   }
-  if (ACTIVE_STATUSES.includes(status)) return ['deselect']
+  if (ACTIVE_STATUSES.includes(status)) return participation && FINISHED.includes(participation) ? [] : ['deselect']
   if (status === 'rejected' && recruiting) return ['restore']
   return []
 }
 
-/** Le candidat peut se retirer tant que la campagne n'est pas terminée. */
-export function canWithdraw(status: CandidateStatus, campaignStatus: CampaignStatus): boolean {
+/** Le candidat peut se retirer tant que la campagne n'est pas terminée et qu'il n'a pas déclaré la fin de son test. */
+export function canWithdraw(status: CandidateStatus, campaignStatus: CampaignStatus, participation?: ParticipationStatus): boolean {
   return status !== 'rejected' && status !== 'withdrawn' && campaignStatus !== 'completed' && campaignStatus !== 'archived'
+    && !(participation && FINISHED.includes(participation))
 }

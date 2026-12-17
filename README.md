@@ -22,7 +22,7 @@
 | 1 | Fondations : comptes, vérification de l'e-mail, mot de passe oublié, profils, appareils, rôles d'administration, historique des statuts, français et anglais, PWA de base | ✅ |
 | 2 | Applications et campagnes, catalogue avec recherche et filtres, modération préalable, notifications, photo de profil et icônes | ✅ |
 | 3 | Candidatures, sélection manuelle, liste d'attente | ✅ |
-| 4 | Liens de test et participations | à faire |
+| 4 | Liens de test et participations, rapports, validation ; modifier une campagne publiée la renvoie en modération | ✅ |
 | 5 | Récompenses, messagerie, réputation | à faire |
 | 6 | Freemium et abonnements | à faire |
 | 7 | Administration | à faire |
@@ -122,6 +122,14 @@ Le compte administrateur peut aussi modérer : il voit le menu **Modération**.
 2. Le menu **Mes candidatures** affiche le statut, l'ordre d'arrivée et permet de retirer sa candidature.
 3. Connectez-vous avec `dev@testlinker.local`, ouvrez **Espace développeur**, puis la campagne : la section **Candidats** permet de sélectionner, refuser, annuler une sélection (motif obligatoire) ou revenir sur un refus (motif obligatoire).
 4. Quand toutes les places sont prises, la campagne passe en « Recrutement complet » et les candidatures en attente passent en liste d'attente. Personne n'est promu automatiquement.
+
+### Essayer le lot 4
+
+1. Avec `dev@testlinker.local`, dans la section **Candidats** d'une campagne, sélectionnez un candidat. Cliquez sur **Afficher l'e-mail de test** (chaque affichage est enregistré), suivez le guide de la plateforme, puis cliquez sur **J'ai ajouté ce testeur dans la console**.
+2. Envoyez le lien de test (une adresse `https://…`) et, si besoin, des instructions.
+3. Avec le compte du candidat, ouvrez **Mes candidatures** puis **Ouvrir mon espace de test** : affichez le lien, déclarez le début, envoyez un rapport, puis déclarez la fin. Pour Android, un compteur indicatif de 14 jours s'affiche.
+4. Revenez sur le compte développeur : consultez les rapports, répondez, puis validez ou contestez la participation (motif obligatoire). Les sept indicateurs de la campagne restent séparés.
+5. Modifiez une campagne publiée : elle repasse en modération et disparaît du catalogue jusqu'à la validation, sans interrompre les tests en cours.
 
 Le test des sélections simultanées a besoin de MySQL. Sous WAMP, créez une base `testlinker_test`, puis lancez dans `backend` :
 

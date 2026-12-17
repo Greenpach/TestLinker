@@ -18,6 +18,7 @@ import DevDashboardPage from './features/dev/DevDashboardPage'
 import ModerationPage from './features/moderation/ModerationPage'
 import NotificationsPage from './features/notifications/NotificationsPage'
 import MyCandidaciesPage from './features/recruitment/MyCandidaciesPage'
+import MyTestPage from './features/testing/MyTestPage'
 import AccountPage from './features/profile/AccountPage'
 import PublicProfilePage from './features/profile/PublicProfilePage'
 
@@ -36,6 +37,7 @@ const routes = [
       { path: '/dev/campaigns/:id/edit', element: <RequireAuth><CampaignFormPage /></RequireAuth> },
       { path: '/moderation', element: <RequireAuth><ModerationPage /></RequireAuth> },
       { path: '/candidacies', element: <RequireAuth><MyCandidaciesPage /></RequireAuth> },
+      { path: '/candidacies/:id/test', element: <RequireAuth><MyTestPage /></RequireAuth> },
       { path: '/notifications', element: <RequireAuth><NotificationsPage /></RequireAuth> },
       { path: '/login', element: <GuestOnly><LoginPage /></GuestOnly> },
       { path: '/register', element: <GuestOnly><RegisterPage /></GuestOnly> },

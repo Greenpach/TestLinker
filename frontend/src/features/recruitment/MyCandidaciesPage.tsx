@@ -61,7 +61,13 @@ export default function MyCandidaciesPage() {
                 <div><dt className="inline">{t('recruitment.testing_email')} : </dt><dd className="inline">{c.testing_email}</dd></div>
                 <div><dt className="inline">{t('recruitment.position')} : </dt><dd className="inline">{c.queue_position}</dd></div>
               </dl>
-              {canWithdraw(c.status, c.campaign.status) && (
+              {c.participation && c.status === 'link_sent' && (
+                <p className="text-sm"><span className="text-slate-600">{t('testing.step_participation')} :</span> <StatusBadge status={`participation_${c.participation.status}`} label={t(`participation_status.${c.participation.status}`)} /></p>
+              )}
+              {c.has_test_link && (
+                <Link to={`/candidacies/${c.id}/test`} className="inline-flex items-center rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800">{t('testing.open_space')}</Link>
+              )}
+              {canWithdraw(c.status, c.campaign.status, c.participation?.status) && (
                 <Button variant="secondary" onClick={() => void onWithdraw(c)} disabled={withdraw.isPending}>{t('recruitment.withdraw')}</Button>
               )}
             </Card>
