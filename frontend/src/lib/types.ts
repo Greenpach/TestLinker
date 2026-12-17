@@ -149,6 +149,9 @@ export interface AppNotification {
     conversation_id?: number
     username?: string | null
     for_tester?: boolean
+    plan_name?: string | null
+    ends_at?: string | null
+    reference?: string | null
   }
   read: boolean
   created_at: string
@@ -325,4 +328,40 @@ export interface TestReport {
   handled_at: string | null
   developer_reply: string | null
   created_at: string
+}
+
+// --- Abonnements (lot 6) ---------------------------------------------------------
+
+export type BillingPeriod = 'monthly' | 'yearly'
+export type PaymentStatus = 'pending' | 'succeeded' | 'failed' | 'cancelled'
+
+export interface Plan {
+  code: string
+  name: string
+  max_active_campaigns: number
+  features: string[]
+  price_monthly: string
+  price_yearly: string
+  currency: string
+}
+
+export interface Payment {
+  reference: string
+  plan: string
+  plan_name: string
+  period: BillingPeriod
+  amount: string
+  currency: string
+  status: PaymentStatus
+  provider: string
+  failure_reason: string | null
+  confirmed_at: string | null
+  created_at: string
+}
+
+export interface MySubscription {
+  plan: Plan | null
+  subscription: { period: BillingPeriod; starts_at: string; ends_at: string; renews: boolean } | null
+  usage: { active_campaigns: number; max_active_campaigns: number }
+  payments: Payment[]
 }

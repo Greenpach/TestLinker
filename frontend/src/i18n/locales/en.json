@@ -17,7 +17,8 @@
     "unread": "unread",
     "candidacies": "My applications",
     "messages": "Messages",
-    "unread_conversations": "unread conversations"
+    "unread_conversations": "unread conversations",
+    "premium": "Plans"
   },
   "common": {
     "save": "Save",
@@ -233,8 +234,10 @@
     "edit": "Edit",
     "view": "View",
     "manage": "Manage",
-    "quota": "Free plan: up to 2 active campaigns (under review, published or in progress).",
-    "verify_first": "Verify your email address to publish a campaign."
+    "quota": "{{plan}} plan: {{used}} of {{max}} active campaigns (in moderation, published or running).",
+    "verify_first": "Verify your email address to publish a campaign.",
+    "quota_upgrade": "Upgrade to Premium to run more",
+    "quota_details": "My subscription"
   },
   "app_form": {
     "title_new": "New app",
@@ -373,7 +376,11 @@
       "reward.contested": "The tester contests the payment of their reward for \"{{title}}\".",
       "dispute.responded": "New reply to the dispute about \"{{title}}\".",
       "dispute.withdrawn": "The dispute about \"{{title}}\" was withdrawn.",
-      "dispute.resolved": "A moderator decided the dispute about \"{{title}}\"."
+      "dispute.resolved": "A moderator decided the dispute about \"{{title}}\".",
+      "subscription.activated": "Your {{plan}} subscription is active until {{date}}.",
+      "subscription.expiring": "Your {{plan}} subscription ends on {{date}}.",
+      "subscription.expired": "Your {{plan}} subscription has ended.",
+      "payment.failed": "Your payment for the {{plan}} plan did not go through."
     }
   },
   "avatar": {
@@ -715,5 +722,51 @@
       "disputes_lost_other": "{{count}} disputes lost about a participation (−15 each)"
     },
     "formula": "Score calculated automatically, between 0 and 100, never from a personal opinion. Reporting a bug or giving negative feedback never lowers it. A developer cancelling a selection does not count as an abandonment."
+  },
+  "billing": {
+    "title": "My subscription",
+    "plans_title": "Plans",
+    "plans_intro": "Start for free. Upgrade to Premium to run more campaigns at the same time.",
+    "current": "Your plan",
+    "free_price": "Free",
+    "per_month": "per month",
+    "or_yearly": "or {{price}} per year",
+    "saving": "save {{percent}}%",
+    "max_campaigns_one": "{{count}} active campaign at a time",
+    "max_campaigns_other": "{{count}} active campaigns at a time",
+    "features": {
+      "unlimited_applications": "Unlimited app listings",
+      "catalog": "Listed in the catalog",
+      "messaging": "Messaging with your testers",
+      "priority_support": "Priority support"
+    },
+    "pay_month": "Pay for 1 month",
+    "pay_year": "Pay for 1 year",
+    "extend_month": "Extend by 1 month",
+    "extend_year": "Extend by 1 year",
+    "login_to_subscribe": "Log in to subscribe",
+    "no_auto_renew": "Pay with mobile money or card, through our payment provider. No automatic renewal: you are reminded before the period ends. Your subscription starts as soon as the provider confirms the payment.",
+    "your_plan": "Current plan",
+    "usage": "Active campaigns: {{used}} of {{max}}",
+    "ends_on": "Until {{date}} (no automatic renewal).",
+    "free_explained": "Free plan, with no time limit.",
+    "over_quota": "You have more active campaigns than your plan allows: they continue, but you can only submit new ones once you are below the limit.",
+    "history": "My payments",
+    "periods": {
+      "monthly": "1 month",
+      "yearly": "1 year"
+    },
+    "payment_status": {
+      "pending": "Pending",
+      "succeeded": "Confirmed",
+      "failed": "Not completed",
+      "cancelled": "Abandoned"
+    },
+    "return_title": "Payment",
+    "checking": "Checking with the payment provider…",
+    "pending_explained": "If you pay with mobile money, approve the payment on your phone. This page updates by itself.",
+    "succeeded": "Payment confirmed: your {{plan}} subscription is active.",
+    "failed": "The provider did not confirm the payment. No subscription was activated and you owe nothing. You can try again.",
+    "back": "View my subscription"
   }
 }

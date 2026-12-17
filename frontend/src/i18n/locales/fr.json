@@ -17,7 +17,8 @@
     "unread": "non lues",
     "candidacies": "Mes candidatures",
     "messages": "Messages",
-    "unread_conversations": "conversations non lues"
+    "unread_conversations": "conversations non lues",
+    "premium": "Offres"
   },
   "common": {
     "save": "Enregistrer",
@@ -233,8 +234,10 @@
     "edit": "Modifier",
     "view": "Voir",
     "manage": "Gérer",
-    "quota": "Offre gratuite : 2 campagnes actives maximum (en modération, publiées ou en cours).",
-    "verify_first": "Vérifiez votre adresse e-mail pour pouvoir publier une campagne."
+    "quota": "Offre {{plan}} : {{used}} campagne(s) active(s) sur {{max}} (en modération, publiées ou en cours).",
+    "verify_first": "Vérifiez votre adresse e-mail pour pouvoir publier une campagne.",
+    "quota_upgrade": "Passer en Premium pour en ouvrir davantage",
+    "quota_details": "Mon abonnement"
   },
   "app_form": {
     "title_new": "Nouvelle application",
@@ -373,7 +376,11 @@
       "reward.contested": "Le testeur conteste la réception de sa récompense pour « {{title}} ».",
       "dispute.responded": "Nouvelle réponse au litige sur « {{title}} ».",
       "dispute.withdrawn": "Le litige sur « {{title}} » a été retiré.",
-      "dispute.resolved": "Un modérateur a tranché le litige sur « {{title}} »."
+      "dispute.resolved": "Un modérateur a tranché le litige sur « {{title}} ».",
+      "subscription.activated": "Votre abonnement {{plan}} est actif jusqu'au {{date}}.",
+      "subscription.expiring": "Votre abonnement {{plan}} se termine le {{date}}.",
+      "subscription.expired": "Votre abonnement {{plan}} est terminé.",
+      "payment.failed": "Votre paiement pour l'offre {{plan}} n'a pas abouti."
     }
   },
   "avatar": {
@@ -715,5 +722,51 @@
       "disputes_lost_other": "{{count}} litiges perdus sur une participation (−15 chacun)"
     },
     "formula": "Note calculée automatiquement, entre 0 et 100, jamais à partir d'un avis personnel. Envoyer un rapport de bug ou un avis négatif ne la fait jamais baisser. Une annulation de sélection par le développeur ne compte pas comme un abandon."
+  },
+  "billing": {
+    "title": "Mon abonnement",
+    "plans_title": "Offres",
+    "plans_intro": "Commencez gratuitement. Passez en Premium pour mener plus de campagnes en même temps.",
+    "current": "Votre offre",
+    "free_price": "Gratuit",
+    "per_month": "par mois",
+    "or_yearly": "ou {{price}} par an",
+    "saving": "{{percent}} % d'économie",
+    "max_campaigns_one": "{{count}} campagne active à la fois",
+    "max_campaigns_other": "{{count}} campagnes actives à la fois",
+    "features": {
+      "unlimited_applications": "Fiches applications illimitées",
+      "catalog": "Visibilité dans le catalogue",
+      "messaging": "Messagerie avec vos testeurs",
+      "priority_support": "Assistance prioritaire"
+    },
+    "pay_month": "Payer 1 mois",
+    "pay_year": "Payer 1 an",
+    "extend_month": "Prolonger de 1 mois",
+    "extend_year": "Prolonger de 1 an",
+    "login_to_subscribe": "Connectez-vous pour vous abonner",
+    "no_auto_renew": "Paiement par mobile money ou carte bancaire, via notre prestataire de paiement. Pas de renouvellement automatique : vous êtes prévenu avant la fin de la période. Votre abonnement est activé dès que le prestataire confirme le paiement.",
+    "your_plan": "Offre en vigueur",
+    "usage": "Campagnes actives : {{used}} sur {{max}}",
+    "ends_on": "Jusqu'au {{date}} (sans renouvellement automatique).",
+    "free_explained": "Offre gratuite, sans limite de durée.",
+    "over_quota": "Vous avez plus de campagnes actives que votre offre n'en permet : elles continuent, mais vous ne pourrez en soumettre de nouvelles qu'en dessous de la limite.",
+    "history": "Mes paiements",
+    "periods": {
+      "monthly": "1 mois",
+      "yearly": "1 an"
+    },
+    "payment_status": {
+      "pending": "En attente",
+      "succeeded": "Confirmé",
+      "failed": "Non abouti",
+      "cancelled": "Abandonné"
+    },
+    "return_title": "Paiement",
+    "checking": "Vérification auprès du prestataire…",
+    "pending_explained": "Si vous payez par mobile money, validez le paiement sur votre téléphone. Cette page se met à jour toute seule.",
+    "succeeded": "Paiement confirmé : votre abonnement {{plan}} est actif.",
+    "failed": "Le prestataire n'a pas confirmé le paiement. Aucun abonnement n'a été activé et rien ne vous est dû. Vous pouvez réessayer.",
+    "back": "Voir mon abonnement"
   }
 }

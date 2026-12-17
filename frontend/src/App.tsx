@@ -8,6 +8,9 @@ import LoginPage from './features/auth/LoginPage'
 import RegisterPage from './features/auth/RegisterPage'
 import ResetPasswordPage from './features/auth/ResetPasswordPage'
 import VerifyEmailPage from './features/auth/VerifyEmailPage'
+import BillingPage from './features/billing/BillingPage'
+import PaymentReturnPage from './features/billing/PaymentReturnPage'
+import PlansPage from './features/billing/PlansPage'
 import ApplicationPage from './features/catalog/ApplicationPage'
 import CampaignPage from './features/catalog/CampaignPage'
 import CatalogPage from './features/catalog/CatalogPage'
@@ -42,6 +45,9 @@ const routes = [
       { path: '/candidacies/:id/test', element: <RequireAuth><MyTestPage /></RequireAuth> },
       { path: '/messages', element: <RequireAuth><MessagesPage /></RequireAuth> },
       { path: '/messages/:id', element: <RequireAuth><ConversationPage /></RequireAuth> },
+      { path: '/premium', element: <PlansPage /> },
+      { path: '/billing', element: <RequireAuth><BillingPage /></RequireAuth> },
+      { path: '/billing/return', element: <RequireAuth><PaymentReturnPage /></RequireAuth> },
       { path: '/notifications', element: <RequireAuth><NotificationsPage /></RequireAuth> },
       { path: '/login', element: <GuestOnly><LoginPage /></GuestOnly> },
       { path: '/register', element: <GuestOnly><RegisterPage /></GuestOnly> },
