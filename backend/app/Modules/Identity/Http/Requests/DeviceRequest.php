@@ -9,6 +9,15 @@ use Illuminate\Validation\Rule;
 /** Uniquement les informations utiles au recrutement (§5.4) : aucun identifiant matériel. */
 class DeviceRequest extends FormRequest
 {
+    /** Modification : l'appareil d'un autre membre répond 404 avant toute validation (IDOR, lot 8). */
+    public function authorize(): bool
+    {
+        $device = $this->route('device');
+        abort_if($device !== null && ! $this->user()->devices()->whereKey($device)->exists(), 404);
+
+        return true;
+    }
+
     public function rules(): array
     {
         return [

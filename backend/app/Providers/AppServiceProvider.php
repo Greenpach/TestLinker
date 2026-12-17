@@ -95,7 +95,8 @@ class AppServiceProvider extends ServiceProvider
     /** Limitation des requêtes (§5.1, §21). */
     private function configureRateLimiting(): void
     {
-        RateLimiter::for('api', fn (Request $request) => Limit::perMinute(120)->by($request->user()?->id ?: $request->ip()));
+        // Réglable (API_RATE_LIMIT) : à relever le temps d'un test de charge lancé depuis une seule adresse IP.
+        RateLimiter::for('api', fn (Request $request) => Limit::perMinute((int) config('app.api_rate_limit'))->by($request->user()?->id ?: $request->ip()));
 
         // 5 essais par minute pour un couple adresse + IP, 20 par minute pour une IP.
         RateLimiter::for('login', fn (Request $request) => [

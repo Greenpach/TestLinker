@@ -1,0 +1,10 @@
+# Tâches planifiées de TestLinker (fichier à copier dans /etc/cron.d/testlinker).
+# Laravel décide lui-même quoi lancer et quand (routes/console.php) :
+#   billing:maintain (toutes les heures), moderation:lift-expired (15 min), privacy:anonymize (03:30 UTC).
+* * * * * www-data cd /var/www/testlinker/backend && php artisan schedule:run >> /dev/null 2>&1
+
+# Sauvegarde de la base et des fichiers, chaque nuit à 02:15.
+15 2 * * * root /usr/local/bin/backup-mysql.sh >> /var/log/testlinker-backup.log 2>&1
+
+# Adresses de Cloudflare mises à jour chaque semaine (pare-feu et proxys de confiance).
+30 4 * * 1 root /usr/local/bin/cloudflare-ips.sh >> /var/log/testlinker-cloudflare.log 2>&1
