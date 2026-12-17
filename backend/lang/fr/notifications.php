@@ -44,4 +44,15 @@ return [
         'withdrawn' => ['subject' => 'Litige retiré pour « :title »', 'body' => 'Le litige pour « :title » a été retiré par son auteur.'],
         'resolved' => ['subject' => 'Litige tranché pour « :title »', 'body' => 'Un modérateur a tranché le litige pour « :title ».'],
     ],
+    'subscription' => [
+        'activated' => ['subject' => 'Votre abonnement :plan est actif', 'body' => 'Le prestataire a confirmé votre paiement : votre abonnement :plan est actif jusqu\'au :date.'],
+        'expiring' => ['subject' => 'Votre abonnement :plan se termine bientôt', 'body' => 'Votre abonnement :plan se termine le :date. Il ne se renouvelle pas automatiquement : payez une nouvelle période pour le prolonger.'],
+        'expired' => ['subject' => 'Votre abonnement :plan est terminé', 'body' => 'Votre abonnement :plan est terminé. Vos campagnes en cours continuent ; l\'offre gratuite s\'applique aux nouvelles.'],
+    ],
+    'payment' => [
+        'failed' => ['subject' => 'Paiement non abouti', 'body' => 'Le prestataire n\'a pas confirmé votre paiement pour l\'offre :plan. Aucun abonnement n\'a été activé. Vous pouvez réessayer.'],
+    ],
+    'billing' => [
+        'action' => 'Voir mon abonnement',
+    ],
 ];

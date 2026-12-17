@@ -1,5 +1,8 @@
 <?php
 
+use App\Modules\Billing\Http\Controllers\PaymentWebhookController;
+use App\Modules\Billing\Http\Controllers\PlanController;
+use App\Modules\Billing\Http\Controllers\SubscriptionController;
 use App\Modules\Catalog\Http\Controllers\ApplicationController;
 use App\Modules\Catalog\Http\Controllers\CampaignController;
 use App\Modules\Catalog\Http\Controllers\CategoryController;
@@ -88,6 +91,11 @@ Route::prefix('v1')->group(function () {
         Route::get('blocks', [BlockController::class, 'index']);
         Route::post('blocks', [BlockController::class, 'store']);
         Route::delete('blocks/{username}', [BlockController::class, 'destroy']);
+
+        // Mon abonnement (lot 6) : le Premium n'est activé qu'après confirmation du prestataire.
+        Route::get('subscription', [SubscriptionController::class, 'show']);
+        Route::post('subscription/checkout', [SubscriptionController::class, 'checkout'])->middleware('throttle:checkout');
+        Route::get('payments/{reference}', [SubscriptionController::class, 'payment'])->where('reference', '[A-Z0-9]{10,40}')->middleware('throttle:reveal');
     });
 
     // --- Applications et campagnes (membre connecté) -----------------------
@@ -165,6 +173,10 @@ Route::prefix('v1')->group(function () {
     });
 
     // --- Public -----------------------------------------------------------
+    Route::get('plans', [PlanController::class, 'index']);
+    // Notifications du prestataire de paiement (sans session ; signature vérifiée par le prestataire choisi).
+    Route::match(['get', 'post'], 'billing/webhooks/{provider}', PaymentWebhookController::class)
+        ->where('provider', '[a-z]+')->middleware('throttle:webhooks')->name('billing.webhook');
     Route::get('profiles/{username}', [PublicProfileController::class, 'show']);
     Route::get('categories', [CategoryController::class, 'index']);
     Route::get('campaigns', [CampaignController::class, 'index']);

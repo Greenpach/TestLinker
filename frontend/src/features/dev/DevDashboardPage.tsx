@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Alert, AppIcon, Badge, Card, Spinner, StatusBadge } from '../../components/ui'
 import { useMe } from '../auth/useAuth'
+import { useMySubscription } from '../billing/queries'
 import { useMyApplications, useMyCampaigns } from './queries'
 
 const linkButton = 'inline-flex items-center rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800'
@@ -11,6 +12,8 @@ export default function DevDashboardPage() {
   const { data: me } = useMe()
   const apps = useMyApplications()
   const campaigns = useMyCampaigns()
+  const subscription = useMySubscription()
+  const usage = subscription.data?.usage
 
   return (
     <div className="space-y-8">
@@ -43,7 +46,14 @@ export default function DevDashboardPage() {
           <h2 className="text-lg font-semibold">{t('dev.my_campaigns')}</h2>
           {!!apps.data?.length && <Link to="/dev/campaigns/new" className={linkButton}>{t('dev.new_campaign')}</Link>}
         </div>
-        <p className="text-xs text-slate-500">{t('dev.quota')}</p>
+        <p className="text-xs text-slate-500">
+          {usage
+            ? t('dev.quota', { plan: subscription.data?.plan?.name ?? '', used: usage.active_campaigns, max: usage.max_active_campaigns })
+            : null}{' '}
+          <Link to="/billing" className="text-brand-700 underline">
+            {usage && usage.active_campaigns >= usage.max_active_campaigns ? t('dev.quota_upgrade') : t('dev.quota_details')}
+          </Link>
+        </p>
         {campaigns.isLoading && <Spinner label={t('common.loading')} />}
         {campaigns.data?.length === 0 && <Card><p className="text-sm text-slate-600">{t('dev.no_campaigns')}</p></Card>}
         {!!campaigns.data?.length && (

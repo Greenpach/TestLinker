@@ -275,7 +275,7 @@ class CampaignManagementTest extends TestCase
 
         $this->actingAs($this->dev, 'web')->postJson("/api/v1/campaigns/{$third->id}/publish", ['compliance_accepted' => true])
             ->assertUnprocessable()
-            ->assertJsonPath('errors.campaign.0', "L'offre gratuite permet 2 campagnes actives à la fois.");
+            ->assertJsonPath('errors.campaign.0', 'Votre offre permet 2 campagnes actives à la fois. Passez en Premium pour en ouvrir davantage.');
         $this->assertSame('draft', $third->fresh()->status);
     }
 

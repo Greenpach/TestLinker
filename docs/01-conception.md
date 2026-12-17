@@ -268,6 +268,16 @@ Pour les campagnes Android, un **compteur indicatif de 14 jours** part de la dat
 
   Une annulation de sélection par le développeur ne compte pas comme abandon ; envoyer un rapport ne fait jamais baisser la note. **Formule proposée, à valider** (voir Q16).
 
+### 6.7 Offres, abonnements et paiement (lot 6)
+
+- **Offres** (`plans`) : « Gratuit » (2 campagnes actives) et « Premium » (10 campagnes actives, **3 000 XOF par mois ou 30 000 XOF par an : prix et quota provisoires, à valider**). Elles sont en base et modifiables sans toucher au code (écran d'administration au lot 7).
+- **Prestataire** (Q10) : **CinetPay**, qui accepte en Côte d'Ivoire le mobile money (Orange, MTN, Moov, Wave) et la carte bancaire, en XOF. Il est branché derrière l'interface `PaymentGateway` : en changer revient à écrire une autre classe. En local et dans les tests, un prestataire **simulé** (`fake`) le remplace ; il est refusé en production.
+- **Abonnement prépayé**, sans renouvellement automatique (le mobile money ne permet pas de prélever) : on paie 1 mois ou 1 an. Repayer pendant une période en cours la prolonge à partir de sa date de fin. Un rappel est envoyé 7 jours avant la fin.
+- **Activation** : seulement quand le prestataire confirme le paiement. La notification (webhook) est signée et vérifiée, puis le statut est **redemandé à l'API du prestataire** ; le montant et la devise doivent correspondre. Le retour du navigateur ne compte jamais. Le traitement est idempotent : une notification répétée n'active pas deux fois la même période.
+- **Fin de période** : l'offre gratuite s'applique de nouveau. Les campagnes déjà actives continuent ; seules les nouvelles soumissions respectent la limite.
+- **Tâche planifiée** `billing:maintain` (toutes les heures) : revérifie les paiements en attente, abandonne ceux restés sans réponse 48 h, envoie les rappels et clôt les périodes terminées.
+- **Mise en ligne** : ouvrir un compte marchand CinetPay, puis renseigner `BILLING_GATEWAY=cinetpay`, `CINETPAY_API_KEY`, `CINETPAY_SITE_ID` et `CINETPAY_SECRET_KEY` dans le `.env` du serveur (jamais sur GitHub), et ajouter la tâche cron `* * * * * php artisan schedule:run`. L'adresse de notification est `https://api.<domaine>/api/v1/billing/webhooks/cinetpay` (CinetPay refuse les adresses `localhost`).
+
 ---
 
 ## 7. Risques et contraintes externes
@@ -317,7 +327,7 @@ Chaque lot se termine par des tests automatiques qui passent, une démo que vous
 | Q7 | Modération préalable | **Toujours active** : une campagne passe obligatoirement par `pending_moderation` avant `published`. Il faut donc un modérateur dès le lot 2 (un écran minimal de validation est avancé du lot 7 au lot 2) |
 | Q8 | Quota gratuit (2 campagnes actives) | Comptent : `pending_moderation`, `published`, `recruitment_full`, `in_progress` |
 | Q9 | Messagerie V1 | Uniquement entre un développeur et les candidats de ses campagnes |
-| Q10 | Prestataire de paiement | Reporté au lot 6. Interface `PaymentGateway` générique d'ici là |
+| Q10 | Prestataire de paiement | Interface `PaymentGateway` générique. Lot 6 : **CinetPay** proposé (mobile money et carte, XOF), voir §6.7 (à confirmer à l'ouverture du compte marchand) |
 | Q11 | Conservation des données | 24 mois après la fin de la campagne, puis anonymisation (tâche planifiée) |
 | Q12 | Fichiers | Images ≤ 2 Mo (png, jpg, webp) ; pièces jointes ≤ 10 Mo, 5 au maximum par rapport |
 | Q13 | PHP local | WAMP avec PHP ≥ 8.3 : compatible avec Laravel 13 |

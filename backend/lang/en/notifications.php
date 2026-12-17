@@ -44,4 +44,15 @@ return [
         'withdrawn' => ['subject' => 'Dispute withdrawn for ":title"', 'body' => 'The dispute for ":title" was withdrawn by its author.'],
         'resolved' => ['subject' => 'Dispute decided for ":title"', 'body' => 'A moderator decided the dispute for ":title".'],
     ],
+    'subscription' => [
+        'activated' => ['subject' => 'Your :plan subscription is active', 'body' => 'The payment provider confirmed your payment: your :plan subscription is active until :date.'],
+        'expiring' => ['subject' => 'Your :plan subscription ends soon', 'body' => 'Your :plan subscription ends on :date. It does not renew automatically: pay for a new period to extend it.'],
+        'expired' => ['subject' => 'Your :plan subscription has ended', 'body' => 'Your :plan subscription has ended. Your running campaigns continue; the free plan applies to new ones.'],
+    ],
+    'payment' => [
+        'failed' => ['subject' => 'Payment not completed', 'body' => 'The payment provider did not confirm your payment for the :plan plan. No subscription was activated. You can try again.'],
+    ],
+    'billing' => [
+        'action' => 'View my subscription',
+    ],
 ];

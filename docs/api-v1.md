@@ -193,6 +193,18 @@ Chaque décision est inscrite dans l'historique des statuts et notifiée au dév
 | POST | `/moderation/disputes/{id}/resolve` | `outcome` (`in_favor_of_opener` ou `in_favor_of_respondent`), `resolution` obligatoire, envoyé aux deux parties. Refusé si le modérateur est partie au litige |
 | GET | `/moderation/disputes/{id}/testing-email` | E-mail de test du testeur, sur un litige uniquement ; chaque affichage est journalisé (`sensitive_accesses`) |
 
+## Offres et abonnement (lot 6)
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/plans` | Public. Offres disponibles : `code`, `name`, `max_active_campaigns`, `features`, `price_monthly`, `price_yearly`, `currency` |
+| GET | `/me/subscription` | Offre en vigueur (`plan`), période en cours (`subscription` : `period`, `starts_at`, `ends_at`, `renews`) ou `null`, quota (`usage.active_campaigns`, `usage.max_active_campaigns`) et 20 derniers paiements |
+| POST | `/me/subscription/checkout` | `plan` (code d'une offre payante), `period` (`monthly` ou `yearly`). E-mail vérifié obligatoire. Crée un paiement `pending` et renvoie **201** avec `payment` et `checkout_url` (page du prestataire). **Rien n'est activé à ce stade**. 10 essais par heure |
+| GET | `/me/payments/{reference}` | Statut d'un de ses paiements, **redemandé au prestataire** (page de retour de la PWA). 404 pour le paiement d'un autre membre |
+| GET, POST | `/billing/webhooks/{provider}` | Notification du prestataire (sans session). Signature vérifiée (CinetPay : en-tête `x-token`), sinon **403** ; puis le statut est redemandé au prestataire. Idempotent |
+
+Statuts d'un paiement : `pending` → `succeeded` (le prestataire confirme, montant et devise identiques) ou `failed` ; `cancelled` si aucune réponse après 48 h. Le Premium n'est **jamais** activé sur le seul retour du navigateur ni sur le seul contenu d'une notification.
+
 ## Notifications (membre connecté)
 
 | Méthode | Route | Description |

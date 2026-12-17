@@ -24,7 +24,7 @@
 | 3 | Candidatures, sélection manuelle, liste d'attente | ✅ |
 | 4 | Liens de test et participations, rapports, validation ; modifier une campagne publiée la renvoie en modération | ✅ |
 | 5 | Récompenses déclaratives et litiges, messagerie, blocage, signalements, réputation | ✅ |
-| 6 | Freemium et abonnements | à faire |
+| 6 | Offres, abonnement Premium, paiement (CinetPay ou prestataire simulé), quotas | ✅ |
 | 7 | Administration | à faire |
 | 8 | Stabilisation et mise en ligne | à faire |
 
@@ -138,6 +138,22 @@ set DB_CONNECTION=mysql
 set DB_DATABASE=testlinker_test
 php artisan test --group=concurrency
 ```
+
+### Essayer le lot 6
+
+En local, le paiement passe par un **prestataire simulé** (`BILLING_GATEWAY=fake` dans `backend\.env`) : aucun argent n'est débité.
+
+1. Ouvrez **Offres** dans le menu : l'offre gratuite (2 campagnes actives) et l'offre Premium.
+2. Connecté avec `dev@testlinker.local`, cliquez sur **Payer 1 mois**. Une page « Paiement simulé » s'ouvre : cliquez sur **Payer** (ou **Refuser**).
+3. Vous revenez sur la PWA : la page vérifie le paiement auprès du prestataire, puis **Mon abonnement** (lien dans l'espace développeur) affiche l'offre Premium, sa date de fin et le nouveau quota.
+4. Les rappels de fin de période, la fin des abonnements et la revérification des paiements en attente passent par une tâche planifiée. En local, laissez tourner dans une autre fenêtre :
+
+```powershell
+cd C:\wamp64\www\TestLinker\backend
+php artisan schedule:work
+```
+
+Pour la mise en ligne avec CinetPay, voir `docs/01-conception.md` §6.7.
 
 ### Où voir les e-mails en développement ?
 

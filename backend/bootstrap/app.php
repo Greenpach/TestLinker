@@ -3,6 +3,7 @@
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
+use App\Modules\Billing\Console\MaintainSubscriptions;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -15,6 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
+    // Commandes rangées dans les modules (lot 6).
+    ->withCommands([
+        MaintainSubscriptions::class,
+    ])
     ->withMiddleware(function (Middleware $middleware): void {
         // Sanctum SPA : sessions + CSRF pour les requêtes venant de la PWA.
         $middleware->statefulApi();
