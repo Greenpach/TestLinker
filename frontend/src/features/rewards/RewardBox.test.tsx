@@ -6,7 +6,7 @@ import RewardBox from './RewardBox'
 
 const reward = (status: RewardRecord['status']): RewardRecord => ({
   status, amount: '2000.00', currency: 'XOF', due_at: null, paid_declared_at: status === 'paid_declared' ? '2026-12-10T00:00:00Z' : null,
-  payment_note: status === 'paid_declared' ? 'MM-1234' : null, received_at: null, contested_at: null, cancelled_at: null, reason: null,
+  payment_note: status === 'paid_declared' ? 'MM-1234' : null, received_at: null, contested_at: null, cancelled_at: null, reason: null, proofs: [],
 })
 
 describe('RewardBox', () => {
