@@ -999,5 +999,14 @@
     "read": "read",
     "provisional": "Provisional text, awaiting legal review.",
     "contact": "To exercise your rights or ask a question:"
+  },
+  "sessions": {
+    "title": "Open sessions",
+    "help": "Devices and browsers signed in to your account. If you don't recognise one, close it and change your password.",
+    "current": "This device",
+    "unknown": "Unknown device",
+    "last_active": "Last active: {{date}}",
+    "close": "Close",
+    "close_all": "Close all other sessions"
   }
 }

@@ -17,6 +17,7 @@ use App\Modules\Identity\Http\Controllers\LegalController;
 use App\Modules\Identity\Http\Controllers\MeController;
 use App\Modules\Identity\Http\Controllers\PasswordResetController;
 use App\Modules\Identity\Http\Controllers\PublicProfileController;
+use App\Modules\Identity\Http\Controllers\SessionController;
 use App\Modules\Moderation\Http\Controllers\AuditLogController;
 use App\Modules\Moderation\Http\Controllers\CategoryAdminController;
 use App\Modules\Moderation\Http\Controllers\DashboardController;
@@ -66,6 +67,11 @@ Route::prefix('v1')->group(function () {
         Route::delete('avatar', [MeController::class, 'deleteAvatar']);
         Route::put('password', [MeController::class, 'updatePassword'])->middleware('throttle:sensitive');
         Route::delete('/', [MeController::class, 'destroy'])->middleware('throttle:sensitive');
+
+        // Sessions ouvertes (lot 9).
+        Route::get('sessions', [SessionController::class, 'index']);
+        Route::delete('sessions', [SessionController::class, 'destroyOthers'])->middleware('throttle:sensitive');
+        Route::delete('sessions/{key}', [SessionController::class, 'destroy'])->where('key', '[a-f0-9]{32}')->middleware('throttle:sensitive');
 
         Route::get('devices', [DeviceController::class, 'index']);
         Route::post('devices', [DeviceController::class, 'store']);
