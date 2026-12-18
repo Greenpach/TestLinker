@@ -63,6 +63,18 @@ describe('ApplyBox', () => {
     await vi.waitFor(() => expect(posted).toEqual({ testing_email: 'compte@example.com', consent: true, device_id: null }))
   })
 
+  it("campagne Web à e-mail facultatif : candidature sans adresse ni consentement", async () => {
+    const user = userEvent.setup()
+    renderBox({ ...campaign, platforms: ['web'], testing_email_required: false })
+
+    await user.click(await screen.findByRole('button', { name: 'Candidater pour tester' }))
+    expect(screen.getByLabelText(/Adresse e-mail de test \(facultatif\)/)).toHaveValue('')
+    expect(screen.queryByLabelText(/partagée avec demo_dev/)).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Envoyer ma candidature' }))
+
+    await vi.waitFor(() => expect(posted).toEqual({ testing_email: null, consent: false, device_id: null }))
+  })
+
   it('affiche le statut de ma candidature au lieu du formulaire', async () => {
     renderBox({ ...campaign, my_candidacy: { id: 1, status: 'waitlisted' } })
     expect(await screen.findByText("Liste d'attente")).toBeInTheDocument()
