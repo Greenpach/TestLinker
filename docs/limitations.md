@@ -32,4 +32,4 @@ Livrable n° 13 du cahier des charges (§26). État au 18/12/2026, après le lot
 
 - **Membres actifs** (tableau de bord) : membre venu sur le site depuis 30 jours ; la date de dernière activité est mise à jour au plus une fois par heure.
 - **Fermer une session à distance** oblige aussi les autres appareils qui avaient coché « Se souvenir de moi » à se reconnecter à l'expiration de leur session.
-- **Hors connexion :** la PWA affiche le catalogue déjà chargé ; candidater, sélectionner, envoyer un lien, modifier une campagne et la messagerie demandent Internet (§18.3).
+- **Hors connexion :** la PWA s'ouvre (pages et ressources en cache) et affiche un bandeau « hors connexion », mais les données (catalogue, candidatures, messages) demandent Internet : les réponses de l'API ne sont jamais mises en cache (§18.3).

@@ -1,6 +1,7 @@
 # Tâches planifiées de TestLinker (fichier à copier dans /etc/cron.d/testlinker).
 # Laravel décide lui-même quoi lancer et quand (routes/console.php) :
-#   billing:maintain (toutes les heures), moderation:lift-expired (15 min), privacy:anonymize (03:30 UTC).
+#   billing:maintain (toutes les heures), moderation:lift-expired (15 min), privacy:anonymize (03:30 UTC),
+#   testing:remind-inactive (09:00 UTC).
 * * * * * www-data cd /var/www/testlinker/backend && php artisan schedule:run >> /dev/null 2>&1
 
 # Sauvegarde de la base et des fichiers, chaque nuit à 02:15.
