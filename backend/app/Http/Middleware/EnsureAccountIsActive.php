@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
-/** Un compte suspendu ou banni est déconnecté immédiatement. */
+/** Un compte suspendu ou banni est déconnecté immédiatement. Note aussi la dernière activité du membre. */
 class EnsureAccountIsActive
 {
     public function handle(Request $request, Closure $next): Response
@@ -19,6 +19,11 @@ class EnsureAccountIsActive
             $request->session()->invalidate();
 
             abort(403, __('auth.account_'.$user->status));
+        }
+
+        // Dernière activité (membres actifs du tableau de bord, §16.1), au plus une écriture par heure.
+        if ($user && ($user->last_seen_at === null || $user->last_seen_at->lt(now()->subHour()))) {
+            $user->forceFill(['last_seen_at' => now()])->saveQuietly();
         }
 
         return $next($request);

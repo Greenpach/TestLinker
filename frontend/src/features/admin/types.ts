@@ -55,8 +55,18 @@ export interface AdminReport {
 }
 
 export interface Dashboard {
-  users: { total: number; new_7d: number; suspended: number; banned: number }
-  campaigns: { pending_moderation: number; public: number; suspended: number }
+  users: {
+    total: number
+    new_7d: number
+    suspended: number
+    banned: number
+    active_30d: number
+    developers_active: number
+    testers_active: number
+  }
+  applications: number
+  campaigns: { pending_moderation: number; public: number; suspended: number; in_progress: number; completed: number }
+  recruitment: { candidacies: number; selected: number; tests_started: number; tests_completed: number }
   reports_open: number
   disputes_open: number
   billing?: { premium_active: number; revenue_30d: { currency: string; amount: string; payments: number }[] }

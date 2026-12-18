@@ -50,6 +50,7 @@ class AuthController extends Controller
         }
 
         $request->session()->regenerate();
+        $user->forceFill(['last_seen_at' => now()])->saveQuietly();
 
         return new MeResource($user->load('profile', 'roles'));
     }

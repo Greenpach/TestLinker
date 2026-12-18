@@ -839,7 +839,19 @@
       "premium_active": "Premium subscribers",
       "revenue_30d": "Confirmed payments (30 days)",
       "revenue_30d_count_one": "{{count}} confirmed payment (30 days)",
-      "revenue_30d_count_other": "{{count}} confirmed payments (30 days)"
+      "revenue_30d_count_other": "{{count}} confirmed payments (30 days)",
+      "users_active": "Active (30 days)",
+      "developers_active": "Active developers",
+      "testers_active": "Active testers",
+      "campaigns_in_progress": "Testing in progress",
+      "campaigns_completed": "Completed",
+      "applications": "Apps",
+      "recruitment": "Recruitment and tests",
+      "candidacies": "Applications received",
+      "selected": "Candidates selected",
+      "tests_started": "Tests started",
+      "tests_completed": "Tests validated",
+      "declarative": "Tests started are declared by testers: the platform does not check them in Google Play or TestFlight. Active developers and testers: on a campaign that is recruiting or testing."
     },
     "members": {
       "search": "Search",
