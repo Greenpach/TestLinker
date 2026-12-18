@@ -235,6 +235,16 @@ export interface Candidate {
 
 export type ParticipationStatus = 'not_started' | 'started' | 'feedback_submitted' | 'completed' | 'validated' | 'disputed' | 'abandoned' | 'rejected'
 
+/** Pièce jointe privée : téléchargeable seulement par les parties concernées (lot 9). */
+export interface Attachment {
+  id: number
+  name: string
+  mime: string
+  size: number
+  mine: boolean
+  created_at: string
+}
+
 export interface Participation {
   status: ParticipationStatus
   started_at: string | null
@@ -264,6 +274,8 @@ export interface RewardRecord {
   contested_at: string | null
   cancelled_at: string | null
   reason: string | null
+  /** Preuves de paiement jointes par le développeur (déclaratives). */
+  proofs: Attachment[]
 }
 
 export type DisputeStatus = 'open' | 'resolved' | 'withdrawn'
@@ -284,6 +296,8 @@ export interface DisputeSummary {
   opened_by_me: boolean
   can_respond: boolean
   can_withdraw: boolean
+  attachments: Attachment[]
+  can_attach: boolean
 }
 
 /** Un litige vu par un modérateur. */
@@ -306,6 +320,7 @@ export interface ModerationDispute {
   participation: Participation
   reward: RewardRecord | null
   reports?: TestReport[]
+  attachments: Attachment[]
 }
 
 export interface Conversation {
@@ -352,6 +367,7 @@ export interface TestReport {
   handled_at: string | null
   developer_reply: string | null
   created_at: string
+  attachments: Attachment[]
 }
 
 // --- Abonnements (lot 6) ---------------------------------------------------------

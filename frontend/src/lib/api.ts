@@ -67,6 +67,24 @@ export async function api<T = unknown>(method: Method, path: string, body?: unkn
   return data as T
 }
 
+/** Télécharge un fichier protégé (pièce jointe) avec la session, puis le propose à l'enregistrement. */
+export async function downloadFile(path: string, filename: string): Promise<void> {
+  const headers: Record<string, string> = { 'X-Requested-With': 'XMLHttpRequest' }
+  let response: Response
+  try {
+    response = await fetch(`${API_BASE}/api/v1${path}`, { headers, credentials: 'include' })
+  } catch {
+    throw new ApiError(0, 'network')
+  }
+  if (!response.ok) throw new ApiError(response.status, 'error')
+  const url = URL.createObjectURL(await response.blob())
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
 export const http = {
   get: <T>(path: string) => api<T>('GET', path),
   post: <T>(path: string, body?: unknown) => api<T>('POST', path, body ?? {}),

@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
+import { AttachmentUpload } from '../../components/Attachments'
 import { Alert, AppIcon, Button, Card, SelectField, Spinner, StatusBadge, TextArea, TextField } from '../../components/ui'
 import { formatDate } from '../../lib/format'
 import type { Candidacy, ReportType } from '../../lib/types'
@@ -133,7 +134,12 @@ function TestSpace({ candidacy }: { candidacy: Candidacy }) {
           {reports.data && (
             <section>
               <h3 className="mb-2 font-medium">{t('testing.my_reports')}</h3>
-              <ReportList reports={reports.data} />
+              <ReportList
+                reports={reports.data}
+                renderActions={(r) => actions.includes('report') && (
+                  <AttachmentUpload path={`/me/candidacies/${candidacy.id}/reports/${r.id}/attachments`} count={r.attachments?.length ?? 0} />
+                )}
+              />
             </section>
           )}
         </Card>

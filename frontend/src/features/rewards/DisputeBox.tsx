@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Alert, Button, StatusBadge, TextArea } from '../../components/ui'
+import { AttachmentList, AttachmentUpload } from '../../components/Attachments'
 import { formatDate } from '../../lib/format'
 import type { DisputeSummary } from '../../lib/types'
 import { apiErrorMessage } from '../recruitment/errors'
@@ -55,6 +56,8 @@ export default function DisputeBox({ dispute }: { dispute: DisputeSummary }) {
           {dispute.resolution && <span className="mt-1 block whitespace-pre-line">{dispute.resolution}</span>}
         </Alert>
       )}
+      <AttachmentList attachments={dispute.attachments ?? []} />
+      {dispute.can_attach && <AttachmentUpload path={`/disputes/${dispute.id}/attachments`} count={dispute.attachments?.length ?? 0} help={t('attachments.dispute_help')} />}
       {error && <Alert>{error}</Alert>}
       {dispute.can_respond && !open && (
         <Button variant="secondary" onClick={() => setOpen(true)}>{t(dispute.response ? 'disputes.edit_response' : 'disputes.respond')}</Button>

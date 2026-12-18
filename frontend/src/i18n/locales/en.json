@@ -1016,5 +1016,14 @@
     "last_active": "Last active: {{date}}",
     "close": "Close",
     "close_all": "Close all other sessions"
+  },
+  "attachments": {
+    "title": "Attachments",
+    "add": "Attach a file",
+    "uploading": "Uploading…",
+    "too_big": "This file is larger than 5 MB.",
+    "help": "Screenshot, PDF or text, 5 MB max, 3 files per report. Only you and the developer can access them.",
+    "proof_help": "Optional. Before sending a proof, hide account numbers and any unneeded information. The platform does not verify the payment.",
+    "dispute_help": "Optional supporting file (5 MB max, 3 files). Visible to the other party and to moderators."
   }
 }

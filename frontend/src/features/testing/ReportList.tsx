@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { AttachmentList } from '../../components/Attachments'
 import { formatDate } from '../../lib/format'
 import type { TestReport } from '../../lib/types'
 
@@ -24,6 +25,7 @@ export default function ReportList({ reports, renderActions }: { reports: TestRe
           {r.developer_reply && (
             <p className="mt-2 whitespace-pre-line border-l-2 border-brand-600 pl-2 text-xs text-slate-700"><strong>{t('testing.developer_reply')} :</strong> {r.developer_reply}</p>
           )}
+          <AttachmentList attachments={r.attachments ?? []} />
           {renderActions?.(r)}
         </li>
       ))}

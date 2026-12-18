@@ -1016,5 +1016,14 @@
     "last_active": "Dernière activité : {{date}}",
     "close": "Fermer",
     "close_all": "Fermer toutes les autres sessions"
+  },
+  "attachments": {
+    "title": "Pièces jointes",
+    "add": "Joindre un fichier",
+    "uploading": "Envoi…",
+    "too_big": "Ce fichier dépasse 5 Mo.",
+    "help": "Capture d'écran, PDF ou texte, 5 Mo au plus, 3 fichiers par rapport. Seuls vous et le développeur y avez accès.",
+    "proof_help": "Facultatif. Avant d'envoyer une preuve, masquez les numéros de compte et toute information inutile. La plateforme ne vérifie pas le paiement.",
+    "dispute_help": "Justificatif facultatif (5 Mo au plus, 3 fichiers). Visible de l'autre partie et de la modération."
   }
 }

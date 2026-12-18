@@ -216,6 +216,7 @@ export default function TesterPanel({ campaign, candidate }: { campaign: Campaig
               reward={participation.reward}
               busy={busy}
               onDeclarePaid={(note) => action.mutateAsync({ candidate, action: 'reward/paid', body: { note } })}
+              proofUploadPath={`/campaigns/${campaign.id}/candidates/${candidate.id}/reward/proof`}
             />
           )}
         </div>
