@@ -13,14 +13,17 @@ use App\Modules\Community\Http\Controllers\ReportController;
 use App\Modules\Identity\Http\Controllers\AuthController;
 use App\Modules\Identity\Http\Controllers\DeviceController;
 use App\Modules\Identity\Http\Controllers\EmailVerificationController;
+use App\Modules\Identity\Http\Controllers\LegalController;
 use App\Modules\Identity\Http\Controllers\MeController;
 use App\Modules\Identity\Http\Controllers\PasswordResetController;
 use App\Modules\Identity\Http\Controllers\PublicProfileController;
 use App\Modules\Moderation\Http\Controllers\AuditLogController;
+use App\Modules\Moderation\Http\Controllers\CategoryAdminController;
 use App\Modules\Moderation\Http\Controllers\DashboardController;
 use App\Modules\Moderation\Http\Controllers\MemberController;
 use App\Modules\Moderation\Http\Controllers\PlanAdminController;
 use App\Modules\Moderation\Http\Controllers\ReportModerationController;
+use App\Modules\Moderation\Http\Controllers\SettingsController;
 use App\Modules\Moderation\Http\Controllers\StaffController;
 use App\Modules\Notifications\Http\Controllers\NotificationController;
 use App\Modules\Recruitment\Http\Controllers\CandidacyController;
@@ -212,6 +215,18 @@ Route::prefix('v1')->group(function () {
         });
 
         Route::get('audit-logs', [AuditLogController::class, 'index'])->middleware('permission:audit.view');
+
+        // Lot 9 : catégories et paramètres.
+        Route::middleware('permission:categories.manage')->whereNumber('category')->group(function () {
+            Route::get('categories', [CategoryAdminController::class, 'index']);
+            Route::post('categories', [CategoryAdminController::class, 'store']);
+            Route::put('categories/{category}', [CategoryAdminController::class, 'update']);
+            Route::delete('categories/{category}', [CategoryAdminController::class, 'destroy']);
+        });
+        Route::middleware('permission:settings.manage')->group(function () {
+            Route::get('settings', [SettingsController::class, 'show']);
+            Route::put('settings', [SettingsController::class, 'update']);
+        });
     });
 
     // --- Public -----------------------------------------------------------
@@ -221,6 +236,7 @@ Route::prefix('v1')->group(function () {
         ->where('provider', '[a-z]+')->middleware(['billing', 'throttle:webhooks'])->name('billing.webhook');
     Route::get('profiles/{username}', [PublicProfileController::class, 'show']);
     Route::get('categories', [CategoryController::class, 'index']);
+    Route::get('legal/{page}', [LegalController::class, 'show'])->whereIn('page', ['terms', 'privacy']);
     Route::get('campaigns', [CampaignController::class, 'index']);
     Route::get('campaigns/{campaign}', [CampaignController::class, 'show'])->whereNumber('campaign');
     Route::get('applications/{application}', [ApplicationController::class, 'show'])->whereNumber('application');

@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -22,7 +23,8 @@ class EnsureAccountIsActive
         }
 
         // Dernière activité (membres actifs du tableau de bord, §16.1), au plus une écriture par heure.
-        if ($user && ($user->last_seen_at === null || $user->last_seen_at->lt(now()->subHour()))) {
+        $seen = $user?->getRawOriginal('last_seen_at');
+        if ($user && ($seen === null || Carbon::parse($seen)->lt(now()->subHour()))) {
             $user->forceFill(['last_seen_at' => now()])->saveQuietly();
         }
 

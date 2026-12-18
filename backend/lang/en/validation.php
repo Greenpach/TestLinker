@@ -8,6 +8,7 @@ return [
     'devices_limit' => 'You cannot register more than :max devices.',
 
     'testing_email_optional_web_only' => 'Only a web-only campaign can make the testing email optional.',
+    'category_in_use' => 'This category is used by at least one app: it cannot be deleted.',
     'platform_not_supported' => 'This platform is not declared in the application details.',
     'demo_credentials_web_only' => 'Demo credentials only apply to Web campaigns.',
     'campaign_not_editable' => 'This campaign can no longer be edited.',

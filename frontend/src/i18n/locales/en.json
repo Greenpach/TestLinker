@@ -797,7 +797,9 @@
       "members": "Members",
       "staff": "Team",
       "plans": "Plans",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "categories": "Categories",
+      "settings": "Settings"
     },
     "previous": "Previous",
     "next": "Next",
@@ -965,6 +967,37 @@
         "campaign_draft": "Changes requested",
         "campaign_suspended": "Campaign suspended"
       }
+    },
+    "categories": {
+      "help": "Categories offered to developers for their apps. A category used by an app cannot be deleted.",
+      "new": "New category",
+      "slug": "Identifier",
+      "slug_help": "Lowercase letters, digits and dashes (e.g. health-sport). It appears in filter URLs.",
+      "name_fr": "French name",
+      "name_en": "English name",
+      "sort": "Order",
+      "add": "Add",
+      "delete": "Delete",
+      "used_one": "Used by {{count}} app",
+      "used_other": "Used by {{count}} apps"
+    },
+    "settings": {
+      "registrations_open": "Sign-ups open",
+      "contact_email": "Contact address",
+      "contact_email_help": "Shown on the legal pages, for personal data requests.",
+      "legal_help": "Legal page texts. Leave a field empty to keep the provisional text supplied with the site. Line breaks are kept.",
+      "terms_fr": "Terms of use (French)",
+      "terms_en": "Terms of use (English)",
+      "privacy_fr": "Privacy policy (French)",
+      "privacy_en": "Privacy policy (English)"
     }
+  },
+  "legal": {
+    "terms": "Terms of use",
+    "privacy": "Privacy policy",
+    "footer": "Legal information",
+    "read": "read",
+    "provisional": "Provisional text, awaiting legal review.",
+    "contact": "To exercise your rights or ask a question:"
   }
 }

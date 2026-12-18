@@ -20,6 +20,9 @@ class Permission extends Model
         'roles.manage',
         'plans.manage',
         'audit.view',
+        // Lot 9 : réservées aux administrateurs par défaut.
+        'categories.manage',
+        'settings.manage',
     ];
 
     protected $fillable = ['name'];

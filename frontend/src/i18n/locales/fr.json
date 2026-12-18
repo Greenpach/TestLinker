@@ -797,7 +797,9 @@
       "members": "Membres",
       "staff": "Équipe",
       "plans": "Offres",
-      "audit": "Journal"
+      "audit": "Journal",
+      "categories": "Catégories",
+      "settings": "Paramètres"
     },
     "previous": "Précédent",
     "next": "Suivant",
@@ -965,6 +967,37 @@
         "campaign_draft": "Modifications demandées",
         "campaign_suspended": "Campagne suspendue"
       }
+    },
+    "categories": {
+      "help": "Catégories proposées aux développeurs pour leurs applications. Une catégorie utilisée par une application ne peut pas être supprimée.",
+      "new": "Nouvelle catégorie",
+      "slug": "Identifiant",
+      "slug_help": "Minuscules, chiffres et tirets (ex. : sante-sport). Il apparaît dans l'adresse des filtres.",
+      "name_fr": "Nom en français",
+      "name_en": "Nom en anglais",
+      "sort": "Ordre",
+      "add": "Ajouter",
+      "delete": "Supprimer",
+      "used_one": "Utilisée par {{count}} application",
+      "used_other": "Utilisée par {{count}} applications"
+    },
+    "settings": {
+      "registrations_open": "Inscriptions ouvertes",
+      "contact_email": "Adresse de contact",
+      "contact_email_help": "Affichée sur les pages légales, pour les demandes sur les données personnelles.",
+      "legal_help": "Textes des pages légales. Laissez un champ vide pour garder le texte provisoire fourni avec le site. Les retours à la ligne sont conservés.",
+      "terms_fr": "Conditions d'utilisation (français)",
+      "terms_en": "Conditions d'utilisation (anglais)",
+      "privacy_fr": "Politique de confidentialité (français)",
+      "privacy_en": "Politique de confidentialité (anglais)"
     }
+  },
+  "legal": {
+    "terms": "Conditions d'utilisation",
+    "privacy": "Politique de confidentialité",
+    "footer": "Informations légales",
+    "read": "lire",
+    "provisional": "Texte provisoire, en attente de validation juridique.",
+    "contact": "Pour exercer vos droits ou poser une question :"
   }
 }

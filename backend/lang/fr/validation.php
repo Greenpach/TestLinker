@@ -55,6 +55,7 @@ return [
     'devices_limit' => 'Vous ne pouvez pas enregistrer plus de :max appareils.',
 
     'testing_email_optional_web_only' => 'Seule une campagne uniquement Web peut rendre l\'e-mail de test facultatif.',
+    'category_in_use' => 'Cette catégorie est utilisée par au moins une application : elle ne peut pas être supprimée.',
     'platform_not_supported' => 'Cette plateforme n\'est pas déclarée dans la fiche de l\'application.',
     'demo_credentials_web_only' => 'Les identifiants de démonstration ne concernent que les campagnes Web.',
     'campaign_not_editable' => 'Cette campagne ne peut plus être modifiée.',

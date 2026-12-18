@@ -82,6 +82,12 @@ export default function Layout() {
       <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
         <Outlet />
       </main>
+      <footer className="border-t border-slate-200 bg-white">
+        <nav aria-label={t('legal.footer')} className="mx-auto flex max-w-5xl flex-wrap gap-4 px-4 py-4 text-sm text-slate-600">
+          <Link to="/terms" className="hover:underline">{t('legal.terms')}</Link>
+          <Link to="/privacy" className="hover:underline">{t('legal.privacy')}</Link>
+        </nav>
+      </footer>
       <UpdatePrompt />
     </div>
   )

@@ -9,6 +9,7 @@ use App\Modules\Identity\Http\Requests\LoginRequest;
 use App\Modules\Identity\Http\Requests\RegisterRequest;
 use App\Modules\Identity\Http\Resources\MeResource;
 use App\Modules\Moderation\Actions\LiftExpiredSanctions;
+use App\Support\Settings\Settings;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -20,6 +21,10 @@ class AuthController extends Controller
 {
     public function register(RegisterRequest $request, RegisterMember $register): JsonResponse
     {
+        // Inscriptions fermées temporairement par l'administration (paramètre, lot 9).
+        if (! Settings::get('registrations_open')) {
+            throw ValidationException::withMessages(['email' => __('auth.registrations_closed')]);
+        }
         $user = $register($request->validated());
 
         Auth::guard('web')->login($user);

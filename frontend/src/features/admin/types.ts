@@ -72,6 +72,24 @@ export interface Dashboard {
   billing?: { premium_active: number; revenue_30d: { currency: string; amount: string; payments: number }[] }
 }
 
+export interface AdminCategory {
+  id: number
+  slug: string
+  name_fr: string
+  name_en: string
+  sort: number
+  applications: number
+}
+
+export interface PlatformSettings {
+  registrations_open: boolean
+  contact_email: string | null
+  terms_fr: string | null
+  terms_en: string | null
+  privacy_fr: string | null
+  privacy_en: string | null
+}
+
 export interface StaffRole {
   name: string
   permissions: string[]

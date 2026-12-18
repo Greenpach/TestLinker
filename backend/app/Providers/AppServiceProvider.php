@@ -11,6 +11,7 @@ use App\Modules\Billing\Models\Plan;
 use App\Modules\Billing\Models\Subscription;
 use App\Modules\Catalog\Models\Application;
 use App\Modules\Catalog\Models\Campaign;
+use App\Modules\Catalog\Models\Category;
 use App\Modules\Catalog\Policies\ApplicationPolicy;
 use App\Modules\Catalog\Policies\CampaignPolicy;
 use App\Modules\Community\Models\Conversation;
@@ -74,6 +75,7 @@ class AppServiceProvider extends ServiceProvider
             'plan' => Plan::class,
             'report' => Report::class,
             'sanction' => Sanction::class,
+            'category' => Category::class,
         ]);
 
         Gate::policy(Application::class, ApplicationPolicy::class);

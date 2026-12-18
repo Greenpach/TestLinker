@@ -62,8 +62,16 @@ export default function RegisterPage() {
               <option key={c.code} value={c.code}>{c.name}</option>
             ))}
           </SelectField>
-          <Checkbox label={t('auth.accept_terms')} error={err('accept_terms')} {...register('accept_terms')} />
-          <Checkbox label={t('auth.accept_privacy')} error={err('accept_privacy')} {...register('accept_privacy')} />
+          <Checkbox
+            label={<>{t('auth.accept_terms')} (<Link className="text-brand-700 underline" to="/terms" target="_blank">{t('legal.read')}</Link>)</>}
+            error={err('accept_terms')}
+            {...register('accept_terms')}
+          />
+          <Checkbox
+            label={<>{t('auth.accept_privacy')} (<Link className="text-brand-700 underline" to="/privacy" target="_blank">{t('legal.read')}</Link>)</>}
+            error={err('accept_privacy')}
+            {...register('accept_privacy')}
+          />
           <Button type="submit" className="w-full" disabled={formState.isSubmitting}>
             {t('auth.register_submit')}
           </Button>
