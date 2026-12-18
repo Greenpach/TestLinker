@@ -16,7 +16,7 @@ const campaign = {
   application: { id: 3, name: 'Budget', icon_url: null, category: { id: 1, slug: 'finance', name: 'Finance' } },
   developer: { username: 'demo_dev' }, capacity: 2, stats: { selected: 0, console_added: 0, started: 0 }, reward: null,
   target_countries: [], apply_deadline: null, published_at: null, instructions: null, version_to_test: null, duration_days: 14,
-  target_devices: [], waitlist_enabled: true, platform_details: [], is_mine: false, my_candidacy: null,
+  target_devices: [], waitlist_enabled: true, testing_email_required: true, platform_details: [], is_mine: false, my_candidacy: null,
 } as Campaign
 
 describe('ApplyBox', () => {

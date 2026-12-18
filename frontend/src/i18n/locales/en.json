@@ -299,7 +299,8 @@
     "save_draft": "Save draft",
     "saved": "Draft saved.",
     "remoderation_warning": "This campaign is published: saving will send it back to moderation and remove it from the catalogue during the review. Your testers and their tests are not affected.",
-    "save_and_resubmit": "Save and resubmit for moderation"
+    "save_and_resubmit": "Save and resubmit for moderation",
+    "testing_email_optional": "Make the testing email optional (web-only campaign)"
   },
   "dev_campaign": {
     "back": "Back to developer space",
@@ -467,7 +468,8 @@
       "deselect": "{{username}}'s selection cancelled. The place is free.",
       "restore": "{{username}} is back on the waiting list."
     },
-    "capacity_reached": "All places are taken. Cancel a selection before making another."
+    "capacity_reached": "All places are taken. Cancel a selection before making another.",
+    "testing_email_optional_help": "This test runs in the browser: the address is only needed if the developer must send you access."
   },
   "testing": {
     "back": "Back to my applications",
@@ -554,7 +556,8 @@
       "link_sent": "Link sent. The tester has been notified.",
       "validated": "Participation validated.",
       "contested": "Participation contested."
-    }
+    },
+    "no_testing_email": "This candidate gave no testing email (optional for this web campaign)."
   },
   "participation_status": {
     "not_started": "Not started",

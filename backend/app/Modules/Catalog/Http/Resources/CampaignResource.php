@@ -20,6 +20,7 @@ class CampaignResource extends CampaignSummaryResource
             'duration_days' => $this->duration_days,
             'target_devices' => $this->target_devices ?? [],
             'waitlist_enabled' => $this->waitlist_enabled,
+            'testing_email_required' => $this->testingEmailRequired(),
             'platform_details' => $this->platforms->map(fn ($p) => [
                 'platform' => $p->platform,
                 'options' => (object) ($p->options ?? []),

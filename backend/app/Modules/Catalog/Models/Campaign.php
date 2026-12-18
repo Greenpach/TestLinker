@@ -119,6 +119,19 @@ class Campaign extends Model
         $this->countryCache = null;
     }
 
+    /**
+     * L'e-mail de test est obligatoire, sauf pour une campagne uniquement Web dont le développeur
+     * l'a rendu facultatif (§8.1).
+     */
+    public function testingEmailRequired(): bool
+    {
+        $platforms = $this->platforms;
+
+        return ! ($platforms->count() === 1
+            && $platforms->first()->platform === 'web'
+            && ! empty($platforms->first()->options['testing_email_optional']));
+    }
+
     public function acceptsApplications(): bool
     {
         if ($this->apply_deadline !== null && $this->apply_deadline->copy()->endOfDay()->isPast()) {

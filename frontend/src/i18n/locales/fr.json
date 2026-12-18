@@ -299,7 +299,8 @@
     "save_draft": "Enregistrer le brouillon",
     "saved": "Brouillon enregistré.",
     "remoderation_warning": "Cette campagne est publiée : l'enregistrer la renverra en modération et la retirera du catalogue pendant la relecture. Vos testeurs et leurs tests ne sont pas touchés.",
-    "save_and_resubmit": "Enregistrer et renvoyer en modération"
+    "save_and_resubmit": "Enregistrer et renvoyer en modération",
+    "testing_email_optional": "Rendre l'e-mail de test facultatif (campagne uniquement Web)"
   },
   "dev_campaign": {
     "back": "Retour à l'espace développeur",
@@ -467,7 +468,8 @@
       "deselect": "Sélection de {{username}} annulée. La place est libérée.",
       "restore": "{{username}} est de nouveau en liste d'attente."
     },
-    "capacity_reached": "Toutes les places sont prises. Annulez une sélection avant d'en faire une autre."
+    "capacity_reached": "Toutes les places sont prises. Annulez une sélection avant d'en faire une autre.",
+    "testing_email_optional_help": "Ce test se fait dans le navigateur : l'adresse n'est utile que si le développeur doit vous envoyer un accès."
   },
   "testing": {
     "back": "Retour à mes candidatures",
@@ -554,7 +556,8 @@
       "link_sent": "Lien envoyé. Le testeur est prévenu.",
       "validated": "Participation validée.",
       "contested": "Participation contestée."
-    }
+    },
+    "no_testing_email": "Ce candidat n'a pas donné d'e-mail de test (facultatif pour cette campagne Web)."
   },
   "participation_status": {
     "not_started": "Pas commencé",

@@ -58,6 +58,7 @@ class CampaignRequest extends FormRequest
             'platforms.*.options.browsers.*' => [Rule::in(['chrome', 'firefox', 'safari', 'edge', 'samsung', 'other'])],
             'platforms.*.options.operating_systems' => ['nullable', 'array', 'max:6'],
             'platforms.*.options.operating_systems.*' => [Rule::in(['windows', 'macos', 'linux', 'android', 'ios', 'other'])],
+            'platforms.*.options.testing_email_optional' => ['nullable', 'boolean'],
             'platforms.*.demo_credentials' => ['nullable', 'string', 'max:1000'],
 
             'reward_enabled' => ['boolean'],
@@ -84,6 +85,10 @@ class CampaignRequest extends FormRequest
                 }
                 if ($platform === 'ios' && empty($item['options']['invite_mode'])) {
                     $validator->errors()->add("platforms.$i.options.invite_mode", __('validation.required', ['attribute' => __('validation.attributes.invite_mode')]));
+                }
+                // E-mail de test facultatif : seulement pour une campagne uniquement Web (§8.1).
+                if (! empty($item['options']['testing_email_optional']) && ($platform !== 'web' || count((array) $this->input('platforms', [])) > 1)) {
+                    $validator->errors()->add("platforms.$i.options.testing_email_optional", __('validation.testing_email_optional_web_only'));
                 }
                 if ($platform !== 'web' && ! empty($item['demo_credentials'])) {
                     $validator->errors()->add("platforms.$i.demo_credentials", __('validation.demo_credentials_web_only'));

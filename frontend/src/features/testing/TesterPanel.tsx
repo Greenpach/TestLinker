@@ -83,7 +83,9 @@ export default function TesterPanel({ campaign, candidate }: { campaign: Campaig
       {/* 1. E-mail de test et guide de la plateforme */}
       <div className="space-y-1">
         <p className="font-medium text-slate-800">{t('testing.step_console')}</p>
-        {email ? (
+        {!candidate.has_testing_email ? (
+          <p className="text-slate-600">{t('testing.no_testing_email')}</p>
+        ) : email ? (
           <p><span className="text-slate-600">{t('recruitment.testing_email')} :</span> <code className="select-all rounded bg-slate-100 px-1">{email}</code></p>
         ) : (
           <Button variant="secondary" onClick={() => void showEmail()} disabled={reveal.isPending}>{t('testing.show_email')}</Button>

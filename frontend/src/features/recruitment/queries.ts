@@ -6,7 +6,7 @@ import type { CandidateAction } from './candidacy'
 export const myCandidaciesKey = ['me', 'candidacies'] as const
 
 export interface ApplyInput {
-  testing_email: string
+  testing_email: string | null
   consent: boolean
   device_id: number | null
 }

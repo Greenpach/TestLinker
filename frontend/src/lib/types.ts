@@ -108,6 +108,7 @@ export interface PlatformOptions {
   expires_on?: string
   browsers?: string[]
   operating_systems?: string[]
+  testing_email_optional?: boolean
 }
 
 export interface Campaign extends CampaignSummary {
@@ -116,6 +117,8 @@ export interface Campaign extends CampaignSummary {
   duration_days: number
   target_devices: string[]
   waitlist_enabled: boolean
+  /** Faux pour une campagne uniquement Web qui rend l'e-mail de test facultatif (§8.1). */
+  testing_email_required: boolean
   platform_details: { platform: Platform; options: PlatformOptions }[]
   is_mine: boolean
   my_candidacy: { id: number; status: CandidateStatus } | null
@@ -175,7 +178,7 @@ export interface Candidacy {
   id: number
   status: CandidateStatus
   queue_position: number
-  testing_email: string
+  testing_email: string | null
   device: DeviceSummary | null
   reason: string | null
   applied_at: string
@@ -204,6 +207,7 @@ export interface Candidate {
   member: { username: string | null; avatar_url: string | null; country_code: string | null }
   device: DeviceSummary | null
   consent: boolean
+  has_testing_email: boolean
   reason: string | null
   applied_at: string
   selected_at: string | null

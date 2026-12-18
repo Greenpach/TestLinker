@@ -7,6 +7,7 @@ return [
     'username_taken' => 'This username is already taken.',
     'devices_limit' => 'You cannot register more than :max devices.',
 
+    'testing_email_optional_web_only' => 'Only a web-only campaign can make the testing email optional.',
     'platform_not_supported' => 'This platform is not declared in the application details.',
     'demo_credentials_web_only' => 'Demo credentials only apply to Web campaigns.',
     'campaign_not_editable' => 'This campaign can no longer be edited.',
