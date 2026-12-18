@@ -398,7 +398,8 @@
       "payment.failed": "Your payment for the {{plan}} plan did not go through.",
       "report.resolved": "Your report was reviewed: action has been taken.",
       "report.dismissed": "Your report was reviewed and dismissed.",
-      "testing.clarification_requested": "The developer of \"{{title}}\" asks you for details."
+      "testing.clarification_requested": "The developer of \"{{title}}\" asks you for details.",
+      "testing.dev_inactive": "{{username}} has not started the test of \"{{title}}\": your call."
     }
   },
   "avatar": {

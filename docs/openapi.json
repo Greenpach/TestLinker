@@ -379,6 +379,277 @@
                 }
             }
         },
+        "/v1/me/candidacies/{candidacy}/reports/{report}/attachments": {
+            "post": {
+                "operationId": "attachment.forReport",
+                "summary": "Le testeur joint un fichier \u00e0 l'un de ses rapports",
+                "tags": [
+                    "Attachment"
+                ],
+                "parameters": [
+                    {
+                        "name": "candidacy",
+                        "in": "path",
+                        "required": true,
+                        "description": "The candidacy ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "report",
+                        "in": "path",
+                        "required": true,
+                        "description": "The report ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "`AttachmentResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/AttachmentResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/campaigns/{campaign}/candidates/{candidate}/reward/proof": {
+            "post": {
+                "operationId": "attachment.forReward",
+                "summary": "Le d\u00e9veloppeur joint une preuve de paiement, expurg\u00e9e de toute information inutile",
+                "tags": [
+                    "Attachment"
+                ],
+                "parameters": [
+                    {
+                        "name": "campaign",
+                        "in": "path",
+                        "required": true,
+                        "description": "The campaign ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "candidate",
+                        "in": "path",
+                        "required": true,
+                        "description": "The candidate ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "`AttachmentResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/AttachmentResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/disputes/{dispute}/attachments": {
+            "post": {
+                "operationId": "attachment.forDispute",
+                "summary": "L'une des deux parties joint un justificatif \u00e0 un litige ouvert",
+                "tags": [
+                    "Attachment"
+                ],
+                "parameters": [
+                    {
+                        "name": "dispute",
+                        "in": "path",
+                        "required": true,
+                        "description": "The dispute ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "`AttachmentResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/AttachmentResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/attachments/{attachment}": {
+            "get": {
+                "operationId": "attachment.download",
+                "tags": [
+                    "Attachment"
+                ],
+                "parameters": [
+                    {
+                        "name": "attachment",
+                        "in": "path",
+                        "required": true,
+                        "description": "The attachment ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/octet-stream": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Transfer-Encoding": {
+                                "required": true,
+                                "schema": {
+                                    "type": "string",
+                                    "enum": [
+                                        "chunked"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/v1/admin/audit-logs": {
             "get": {
                 "operationId": "auditLog.index",
@@ -753,29 +1024,7 @@
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "type": "object",
-                                                "properties": {
-                                                    "username": {
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "avatar_url": {
-                                                        "type": "null"
-                                                    },
-                                                    "blocked_at": {
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    }
-                                                },
-                                                "required": [
-                                                    "username",
-                                                    "avatar_url",
-                                                    "blocked_at"
-                                                ]
+                                                "type": "string"
                                             }
                                         }
                                     },
@@ -2121,7 +2370,6 @@
                     }
                 ],
                 "requestBody": {
-                    "required": true,
                     "content": {
                         "application/json": {
                             "schema": {
@@ -2655,6 +2903,304 @@
                 }
             }
         },
+        "/v1/admin/categories": {
+            "get": {
+                "operationId": "categoryAdmin.index",
+                "tags": [
+                    "CategoryAdmin"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string"
+                                                    },
+                                                    "name_fr": {
+                                                        "type": "string"
+                                                    },
+                                                    "name_en": {
+                                                        "type": "string"
+                                                    },
+                                                    "sort": {
+                                                        "type": "integer"
+                                                    },
+                                                    "applications": {
+                                                        "type": "integer"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "slug",
+                                                    "name_fr",
+                                                    "name_en",
+                                                    "sort",
+                                                    "applications"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "categoryAdmin.store",
+                "tags": [
+                    "CategoryAdmin"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "name_fr": {
+                                                    "type": "string"
+                                                },
+                                                "name_en": {
+                                                    "type": "string"
+                                                },
+                                                "sort": {
+                                                    "type": "integer"
+                                                },
+                                                "applications": {
+                                                    "type": "integer",
+                                                    "const": 0
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "slug",
+                                                "name_fr",
+                                                "name_en",
+                                                "sort",
+                                                "applications"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/admin/categories/{category}": {
+            "put": {
+                "operationId": "categoryAdmin.update",
+                "tags": [
+                    "CategoryAdmin"
+                ],
+                "parameters": [
+                    {
+                        "name": "category",
+                        "in": "path",
+                        "required": true,
+                        "description": "The category ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "name_fr": {
+                                                    "type": "string"
+                                                },
+                                                "name_en": {
+                                                    "type": "string"
+                                                },
+                                                "sort": {
+                                                    "type": "string"
+                                                },
+                                                "applications": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "slug",
+                                                "name_fr",
+                                                "name_en",
+                                                "sort",
+                                                "applications"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "categoryAdmin.destroy",
+                "tags": [
+                    "CategoryAdmin"
+                ],
+                "parameters": [
+                    {
+                        "name": "category",
+                        "in": "path",
+                        "required": true,
+                        "description": "The category ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/v1/me/conversations": {
             "get": {
                 "operationId": "conversation.index",
@@ -3106,14 +3652,35 @@
                                                         },
                                                         "banned": {
                                                             "type": "integer"
+                                                        },
+                                                        "active_30d": {
+                                                            "type": "integer",
+                                                            "description": "Membres venus sur le site depuis 30 jours."
+                                                        },
+                                                        "developers_active": {
+                                                            "type": "integer",
+                                                            "description": "Propri\u00e9taires d'une campagne en cours de recrutement ou de test.",
+                                                            "minimum": 0
+                                                        },
+                                                        "testers_active": {
+                                                            "type": "integer",
+                                                            "description": "Membres retenus sur une campagne en cours de recrutement ou de test.",
+                                                            "minimum": 0
                                                         }
                                                     },
                                                     "required": [
                                                         "total",
                                                         "new_7d",
                                                         "suspended",
-                                                        "banned"
+                                                        "banned",
+                                                        "active_30d",
+                                                        "developers_active",
+                                                        "testers_active"
                                                     ]
+                                                },
+                                                "applications": {
+                                                    "type": "integer",
+                                                    "minimum": 0
                                                 },
                                                 "campaigns": {
                                                     "type": "object",
@@ -3126,12 +3693,48 @@
                                                         },
                                                         "suspended": {
                                                             "type": "integer"
+                                                        },
+                                                        "in_progress": {
+                                                            "type": "integer"
+                                                        },
+                                                        "completed": {
+                                                            "type": "integer"
                                                         }
                                                     },
                                                     "required": [
                                                         "pending_moderation",
                                                         "public",
-                                                        "suspended"
+                                                        "suspended",
+                                                        "in_progress",
+                                                        "completed"
+                                                    ]
+                                                },
+                                                "recruitment": {
+                                                    "type": "object",
+                                                    "description": "Recrutement et tests (\u00a716.1) ; \u00ab commenc\u00e9s \u00bb est d\u00e9claratif.",
+                                                    "properties": {
+                                                        "candidacies": {
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "selected": {
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "tests_started": {
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "tests_completed": {
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "candidacies",
+                                                        "selected",
+                                                        "tests_started",
+                                                        "tests_completed"
                                                     ]
                                                 },
                                                 "reports_open": {
@@ -3181,7 +3784,9 @@
                                             },
                                             "required": [
                                                 "users",
+                                                "applications",
                                                 "campaigns",
+                                                "recruitment",
                                                 "reports_open",
                                                 "disputes_open",
                                                 "billing"
@@ -3824,7 +4429,10 @@
                                             "type": "object",
                                             "properties": {
                                                 "testing_email": {
-                                                    "type": "string"
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
                                                 }
                                             },
                                             "required": [
@@ -3992,6 +4600,62 @@
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/legal/{page}": {
+            "get": {
+                "operationId": "legal.show",
+                "tags": [
+                    "Legal"
+                ],
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "page": {
+                                                    "type": "string"
+                                                },
+                                                "provisional": {
+                                                    "type": "boolean"
+                                                },
+                                                "text": {
+                                                    "type": "string"
+                                                },
+                                                "contact_email": {}
+                                            },
+                                            "required": [
+                                                "page",
+                                                "provisional",
+                                                "text",
+                                                "contact_email"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -6872,6 +7536,334 @@
                 }
             }
         },
+        "/v1/me/sessions": {
+            "get": {
+                "operationId": "session.index",
+                "tags": [
+                    "Session"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "key": {
+                                                        "type": "string"
+                                                    },
+                                                    "current": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "device": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "browser": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ],
+                                                                "enum": [
+                                                                    "Edge",
+                                                                    "Samsung Internet",
+                                                                    "Firefox",
+                                                                    "Chrome",
+                                                                    "Safari",
+                                                                    null
+                                                                ]
+                                                            },
+                                                            "os": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ],
+                                                                "enum": [
+                                                                    "Android",
+                                                                    "iOS",
+                                                                    "Windows",
+                                                                    "macOS",
+                                                                    "Linux",
+                                                                    null
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "browser",
+                                                            "os"
+                                                        ]
+                                                    },
+                                                    "ip_address": {
+                                                        "type": "string"
+                                                    },
+                                                    "last_active_at": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "key",
+                                                    "current",
+                                                    "device",
+                                                    "ip_address",
+                                                    "last_active_at"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "session.destroyOthers",
+                "summary": "Ferme toutes les autres sessions ; celle en cours reste ouverte",
+                "tags": [
+                    "Session"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/me/sessions/{key}": {
+            "delete": {
+                "operationId": "session.destroy",
+                "summary": "Ferme une autre session",
+                "tags": [
+                    "Session"
+                ],
+                "parameters": [
+                    {
+                        "name": "key",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/admin/settings": {
+            "get": {
+                "operationId": "settings.show",
+                "tags": [
+                    "Settings"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "additionalProperties": {}
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "put": {
+                "operationId": "settings.update",
+                "tags": [
+                    "Settings"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "registrations_open": {
+                                        "type": "boolean"
+                                    },
+                                    "contact_email": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "format": "email",
+                                        "maxLength": 254
+                                    },
+                                    "terms_fr": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 60000
+                                    },
+                                    "terms_en": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 60000
+                                    },
+                                    "privacy_fr": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 60000
+                                    },
+                                    "privacy_en": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 60000
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "additionalProperties": {}
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/v1/admin/staff": {
             "get": {
                 "operationId": "staff.index",
@@ -6936,10 +7928,18 @@
                                                                     {
                                                                         "type": "string",
                                                                         "const": "audit.view"
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "const": "categories.manage"
+                                                                    },
+                                                                    {
+                                                                        "type": "string",
+                                                                        "const": "settings.manage"
                                                                     }
                                                                 ],
-                                                                "minItems": 8,
-                                                                "maxItems": 8
+                                                                "minItems": 10,
+                                                                "maxItems": 10
                                                             },
                                                             {
                                                                 "type": "array"
@@ -7443,7 +8443,10 @@
                                             "type": "object",
                                             "properties": {
                                                 "testing_email": {
-                                                    "type": "string"
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
                                                 }
                                             },
                                             "required": [
@@ -8006,6 +9009,104 @@
                     }
                 }
             }
+        },
+        "/v1/campaigns/{campaign}/candidates/{candidate}/participation/request-details": {
+            "post": {
+                "operationId": "testerManagement.requestClarification",
+                "tags": [
+                    "TesterManagement"
+                ],
+                "parameters": [
+                    {
+                        "name": "campaign",
+                        "in": "path",
+                        "required": true,
+                        "description": "The campaign ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "candidate",
+                        "in": "path",
+                        "required": true,
+                        "description": "The candidate ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "maxLength": 2000
+                                    }
+                                },
+                                "required": [
+                                    "message"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`CandidateResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/CandidateResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -8119,19 +9220,20 @@
                 "description": "Candidature : adresse e-mail de test et consentement explicite \u00e0 son partage (\u00a76.2).",
                 "properties": {
                     "testing_email": {
-                        "type": "string",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "format": "email",
+                        "description": "Facultatif seulement pour une campagne Web qui le permet (\u00a78.1).",
                         "maxLength": 254
                     },
                     "consent": {
-                        "enum": [
-                            "yes",
-                            "on",
-                            "1",
-                            1,
-                            "true",
-                            true
-                        ]
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Le consentement porte sur le partage de l'adresse : inutile sans adresse."
                     },
                     "device_id": {
                         "type": [
@@ -8141,10 +9243,42 @@
                         "description": "Appareil facultatif, uniquement parmi ceux du membre."
                     }
                 },
-                "required": [
-                    "testing_email"
-                ],
                 "title": "ApplyRequest"
+            },
+            "AttachmentResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "mime": {
+                        "type": "string"
+                    },
+                    "size": {
+                        "type": "string"
+                    },
+                    "mine": {
+                        "type": "boolean"
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "mime",
+                    "size",
+                    "mine",
+                    "created_at"
+                ],
+                "title": "AttachmentResource"
             },
             "AuditLogResource": {
                 "type": "object",
@@ -8618,6 +9752,12 @@
                                                 ]
                                             },
                                             "maxItems": 6
+                                        },
+                                        "testing_email_optional": {
+                                            "type": [
+                                                "boolean",
+                                                "null"
+                                            ]
                                         }
                                     }
                                 },
@@ -8856,22 +9996,13 @@
                     "waitlist_enabled": {
                         "type": "boolean"
                     },
+                    "testing_email_required": {
+                        "type": "boolean"
+                    },
                     "platform_details": {
                         "type": "array",
                         "items": {
-                            "type": "object",
-                            "properties": {
-                                "platform": {
-                                    "type": "string"
-                                },
-                                "options": {
-                                    "type": "string"
-                                }
-                            },
-                            "required": [
-                                "platform",
-                                "options"
-                            ]
+                            "type": "string"
                         }
                     },
                     "is_mine": {
@@ -8964,6 +10095,60 @@
                                     "started",
                                     "completed"
                                 ]
+                            },
+                            "details": {
+                                "type": "object",
+                                "description": "Indicateurs compl\u00e9mentaires (\u00a711.4), seulement sur la fiche d\u00e9taill\u00e9e.",
+                                "properties": {
+                                    "rejected": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "withdrawn": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "links_viewed": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "in_progress": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "abandoned": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "reports": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "rewards_due": {
+                                        "type": "integer"
+                                    },
+                                    "rewards_paid_declared": {
+                                        "type": "integer"
+                                    },
+                                    "rewards_received": {
+                                        "type": "integer"
+                                    },
+                                    "rewards_contested": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "rejected",
+                                    "withdrawn",
+                                    "links_viewed",
+                                    "in_progress",
+                                    "abandoned",
+                                    "reports",
+                                    "rewards_due",
+                                    "rewards_paid_declared",
+                                    "rewards_received",
+                                    "rewards_contested"
+                                ]
                             }
                         },
                         "required": [
@@ -8995,6 +10180,7 @@
                     "duration_days",
                     "target_devices",
                     "waitlist_enabled",
+                    "testing_email_required",
                     "platform_details",
                     "is_mine",
                     "my_candidacy",
@@ -9386,6 +10572,9 @@
                     "consent": {
                         "type": "boolean"
                     },
+                    "has_testing_email": {
+                        "type": "boolean"
+                    },
                     "reason": {
                         "type": "string"
                     },
@@ -9458,6 +10647,7 @@
                     "member",
                     "device",
                     "consent",
+                    "has_testing_email",
                     "reason",
                     "applied_at",
                     "selected_at",
@@ -9803,6 +10993,12 @@
                             }
                         ]
                     },
+                    "attachments": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AttachmentResource"
+                        }
+                    },
                     "reports": {
                         "type": "array",
                         "items": {
@@ -9827,7 +11023,8 @@
                     "tester",
                     "developer",
                     "participation",
-                    "reward"
+                    "reward",
+                    "attachments"
                 ],
                 "title": "DisputeResource"
             },
@@ -9876,6 +11073,15 @@
                     "can_respond": {
                         "type": "boolean"
                     },
+                    "attachments": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AttachmentResource"
+                        }
+                    },
+                    "can_attach": {
+                        "type": "string"
+                    },
                     "can_withdraw": {
                         "type": "boolean"
                     }
@@ -9893,6 +11099,8 @@
                     "resolved_at",
                     "opened_by_me",
                     "can_respond",
+                    "attachments",
+                    "can_attach",
                     "can_withdraw"
                 ],
                 "title": "DisputeSummaryResource"
@@ -10169,6 +11377,25 @@
                     "reports_count": {
                         "type": "integer"
                     },
+                    "clarification": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "Demande de pr\u00e9cisions du d\u00e9veloppeur, en attente d'un nouveau rapport (\u00a710.4).",
+                        "properties": {
+                            "requested_at": {
+                                "type": "string"
+                            },
+                            "message": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "requested_at",
+                            "message"
+                        ]
+                    },
                     "reward": {
                         "anyOf": [
                             {
@@ -10200,7 +11427,8 @@
                     "disputed_at",
                     "abandoned_at",
                     "reason",
-                    "reports_count"
+                    "reports_count",
+                    "clarification"
                 ],
                 "title": "ParticipationResource"
             },
@@ -11029,6 +12257,13 @@
                     },
                     "reason": {
                         "type": "string"
+                    },
+                    "proofs": {
+                        "type": "array",
+                        "description": "Preuves de paiement jointes par le d\u00e9veloppeur (d\u00e9claratives, non v\u00e9rifi\u00e9es).",
+                        "items": {
+                            "$ref": "#/components/schemas/AttachmentResource"
+                        }
                     }
                 },
                 "required": [
@@ -11041,7 +12276,8 @@
                     "received_at",
                     "contested_at",
                     "cancelled_at",
-                    "reason"
+                    "reason",
+                    "proofs"
                 ],
                 "title": "RewardResource"
             },
@@ -11101,6 +12337,12 @@
                     },
                     "created_at": {
                         "type": "string"
+                    },
+                    "attachments": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AttachmentResource"
+                        }
                     }
                 },
                 "required": [
@@ -11114,7 +12356,8 @@
                     "suggestions",
                     "handled_at",
                     "developer_reply",
-                    "created_at"
+                    "created_at",
+                    "attachments"
                 ],
                 "title": "TestReportResource"
             },
@@ -11449,8 +12692,8 @@
                     }
                 }
             },
-            "AuthorizationException": {
-                "description": "Authorization error",
+            "ModelNotFoundException": {
+                "description": "Not found",
                 "content": {
                     "application/json": {
                         "schema": {
@@ -11468,8 +12711,8 @@
                     }
                 }
             },
-            "ModelNotFoundException": {
-                "description": "Not found",
+            "AuthorizationException": {
+                "description": "Authorization error",
                 "content": {
                     "application/json": {
                         "schema": {

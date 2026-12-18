@@ -8,7 +8,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-/** Activité d'un testeur, pour le développeur : started, report_submitted, completed (déclarations du testeur). */
+/** Activité d'un testeur, pour le développeur : started, report_submitted, completed (déclarations du testeur), inactive (rappel Q5). */
 class DeveloperUpdate extends Notification implements ShouldQueue
 {
     use Queueable;
@@ -20,8 +20,8 @@ class DeveloperUpdate extends Notification implements ShouldQueue
 
     public function via(object $notifiable): array
     {
-        // Seule la fin déclarée appelle une action du développeur (valider ou contester).
-        return $this->event === 'completed' ? ['database', 'mail'] : ['database'];
+        // La fin déclarée (valider ou contester) et un testeur inactif (décider) appellent une action du développeur.
+        return in_array($this->event, ['completed', 'inactive'], true) ? ['database', 'mail'] : ['database'];
     }
 
     public function toMail(object $notifiable): MailMessage

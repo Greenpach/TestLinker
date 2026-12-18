@@ -398,7 +398,8 @@
       "payment.failed": "Votre paiement pour l'offre {{plan}} n'a pas abouti.",
       "report.resolved": "Votre signalement a été examiné : des mesures ont été prises.",
       "report.dismissed": "Votre signalement a été examiné et classé sans suite.",
-      "testing.clarification_requested": "Le développeur de « {{title}} » vous demande des précisions."
+      "testing.clarification_requested": "Le développeur de « {{title}} » vous demande des précisions.",
+      "testing.dev_inactive": "{{username}} n'a pas commencé le test de « {{title}} » : à vous de décider."
     }
   },
   "avatar": {

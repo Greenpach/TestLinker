@@ -31,6 +31,7 @@ return [
         'report_replied' => ['subject' => 'Reply to your report for ":title"', 'body' => 'The developer handled your report on ":title".'],
         'dev_started' => ['subject' => 'A tester started ":title"', 'body' => ':username says they started testing ":title".'],
         'dev_report_submitted' => ['subject' => 'New report for ":title"', 'body' => ':username sent a report on ":title".'],
+        'dev_inactive' => ['subject' => 'A tester has not started ":title"', 'body' => ':username has not declared starting the test of ":title" since the link was sent. Contact them, or free their spot if needed: the platform never does it for you.'],
         'dev_completed' => ['subject' => 'A tester finished ":title"', 'body' => ':username says they finished testing ":title". Validate or contest their participation.'],
         'action' => 'View my test',
     ],

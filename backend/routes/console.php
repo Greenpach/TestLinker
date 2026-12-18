@@ -15,5 +15,8 @@ Schedule::command('billing:maintain')->hourly()->withoutOverlapping();
 // Administration (lot 7) : fin des suspensions datées.
 Schedule::command('moderation:lift-expired')->everyFifteenMinutes()->withoutOverlapping();
 
+// Testeurs qui n'ont pas commencé (lot 9, décision Q5) : un rappel au développeur, jamais de libération automatique.
+Schedule::command('testing:remind-inactive')->dailyAt('09:00')->withoutOverlapping();
+
 // Conservation des données (lot 8, décision Q11) : anonymisation 24 mois après la fin des campagnes.
 Schedule::command('privacy:anonymize')->dailyAt('03:30')->withoutOverlapping();
