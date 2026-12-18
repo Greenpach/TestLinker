@@ -53,6 +53,10 @@ function Manage({ campaign }: { campaign: Campaign }) {
     ['started', owner.stats.started],
     ['completed', owner.stats.completed],
   ] as const
+  // Indicateurs complémentaires (§11.4) ; ceux des récompenses seulement si la campagne en propose.
+  const details = owner.details
+    ? (Object.entries(owner.details) as [keyof typeof owner.details, number][]).filter(([key]) => campaign.reward || !key.startsWith('rewards_'))
+    : []
 
   return (
     <div className="space-y-6">
@@ -126,6 +130,16 @@ function Manage({ campaign }: { campaign: Campaign }) {
             </div>
           ))}
         </dl>
+        {details.length > 0 && (
+          <dl className="mt-2 grid grid-cols-2 gap-2 text-sm sm:grid-cols-5">
+            {details.map(([key, value]) => (
+              <div key={key} className="rounded-lg bg-slate-50 px-3 py-2">
+                <dt className="text-xs text-slate-500">{t(`dev_campaign.details.${key}`)}</dt>
+                <dd className="font-semibold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         <p className="mt-2 text-xs text-slate-500">{t('catalog.declarative_help')}</p>
       </section>
 

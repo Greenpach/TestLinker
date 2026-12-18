@@ -217,16 +217,36 @@ cd /var/www/testlinker && bash deploy/scripts/deploy.sh
 
 Le script met le site en maintenance quelques secondes, installe les dépendances, applique les migrations, recharge les caches et redémarre le worker. La PWA sur Cloudflare Pages se republie seule.
 
-## Fichiers (icônes, avatars)
+## Fichiers (icônes, avatars, pièces jointes)
 
-Au lancement, ils sont stockés sur le disque du serveur (`MEDIA_DISK=public`) et inclus dans la sauvegarde nocturne. Pour passer plus tard à Hetzner Object Storage ou Cloudflare R2 :
+Au lancement, ils sont stockés sur le disque du serveur et inclus dans la sauvegarde nocturne : icônes et avatars publics dans `storage/app/public` (`MEDIA_DISK=public`), pièces jointes **privées** dans `storage/app/private/attachments` (`ATTACHMENTS_DISK=local`). Les pièces jointes ne sont jamais servies directement par Nginx : elles passent par l'API, qui vérifie les droits. Pour passer plus tard à Hetzner Object Storage ou Cloudflare R2 :
 
 ```bash
 composer require league/flysystem-aws-s3-v3
 ```
 
-puis, dans `.env` : `MEDIA_DISK=s3`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_BUCKET`, `AWS_ENDPOINT`, `AWS_URL`, `AWS_USE_PATH_STYLE_ENDPOINT=true`, et copiez les fichiers existants dans le compartiment.
+puis, dans `.env` : `MEDIA_DISK=s3` (et `ATTACHMENTS_DISK` vers un disque S3 **privé**, sans adresse publique), `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_BUCKET`, `AWS_ENDPOINT`, `AWS_URL`, `AWS_USE_PATH_STYLE_ENDPOINT=true`, et copiez les fichiers existants dans le compartiment.
 
 ## Paiement (désactivé)
 
 Tout est gratuit pour le moment (`BILLING_ENABLED=false`). Pour l'activer plus tard, voir `01-conception.md` §6.7.
+
+## Préproduction
+
+Le cahier des charges (§24) prévoit trois environnements : développement (poste local, voir le [README](../README.md)), **préproduction** et production. La préproduction sert à essayer une mise à jour, avec ses migrations, avant la production.
+
+Sur le même serveur, à moindre coût :
+
+| | Production | Préproduction |
+|---|---|---|
+| Dossier | `/var/www/testlinker` | `/var/www/testlinker-preprod` |
+| Adresses | `exemple.com`, `api.exemple.com` | `preprod.exemple.com`, `api-preprod.exemple.com` |
+| Base MySQL | `testlinker` | `testlinker_preprod` (utilisateur MySQL distinct) |
+| `.env` | `APP_ENV=production` | `APP_ENV=staging`, `APP_DEBUG=false`, **`APP_KEY` différente**, `MAIL_MAILER=log` (aucun e-mail réel), `BILLING_ENABLED=false` |
+| Worker | `testlinker-worker` | `testlinker-preprod-worker` (copie du fichier Supervisor, chemins adaptés) |
+| Tâches planifiées | cron de production | même ligne cron, avec le chemin de la préproduction |
+| PWA | branche `main` sur Cloudflare Pages | **aperçu** Cloudflare Pages d'une branche, avec `VITE_API_URL=https://api-preprod.exemple.com` |
+
+Étapes : refaire les sections 2 à 5 et 7 avec ces valeurs, puis protéger la préproduction par **Cloudflare Access** (accès réservé à votre e-mail) pour qu'elle ne soit ni publique ni indexée.
+
+Pour essayer une mise à jour : `cd /var/www/testlinker-preprod && APP_DIR=/var/www/testlinker-preprod BRANCH=<branche> bash deploy/scripts/deploy.sh`, vérifier, puis fusionner et déployer en production. N'y copiez jamais la base de production telle quelle : elle contient des données personnelles.

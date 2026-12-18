@@ -36,6 +36,8 @@ class SendTestLink extends TestingAction
             TestInvitation::query()->where('campaign_candidate_id', $c->id)->whereNull('superseded_at')->update(['superseded_at' => now()]);
             $invitation = new TestInvitation(['test_url' => $url, 'instructions' => $instructions]);
             $invitation->forceFill(['campaign_candidate_id' => $c->id, 'sent_by' => $actor->id, 'sent_at' => now()])->save();
+            // Un nouveau lien relance le délai avant rappel (Q5).
+            $c->forceFill(['inactivity_reminded_at' => null])->saveQuietly();
 
             $participation = TestParticipation::query()->where('campaign_candidate_id', $c->id)->lockForUpdate()->first();
             if ($participation === null) {

@@ -43,7 +43,8 @@ export default function ApplyBox({ campaign }: { campaign: Campaign }) {
 function ApplyForm({ campaign, defaultEmail }: { campaign: Campaign; defaultEmail: string }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
-  const [email, setEmail] = useState(defaultEmail)
+  const required = campaign.testing_email_required
+  const [email, setEmail] = useState(required ? defaultEmail : '')
   const [deviceId, setDeviceId] = useState('')
   const [consent, setConsent] = useState(false)
   const [errors, setErrors] = useState<Record<string, string[]>>({})
@@ -58,7 +59,7 @@ function ApplyForm({ campaign, defaultEmail }: { campaign: Campaign; defaultEmai
     setErrors({})
     setError(null)
     try {
-      await apply.mutateAsync({ testing_email: email.trim(), consent, device_id: deviceId ? Number(deviceId) : null })
+      await apply.mutateAsync({ testing_email: email.trim() || null, consent, device_id: deviceId ? Number(deviceId) : null })
     } catch (err) {
       if (err instanceof ApiError && err.status === 422 && !err.errors.candidacy) setErrors(err.errors)
       else setError(apiErrorMessage(err, t))
@@ -70,13 +71,13 @@ function ApplyForm({ campaign, defaultEmail }: { campaign: Campaign; defaultEmai
       <h2 className="text-base font-semibold">{t('recruitment.form_title')}</h2>
       {error && <Alert>{error}</Alert>}
       <TextField
-        label={t('recruitment.testing_email')}
+        label={required ? t('recruitment.testing_email') : `${t('recruitment.testing_email')} (${t('common.optional')})`}
         type="email"
         autoComplete="email"
-        required
+        required={required}
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        help={t('recruitment.testing_email_help')}
+        help={required ? t('recruitment.testing_email_help') : t('recruitment.testing_email_optional_help')}
         error={errors.testing_email?.[0]}
       />
       <SelectField label={`${t('recruitment.device')} (${t('common.optional')})`} value={deviceId} onChange={(e) => setDeviceId(e.target.value)} error={errors.device_id?.[0]}>
@@ -85,14 +86,16 @@ function ApplyForm({ campaign, defaultEmail }: { campaign: Campaign; defaultEmai
           <option key={d.id} value={d.id}>{[t(`devices.kinds.${d.kind}`, { defaultValue: d.kind }), d.model, d.os_name, d.os_version].filter(Boolean).join(' · ')}</option>
         ))}
       </SelectField>
-      <Checkbox
-        label={t('recruitment.consent', { developer: campaign.developer.username })}
-        checked={consent}
-        onChange={(e) => setConsent(e.target.checked)}
-        error={errors.consent?.[0]}
-      />
+      {(required || email.trim() !== '') && (
+        <Checkbox
+          label={t('recruitment.consent', { developer: campaign.developer.username })}
+          checked={consent}
+          onChange={(e) => setConsent(e.target.checked)}
+          error={errors.consent?.[0]}
+        />
+      )}
       <div className="flex gap-2">
-        <Button type="submit" disabled={!consent || !email.trim() || apply.isPending}>{t('recruitment.submit')}</Button>
+        <Button type="submit" disabled={(required || email.trim() !== '' ? !consent : false) || (required && !email.trim()) || apply.isPending}>{t('recruitment.submit')}</Button>
         <Button type="button" variant="secondary" onClick={() => setOpen(false)}>{t('common.cancel')}</Button>
       </div>
       <p className="text-xs text-slate-500">{t('recruitment.no_auto')}</p>

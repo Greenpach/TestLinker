@@ -9,6 +9,7 @@ use App\Modules\Recruitment\Http\Resources\CandidateResource;
 use App\Modules\Recruitment\Models\CampaignCandidate;
 use App\Modules\Testing\Actions\ConfirmConsoleAdded;
 use App\Modules\Testing\Actions\ReplyToReport;
+use App\Modules\Testing\Actions\RequestClarification;
 use App\Modules\Testing\Actions\ReviewParticipation;
 use App\Modules\Testing\Actions\SendTestLink;
 use App\Modules\Testing\Http\Resources\InvitationResource;
@@ -97,6 +98,15 @@ class TesterManagementController extends Controller
         Gate::authorize('decide', $candidate);
         $reason = $request->validate(['reason' => ['required', 'string', 'max:2000']])['reason'];
         $review->contest($candidate, $request->user(), $reason);
+
+        return $this->show($candidate);
+    }
+
+    public function requestClarification(Request $request, Campaign $campaign, CampaignCandidate $candidate, RequestClarification $ask): CandidateResource
+    {
+        Gate::authorize('decide', $candidate);
+        $message = $request->validate(['message' => ['required', 'string', 'max:2000']])['message'];
+        $ask($candidate, $request->user(), $message);
 
         return $this->show($candidate);
     }

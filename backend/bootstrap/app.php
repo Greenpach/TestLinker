@@ -9,6 +9,7 @@ use App\Modules\Billing\Http\EnsureBillingEnabled;
 use App\Modules\Catalog\Console\AnonymizeExpiredCampaignsCommand;
 use App\Modules\Moderation\Console\GrantRoleCommand;
 use App\Modules\Moderation\Console\LiftExpiredSanctionsCommand;
+use App\Modules\Testing\Console\RemindInactiveTestersCommand;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -28,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         LiftExpiredSanctionsCommand::class,
         GrantRoleCommand::class,
         AnonymizeExpiredCampaignsCommand::class,
+        RemindInactiveTestersCommand::class,
     ])
     ->withMiddleware(function (Middleware $middleware): void {
         // Sanctum SPA : sessions + CSRF pour les requêtes venant de la PWA.

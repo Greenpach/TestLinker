@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { http } from '../../lib/api'
 import type { Paginated } from '../../lib/types'
-import type { AdminMember, AdminPlan, AdminReport, AuditLogEntry, Dashboard, ReportStatus, StaffRole } from './types'
+import type { AdminCategory, AdminMember, AdminPlan, PlatformSettings, AdminReport, AuditLogEntry, Dashboard, ReportStatus, StaffRole } from './types'
 
 const qs = (params: Record<string, string | number | boolean | undefined | null>) => {
   const search = new URLSearchParams()
@@ -99,4 +99,50 @@ export function useUpdatePlan() {
 
 export function useAuditLogs(filters: { action: string; actor: string; page: number }) {
   return useQuery({ queryKey: ['admin', 'audit', filters], queryFn: () => http.get<Paginated<AuditLogEntry>>(`/admin/audit-logs${qs(filters)}`) })
+}
+
+export function useAdminCategories() {
+  return useQuery({ queryKey: ['admin', 'categories'], queryFn: async () => (await http.get<{ data: AdminCategory[] }>('/admin/categories')).data })
+}
+
+export function useSaveCategory() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (c: AdminCategory) => {
+      const body = { slug: c.slug, name_fr: c.name_fr, name_en: c.name_en, sort: c.sort }
+      return c.id === 0
+        ? (await http.post<{ data: AdminCategory }>('/admin/categories', body)).data
+        : (await http.put<{ data: AdminCategory }>(`/admin/categories/${c.id}`, body)).data
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ['admin', 'categories'] })
+      void qc.invalidateQueries({ queryKey: ['categories'] })
+    },
+  })
+}
+
+export function useDeleteCategory() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (id: number) => http.delete<void>(`/admin/categories/${id}`),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ['admin', 'categories'] })
+      void qc.invalidateQueries({ queryKey: ['categories'] })
+    },
+  })
+}
+
+export function useAdminSettings() {
+  return useQuery({ queryKey: ['admin', 'settings'], queryFn: async () => (await http.get<{ data: PlatformSettings }>('/admin/settings')).data })
+}
+
+export function useUpdateSettings() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (s: PlatformSettings) => (await http.put<{ data: PlatformSettings }>('/admin/settings', s)).data,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ['admin', 'settings'] })
+      void qc.invalidateQueries({ queryKey: ['legal'] })
+    },
+  })
 }

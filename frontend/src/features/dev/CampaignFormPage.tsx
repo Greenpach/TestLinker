@@ -200,6 +200,13 @@ function CampaignForm({ campaign, apps, defaultApp }: { campaign?: Campaign; app
                       {SYSTEMS.map((s) => <Checkbox key={s} label={s} value={s} {...register('web.operating_systems')} />)}
                     </div>
                   </fieldset>
+                  {!android && !ios && (
+                    <Checkbox
+                      label={t('campaign_form.testing_email_optional')}
+                      error={err('web.testing_email_optional')}
+                      {...register('web.testing_email_optional')}
+                    />
+                  )}
                   <TextArea
                     label={`${t('campaign_form.demo_credentials')} (${t('common.optional')})`}
                     help={t('campaign_form.demo_credentials_help')}

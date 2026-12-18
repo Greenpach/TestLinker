@@ -55,11 +55,39 @@ export interface AdminReport {
 }
 
 export interface Dashboard {
-  users: { total: number; new_7d: number; suspended: number; banned: number }
-  campaigns: { pending_moderation: number; public: number; suspended: number }
+  users: {
+    total: number
+    new_7d: number
+    suspended: number
+    banned: number
+    active_30d: number
+    developers_active: number
+    testers_active: number
+  }
+  applications: number
+  campaigns: { pending_moderation: number; public: number; suspended: number; in_progress: number; completed: number }
+  recruitment: { candidacies: number; selected: number; tests_started: number; tests_completed: number }
   reports_open: number
   disputes_open: number
   billing?: { premium_active: number; revenue_30d: { currency: string; amount: string; payments: number }[] }
+}
+
+export interface AdminCategory {
+  id: number
+  slug: string
+  name_fr: string
+  name_en: string
+  sort: number
+  applications: number
+}
+
+export interface PlatformSettings {
+  registrations_open: boolean
+  contact_email: string | null
+  terms_fr: string | null
+  terms_en: string | null
+  privacy_fr: string | null
+  privacy_en: string | null
 }
 
 export interface StaffRole {

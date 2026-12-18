@@ -13,14 +13,18 @@ use App\Modules\Community\Http\Controllers\ReportController;
 use App\Modules\Identity\Http\Controllers\AuthController;
 use App\Modules\Identity\Http\Controllers\DeviceController;
 use App\Modules\Identity\Http\Controllers\EmailVerificationController;
+use App\Modules\Identity\Http\Controllers\LegalController;
 use App\Modules\Identity\Http\Controllers\MeController;
 use App\Modules\Identity\Http\Controllers\PasswordResetController;
 use App\Modules\Identity\Http\Controllers\PublicProfileController;
+use App\Modules\Identity\Http\Controllers\SessionController;
 use App\Modules\Moderation\Http\Controllers\AuditLogController;
+use App\Modules\Moderation\Http\Controllers\CategoryAdminController;
 use App\Modules\Moderation\Http\Controllers\DashboardController;
 use App\Modules\Moderation\Http\Controllers\MemberController;
 use App\Modules\Moderation\Http\Controllers\PlanAdminController;
 use App\Modules\Moderation\Http\Controllers\ReportModerationController;
+use App\Modules\Moderation\Http\Controllers\SettingsController;
 use App\Modules\Moderation\Http\Controllers\StaffController;
 use App\Modules\Notifications\Http\Controllers\NotificationController;
 use App\Modules\Recruitment\Http\Controllers\CandidacyController;
@@ -30,6 +34,7 @@ use App\Modules\Rewards\Http\Controllers\DisputeModerationController;
 use App\Modules\Rewards\Http\Controllers\RewardController;
 use App\Modules\Testing\Http\Controllers\MyTestController;
 use App\Modules\Testing\Http\Controllers\TesterManagementController;
+use App\Support\Attachments\AttachmentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -64,6 +69,11 @@ Route::prefix('v1')->group(function () {
         Route::put('password', [MeController::class, 'updatePassword'])->middleware('throttle:sensitive');
         Route::delete('/', [MeController::class, 'destroy'])->middleware('throttle:sensitive');
 
+        // Sessions ouvertes (lot 9).
+        Route::get('sessions', [SessionController::class, 'index']);
+        Route::delete('sessions', [SessionController::class, 'destroyOthers'])->middleware('throttle:sensitive');
+        Route::delete('sessions/{key}', [SessionController::class, 'destroy'])->where('key', '[a-f0-9]{32}')->middleware('throttle:sensitive');
+
         Route::get('devices', [DeviceController::class, 'index']);
         Route::post('devices', [DeviceController::class, 'store']);
         Route::put('devices/{device}', [DeviceController::class, 'update'])->whereNumber('device');
@@ -85,6 +95,7 @@ Route::prefix('v1')->group(function () {
             Route::post('participation/complete', [MyTestController::class, 'complete']);
             Route::get('reports', [MyTestController::class, 'reports']);
             Route::post('reports', [MyTestController::class, 'submitReport'])->middleware('throttle:content');
+            Route::post('reports/{report}/attachments', [AttachmentController::class, 'forReport'])->whereNumber('report')->middleware('throttle:uploads');
 
             // Ma récompense (lot 5) : réception confirmée ou contestée (ouvre un litige).
             Route::post('reward/received', [RewardController::class, 'confirmReceived']);
@@ -138,9 +149,11 @@ Route::prefix('v1')->group(function () {
                 Route::post('reports/{report}/reply', [TesterManagementController::class, 'replyReport'])->whereNumber('report');
                 Route::post('participation/validate', [TesterManagementController::class, 'validateParticipation']);
                 Route::post('participation/contest', [TesterManagementController::class, 'contestParticipation']);
+                Route::post('participation/request-details', [TesterManagementController::class, 'requestClarification'])->middleware('throttle:content');
 
                 // Récompense (lot 5) : le développeur déclare l'avoir payée, hors de la plateforme.
                 Route::post('reward/paid', [RewardController::class, 'declarePaid']);
+                Route::post('reward/proof', [AttachmentController::class, 'forReward'])->middleware('throttle:uploads');
             });
         });
 
@@ -152,6 +165,10 @@ Route::prefix('v1')->group(function () {
         // Litiges : les deux parties (lot 5).
         Route::post('disputes/{dispute}/respond', [DisputeController::class, 'respond'])->whereNumber('dispute');
         Route::post('disputes/{dispute}/withdraw', [DisputeController::class, 'withdraw'])->whereNumber('dispute');
+        Route::post('disputes/{dispute}/attachments', [AttachmentController::class, 'forDispute'])->whereNumber('dispute')->middleware('throttle:uploads');
+
+        // Pièces jointes (lot 9) : téléchargement réservé aux parties concernées et aux modérateurs des litiges.
+        Route::get('attachments/{attachment}', [AttachmentController::class, 'download'])->whereNumber('attachment');
 
         // Signalements (lot 5) ; traités par les modérateurs dans /admin/reports (lot 7).
         Route::post('reports', [ReportController::class, 'store'])->middleware('throttle:content');
@@ -212,6 +229,18 @@ Route::prefix('v1')->group(function () {
         });
 
         Route::get('audit-logs', [AuditLogController::class, 'index'])->middleware('permission:audit.view');
+
+        // Lot 9 : catégories et paramètres.
+        Route::middleware('permission:categories.manage')->whereNumber('category')->group(function () {
+            Route::get('categories', [CategoryAdminController::class, 'index']);
+            Route::post('categories', [CategoryAdminController::class, 'store']);
+            Route::put('categories/{category}', [CategoryAdminController::class, 'update']);
+            Route::delete('categories/{category}', [CategoryAdminController::class, 'destroy']);
+        });
+        Route::middleware('permission:settings.manage')->group(function () {
+            Route::get('settings', [SettingsController::class, 'show']);
+            Route::put('settings', [SettingsController::class, 'update']);
+        });
     });
 
     // --- Public -----------------------------------------------------------
@@ -221,6 +250,7 @@ Route::prefix('v1')->group(function () {
         ->where('provider', '[a-z]+')->middleware(['billing', 'throttle:webhooks'])->name('billing.webhook');
     Route::get('profiles/{username}', [PublicProfileController::class, 'show']);
     Route::get('categories', [CategoryController::class, 'index']);
+    Route::get('legal/{page}', [LegalController::class, 'show'])->whereIn('page', ['terms', 'privacy']);
     Route::get('campaigns', [CampaignController::class, 'index']);
     Route::get('campaigns/{campaign}', [CampaignController::class, 'show'])->whereNumber('campaign');
     Route::get('applications/{application}', [ApplicationController::class, 'show'])->whereNumber('application');

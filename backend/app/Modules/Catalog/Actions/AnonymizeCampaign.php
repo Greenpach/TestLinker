@@ -3,6 +3,7 @@
 namespace App\Modules\Catalog\Actions;
 
 use App\Modules\Catalog\Models\Campaign;
+use App\Support\Attachments\AttachmentStore;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -42,6 +43,21 @@ class AnonymizeCampaign
                     ->where(fn ($q) => $q->where('disputable_type', 'test_participation')->whereIn('disputable_id', $participationIds))
                     ->orWhere(fn ($q) => $q->where('disputable_type', 'reward_record')->whereIn('disputable_id', $rewardIds)))
                 ->update(['reason' => '', 'response' => null, 'resolution' => null]);
+
+            // Pièces jointes (lot 9) : lignes et fichiers supprimés.
+            $reportIds = DB::table('test_reports')->whereIn('participation_id', $participationIds)->pluck('id');
+            $disputeIds = DB::table('disputes')
+                ->where(fn ($q) => $q
+                    ->where(fn ($q) => $q->where('disputable_type', 'test_participation')->whereIn('disputable_id', $participationIds))
+                    ->orWhere(fn ($q) => $q->where('disputable_type', 'reward_record')->whereIn('disputable_id', $rewardIds)))
+                ->pluck('id');
+            $attachments = DB::table('attachments')->where(fn ($q) => $q
+                ->where(fn ($q) => $q->where('attachable_type', 'test_report')->whereIn('attachable_id', $reportIds))
+                ->orWhere(fn ($q) => $q->where('attachable_type', 'reward_record')->whereIn('attachable_id', $rewardIds))
+                ->orWhere(fn ($q) => $q->where('attachable_type', 'dispute')->whereIn('attachable_id', $disputeIds)));
+            $paths = (clone $attachments)->pluck('path');
+            $attachments->delete();
+            DB::afterCommit(fn () => AttachmentStore::deleteFiles($paths));
 
             $conversationIds = DB::table('conversations')->whereIn('campaign_candidate_id', $candidateIds)->pluck('id');
             DB::table('messages')->whereIn('conversation_id', $conversationIds)->update(['body' => '']);

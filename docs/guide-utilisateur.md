@@ -20,6 +20,10 @@ La langue (français ou anglais) se change en haut de l'écran.
 
 Votre adresse e-mail n'est jamais affichée sur votre profil public. Vous pouvez supprimer votre compte à tout moment depuis **Mon compte**.
 
+Dans **Mon compte → Sécurité**, la liste des **sessions ouvertes** montre où vous êtes connecté. Fermez celles que vous ne reconnaissez pas, puis changez votre mot de passe.
+
+Les **conditions d'utilisation** et la **politique de confidentialité** sont accessibles en bas de chaque page.
+
 ---
 
 ## Je teste des applications
@@ -30,6 +34,8 @@ Dans le catalogue (page d'accueil), cherchez par mot-clé, plateforme, catégori
 
 - indiquez l'**adresse e-mail de test** (celle de votre compte Google Play ou Apple, par exemple) ; elle peut être différente de celle de votre compte ;
 - cochez le consentement : cette adresse ne sera visible que par ce développeur, et seulement s'il vous sélectionne.
+
+Pour une campagne uniquement Web, le développeur peut rendre l'e-mail de test **facultatif** : le test se fait alors directement dans le navigateur.
 
 ### 2. Suivre ses candidatures
 
@@ -52,14 +58,14 @@ Ouvrez **Mes candidatures → Ouvrir mon espace de test** :
 
 1. Affichez votre **lien de test** privé et suivez les instructions.
 2. Cliquez sur **J'ai commencé le test**.
-3. Envoyez des **rapports** (bug, avis, suggestion) au fil du test. Signaler un bug ne fait jamais baisser votre note.
+3. Envoyez des **rapports** (bug, avis, suggestion) au fil du test. Signaler un bug ne fait jamais baisser votre note. Vous pouvez joindre jusqu'à **3 fichiers** par rapport (capture d'écran, PDF ou texte, 5 Mo au plus) ; seuls vous et le développeur y avez accès.
 4. Cliquez sur **J'ai terminé le test**. Pour Android, un compteur indicatif de 14 jours vous aide à tenir la durée demandée par Google.
 
-Le développeur valide ensuite votre participation, ou la conteste avec un motif.
+Le développeur peut vous **demander des précisions** : vous êtes prévenu par e-mail, et vous répondez en envoyant un nouveau rapport. Il valide ensuite votre participation, ou la conteste avec un motif.
 
 ### 4. Récompense
 
-Si la campagne annonce une récompense, elle devient **due** à la validation. Le développeur la paie **en dehors de TestLinker**, puis le déclare. Confirmez la réception, ou contestez-la : un litige s'ouvre et un modérateur tranche.
+Si la campagne annonce une récompense, elle devient **due** à la validation. Le développeur la paie **en dehors de TestLinker**, puis le déclare. Il peut joindre une preuve de paiement. Confirmez la réception, ou contestez-la : un litige s'ouvre et un modérateur tranche. Chaque partie peut joindre des justificatifs au litige tant qu'il est ouvert.
 
 ### 5. Réputation
 
@@ -79,6 +85,8 @@ Dans **Espace développeur** :
 
 Modifier une campagne publiée la renvoie en modération ; les tests en cours continuent.
 
+Pour une campagne **uniquement Web**, vous pouvez rendre l'e-mail de test facultatif, si votre test ne demande pas d'inviter les testeurs.
+
 ### 2. Choisir ses testeurs
 
 Ouvrez la campagne, section **Candidats** : sélectionnez ou refusez chaque candidat. Personne n'est sélectionné automatiquement. Quand toutes les places sont prises, la campagne passe en « Recrutement complet » et les candidatures en attente passent en liste d'attente. Annuler une sélection ou revenir sur un refus demande un motif.
@@ -93,7 +101,11 @@ Pour chaque testeur sélectionné :
 
 ### 4. Suivre et valider
 
-Les **sept indicateurs** de la campagne restent séparés : candidatures, sélectionnés, ajoutés à la console, liens envoyés, tests commencés, tests terminés, liste d'attente. Lisez et répondez aux rapports, puis **validez** chaque participation ou **contestez-la** avec un motif. Si une récompense est due, déclarez-la payée une fois le paiement fait.
+Les **sept indicateurs** de la campagne restent séparés : candidatures, sélectionnés, ajoutés à la console, liens envoyés, tests commencés, tests terminés, liste d'attente. En dessous, d'autres compteurs : candidatures refusées et retirées, liens consultés, tests en cours et abandonnés, rapports reçus et, s'il y a une récompense, récompenses dues, payées, reçues et contestées.
+
+Lisez et répondez aux rapports, **demandez des précisions** si besoin, puis **validez** chaque participation ou **contestez-la** avec un motif. Si une récompense est due, déclarez-la payée une fois le paiement fait, et joignez si vous le souhaitez une preuve (masquez d'abord les numéros de compte).
+
+Si un testeur n'a pas déclaré le début du test quelques jours après l'envoi du lien (7 par défaut, réglable dans la campagne), vous recevez **un rappel par e-mail**. La plateforme ne libère jamais sa place toute seule : à vous de le relancer ou d'annuler sa sélection.
 
 ### 5. Messagerie
 

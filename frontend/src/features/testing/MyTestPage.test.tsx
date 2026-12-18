@@ -10,7 +10,7 @@ const candidacy: Candidacy = {
   id: 5, status: 'link_sent', queue_position: 1, testing_email: 't@example.com', device: null, reason: null,
   applied_at: '2026-12-01T00:00:00Z', selected_at: '2026-12-02T00:00:00Z', rejected_at: null, withdrawn_at: null,
   console_added_at: '2026-12-03T00:00:00Z', has_test_link: true, link_sent_at: '2026-12-03T00:00:00Z',
-  participation: { status: 'not_started', started_at: null, completed_at: null, validated_at: null, disputed_at: null, abandoned_at: null, reason: null, reports_count: 0 },
+  participation: { status: 'not_started', started_at: null, completed_at: null, validated_at: null, disputed_at: null, abandoned_at: null, reason: null, reports_count: 0, clarification: null },
   campaign: { id: 7, title: 'Bêta', status: 'published', platforms: ['android'], application: { name: 'Budget', icon_url: null } },
 }
 

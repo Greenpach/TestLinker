@@ -24,8 +24,10 @@ describe('RegisterPage', () => {
     for (const label of ['Pseudonyme', 'Adresse e-mail', 'Mot de passe', 'Confirmer le mot de passe', 'Pays']) {
       expect(screen.getByLabelText(label)).toBeInTheDocument()
     }
-    expect(screen.getByLabelText("J'accepte les conditions d'utilisation")).toBeInTheDocument()
-    expect(screen.getByLabelText("J'accepte la politique de confidentialité")).toBeInTheDocument()
+    expect(screen.getByLabelText(/J'accepte les conditions d'utilisation/)).toBeInTheDocument()
+    expect(screen.getByLabelText(/J'accepte la politique de confidentialité/)).toBeInTheDocument()
+    // Les textes sont lisibles avant d'accepter (§17.4).
+    expect(screen.getAllByRole('link', { name: 'lire' }).map((a) => a.getAttribute('href'))).toEqual(['/terms', '/privacy'])
   })
 
   it("n'envoie rien au serveur si le formulaire est invalide", async () => {

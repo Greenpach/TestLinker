@@ -2,6 +2,7 @@
 
 namespace App\Modules\Rewards\Http\Resources;
 
+use App\Support\Attachments\AttachmentResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -21,6 +22,8 @@ class RewardResource extends JsonResource
             'contested_at' => $this->contested_at?->toIso8601ZuluString(),
             'cancelled_at' => $this->cancelled_at?->toIso8601ZuluString(),
             'reason' => $this->status_reason,
+            // Preuves de paiement jointes par le développeur (déclaratives, non vérifiées).
+            'proofs' => AttachmentResource::collection($this->attachments),
         ];
     }
 }

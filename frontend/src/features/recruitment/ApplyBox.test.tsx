@@ -16,7 +16,7 @@ const campaign = {
   application: { id: 3, name: 'Budget', icon_url: null, category: { id: 1, slug: 'finance', name: 'Finance' } },
   developer: { username: 'demo_dev' }, capacity: 2, stats: { selected: 0, console_added: 0, started: 0 }, reward: null,
   target_countries: [], apply_deadline: null, published_at: null, instructions: null, version_to_test: null, duration_days: 14,
-  target_devices: [], waitlist_enabled: true, platform_details: [], is_mine: false, my_candidacy: null,
+  target_devices: [], waitlist_enabled: true, testing_email_required: true, platform_details: [], is_mine: false, my_candidacy: null,
 } as Campaign
 
 describe('ApplyBox', () => {
@@ -61,6 +61,18 @@ describe('ApplyBox', () => {
     await user.click(submit)
 
     await vi.waitFor(() => expect(posted).toEqual({ testing_email: 'compte@example.com', consent: true, device_id: null }))
+  })
+
+  it("campagne Web à e-mail facultatif : candidature sans adresse ni consentement", async () => {
+    const user = userEvent.setup()
+    renderBox({ ...campaign, platforms: ['web'], testing_email_required: false })
+
+    await user.click(await screen.findByRole('button', { name: 'Candidater pour tester' }))
+    expect(screen.getByLabelText(/Adresse e-mail de test \(facultatif\)/)).toHaveValue('')
+    expect(screen.queryByLabelText(/partagée avec demo_dev/)).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Envoyer ma candidature' }))
+
+    await vi.waitFor(() => expect(posted).toEqual({ testing_email: null, consent: false, device_id: null }))
   })
 
   it('affiche le statut de ma candidature au lieu du formulaire', async () => {

@@ -108,6 +108,7 @@ export interface PlatformOptions {
   expires_on?: string
   browsers?: string[]
   operating_systems?: string[]
+  testing_email_optional?: boolean
 }
 
 export interface Campaign extends CampaignSummary {
@@ -116,6 +117,8 @@ export interface Campaign extends CampaignSummary {
   duration_days: number
   target_devices: string[]
   waitlist_enabled: boolean
+  /** Faux pour une campagne uniquement Web qui rend l'e-mail de test facultatif (§8.1). */
+  testing_email_required: boolean
   platform_details: { platform: Platform; options: PlatformOptions }[]
   is_mine: boolean
   my_candidacy: { id: number; status: CandidateStatus } | null
@@ -133,7 +136,22 @@ export interface Campaign extends CampaignSummary {
       started: number
       completed: number
     }
+    /** Indicateurs complémentaires (§11.4), sur la fiche détaillée seulement. */
+    details?: CampaignDetailStats
   }
+}
+
+export interface CampaignDetailStats {
+  rejected: number
+  withdrawn: number
+  links_viewed: number
+  in_progress: number
+  abandoned: number
+  reports: number
+  rewards_due: number
+  rewards_paid_declared: number
+  rewards_received: number
+  rewards_contested: number
 }
 
 export interface Paginated<T> {
@@ -175,7 +193,7 @@ export interface Candidacy {
   id: number
   status: CandidateStatus
   queue_position: number
-  testing_email: string
+  testing_email: string | null
   device: DeviceSummary | null
   reason: string | null
   applied_at: string
@@ -204,6 +222,7 @@ export interface Candidate {
   member: { username: string | null; avatar_url: string | null; country_code: string | null }
   device: DeviceSummary | null
   consent: boolean
+  has_testing_email: boolean
   reason: string | null
   applied_at: string
   selected_at: string | null
@@ -216,6 +235,16 @@ export interface Candidate {
 
 export type ParticipationStatus = 'not_started' | 'started' | 'feedback_submitted' | 'completed' | 'validated' | 'disputed' | 'abandoned' | 'rejected'
 
+/** Pièce jointe privée : téléchargeable seulement par les parties concernées (lot 9). */
+export interface Attachment {
+  id: number
+  name: string
+  mime: string
+  size: number
+  mine: boolean
+  created_at: string
+}
+
 export interface Participation {
   status: ParticipationStatus
   started_at: string | null
@@ -225,6 +254,8 @@ export interface Participation {
   abandoned_at: string | null
   reason: string | null
   reports_count: number
+  /** Demande de précisions du développeur, en attente d'un nouveau rapport (§10.4). */
+  clarification: { requested_at: string; message: string } | null
   reward?: RewardRecord | null
   dispute?: DisputeSummary | null
 }
@@ -243,6 +274,8 @@ export interface RewardRecord {
   contested_at: string | null
   cancelled_at: string | null
   reason: string | null
+  /** Preuves de paiement jointes par le développeur (déclaratives). */
+  proofs: Attachment[]
 }
 
 export type DisputeStatus = 'open' | 'resolved' | 'withdrawn'
@@ -263,6 +296,8 @@ export interface DisputeSummary {
   opened_by_me: boolean
   can_respond: boolean
   can_withdraw: boolean
+  attachments: Attachment[]
+  can_attach: boolean
 }
 
 /** Un litige vu par un modérateur. */
@@ -285,6 +320,7 @@ export interface ModerationDispute {
   participation: Participation
   reward: RewardRecord | null
   reports?: TestReport[]
+  attachments: Attachment[]
 }
 
 export interface Conversation {
@@ -331,6 +367,7 @@ export interface TestReport {
   handled_at: string | null
   developer_reply: string | null
   created_at: string
+  attachments: Attachment[]
 }
 
 // --- Abonnements (lot 6) ---------------------------------------------------------

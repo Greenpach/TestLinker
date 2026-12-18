@@ -21,7 +21,7 @@ export interface CampaignFormValues {
   inactivity_reminder_days: number
   android: { enabled: boolean; track: string }
   ios: { enabled: boolean; invite_mode: string; build_number: string; expires_on: string }
-  web: { enabled: boolean; browsers: string[]; operating_systems: string[]; demo_credentials: string }
+  web: { enabled: boolean; browsers: string[]; operating_systems: string[]; demo_credentials: string; testing_email_optional: boolean }
   reward_enabled: boolean
   reward_amount: string
   reward_currency: string
@@ -60,6 +60,7 @@ export function toFormValues(campaign?: Campaign, applicationId?: number): Campa
       browsers: web?.options.browsers ?? [],
       operating_systems: web?.options.operating_systems ?? [],
       demo_credentials: campaign?.owner?.demo_credentials.web ?? '',
+      testing_email_optional: !!web?.options.testing_email_optional,
     },
     reward_enabled: !!campaign?.reward,
     reward_amount: campaign?.reward?.amount ?? '',
@@ -85,7 +86,12 @@ export function toPayload(v: CampaignFormValues, creating: boolean): { input: Ca
   if (v.web.enabled) {
     platforms.push({
       platform: 'web',
-      options: { browsers: v.web.browsers, operating_systems: v.web.operating_systems },
+      options: {
+        browsers: v.web.browsers,
+        operating_systems: v.web.operating_systems,
+        // Seulement pour une campagne uniquement Web (§8.1).
+        testing_email_optional: v.web.testing_email_optional && !v.android.enabled && !v.ios.enabled,
+      },
       demo_credentials: blank(v.web.demo_credentials) ?? null,
     })
   }

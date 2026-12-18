@@ -8,6 +8,7 @@ import BlocksSection from './BlocksSection'
 import DevicesSection from './DevicesSection'
 import ProfileForm from './ProfileForm'
 import SecuritySection from './SecuritySection'
+import SessionsSection from './SessionsSection'
 
 type Tab = 'profile' | 'devices' | 'security' | 'blocks'
 
@@ -52,7 +53,12 @@ export default function AccountPage() {
             </>
           )}
           {tab === 'devices' && <DevicesSection />}
-          {tab === 'security' && <SecuritySection />}
+          {tab === 'security' && (
+            <>
+              <SecuritySection />
+              <SessionsSection />
+            </>
+          )}
           {tab === 'blocks' && <BlocksSection />}
         </div>
       </Card>

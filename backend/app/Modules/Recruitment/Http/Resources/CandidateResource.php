@@ -29,6 +29,7 @@ class CandidateResource extends JsonResource
             ],
             'device' => $this->device ? DeviceSummary::from($this->device) : null,
             'consent' => $this->consent_at !== null,
+            'has_testing_email' => $this->testing_email !== null,
             'reason' => $this->status_reason,
             'applied_at' => $this->applied_at?->toIso8601ZuluString(),
             'selected_at' => $this->selected_at?->toIso8601ZuluString(),

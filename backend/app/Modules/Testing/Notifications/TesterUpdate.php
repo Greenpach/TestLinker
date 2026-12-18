@@ -16,7 +16,7 @@ class TesterUpdate extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    private const MAILED = ['link_sent', 'link_resent', 'validated', 'contested'];
+    private const MAILED = ['link_sent', 'link_resent', 'validated', 'contested', 'clarification_requested'];
 
     public function __construct(
         public readonly CampaignCandidate $candidate,

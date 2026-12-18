@@ -6,13 +6,13 @@ describe('formulaire de campagne', () => {
     const values = toFormValues(undefined, 3)
     values.title = 'Test'
     values.android.enabled = true
-    values.web = { enabled: true, browsers: ['chrome'], operating_systems: [], demo_credentials: ' demo / secret ' }
+    values.web = { enabled: true, browsers: ['chrome'], operating_systems: [], demo_credentials: ' demo / secret ', testing_email_optional: true }
     values.target_devices = 'Pixel 8\n\n  Android 14  '
     values.reward_amount = '10'
     const { input, order } = toPayload(values, true)
     expect(order).toEqual(['android', 'web'])
     expect(input.application_id).toBe(3)
-    expect(input.platforms[1]).toEqual({ platform: 'web', options: { browsers: ['chrome'], operating_systems: [] }, demo_credentials: 'demo / secret' })
+    expect(input.platforms[1]).toEqual({ platform: 'web', options: { browsers: ['chrome'], operating_systems: [], testing_email_optional: false }, demo_credentials: 'demo / secret' })
     expect(input.target_devices).toEqual(['Pixel 8', 'Android 14'])
     expect(input.reward_amount).toBeNull()
   })

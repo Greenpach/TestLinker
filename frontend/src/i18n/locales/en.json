@@ -299,7 +299,8 @@
     "save_draft": "Save draft",
     "saved": "Draft saved.",
     "remoderation_warning": "This campaign is published: saving will send it back to moderation and remove it from the catalogue during the review. Your testers and their tests are not affected.",
-    "save_and_resubmit": "Save and resubmit for moderation"
+    "save_and_resubmit": "Save and resubmit for moderation",
+    "testing_email_optional": "Make the testing email optional (web-only campaign)"
   },
   "dev_campaign": {
     "back": "Back to developer space",
@@ -324,7 +325,19 @@
     "stats_completed": "Tests completed",
     "public_page": "View public page",
     "not_editable": "This campaign cannot be edited in its current state.",
-    "pending_edit_info": "Moderation is reviewing your change. The campaign is removed from the catalogue during the review; tests already under way continue."
+    "pending_edit_info": "Moderation is reviewing your change. The campaign is removed from the catalogue during the review; tests already under way continue.",
+    "details": {
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn",
+      "links_viewed": "Links viewed",
+      "in_progress": "Tests in progress",
+      "abandoned": "Tests abandoned",
+      "reports": "Reports received",
+      "rewards_due": "Rewards due",
+      "rewards_paid_declared": "Payments declared",
+      "rewards_received": "Receipts confirmed",
+      "rewards_contested": "Rewards contested"
+    }
   },
   "moderation": {
     "title": "Campaign moderation",
@@ -384,7 +397,9 @@
       "subscription.expired": "Your {{plan}} subscription has ended.",
       "payment.failed": "Your payment for the {{plan}} plan did not go through.",
       "report.resolved": "Your report was reviewed: action has been taken.",
-      "report.dismissed": "Your report was reviewed and dismissed."
+      "report.dismissed": "Your report was reviewed and dismissed.",
+      "testing.clarification_requested": "The developer of \"{{title}}\" asks you for details.",
+      "testing.dev_inactive": "{{username}} has not started the test of \"{{title}}\": your call."
     }
   },
   "avatar": {
@@ -467,7 +482,8 @@
       "deselect": "{{username}}'s selection cancelled. The place is free.",
       "restore": "{{username}} is back on the waiting list."
     },
-    "capacity_reached": "All places are taken. Cancel a selection before making another."
+    "capacity_reached": "All places are taken. Cancel a selection before making another.",
+    "testing_email_optional_help": "This test runs in the browser: the address is only needed if the developer must send you access."
   },
   "testing": {
     "back": "Back to my applications",
@@ -553,8 +569,16 @@
       "console_added": "Console addition recorded.",
       "link_sent": "Link sent. The tester has been notified.",
       "validated": "Participation validated.",
-      "contested": "Participation contested."
-    }
+      "contested": "Participation contested.",
+      "details_requested": "Your request for details was sent to the tester."
+    },
+    "no_testing_email": "This candidate gave no testing email (optional for this web campaign).",
+    "request_details": "Ask for details",
+    "request_details_label": "Your question to the tester",
+    "request_details_help": "The tester is notified by email and replies by sending a new report. The participation status does not change.",
+    "request_details_send": "Send the question",
+    "details_pending": "Details requested on {{date}}:",
+    "details_asked": "The developer asks you for details. Reply by sending a new report."
   },
   "participation_status": {
     "not_started": "Not started",
@@ -782,7 +806,9 @@
       "members": "Members",
       "staff": "Team",
       "plans": "Plans",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "categories": "Categories",
+      "settings": "Settings"
     },
     "previous": "Previous",
     "next": "Next",
@@ -824,7 +850,19 @@
       "premium_active": "Premium subscribers",
       "revenue_30d": "Confirmed payments (30 days)",
       "revenue_30d_count_one": "{{count}} confirmed payment (30 days)",
-      "revenue_30d_count_other": "{{count}} confirmed payments (30 days)"
+      "revenue_30d_count_other": "{{count}} confirmed payments (30 days)",
+      "users_active": "Active (30 days)",
+      "developers_active": "Active developers",
+      "testers_active": "Active testers",
+      "campaigns_in_progress": "Testing in progress",
+      "campaigns_completed": "Completed",
+      "applications": "Apps",
+      "recruitment": "Recruitment and tests",
+      "candidacies": "Applications received",
+      "selected": "Candidates selected",
+      "tests_started": "Tests started",
+      "tests_completed": "Tests validated",
+      "declarative": "Tests started are declared by testers: the platform does not check them in Google Play or TestFlight. Active developers and testers: on a campaign that is recruiting or testing."
     },
     "members": {
       "search": "Search",
@@ -938,6 +976,55 @@
         "campaign_draft": "Changes requested",
         "campaign_suspended": "Campaign suspended"
       }
+    },
+    "categories": {
+      "help": "Categories offered to developers for their apps. A category used by an app cannot be deleted.",
+      "new": "New category",
+      "slug": "Identifier",
+      "slug_help": "Lowercase letters, digits and dashes (e.g. health-sport). It appears in filter URLs.",
+      "name_fr": "French name",
+      "name_en": "English name",
+      "sort": "Order",
+      "add": "Add",
+      "delete": "Delete",
+      "used_one": "Used by {{count}} app",
+      "used_other": "Used by {{count}} apps"
+    },
+    "settings": {
+      "registrations_open": "Sign-ups open",
+      "contact_email": "Contact address",
+      "contact_email_help": "Shown on the legal pages, for personal data requests.",
+      "legal_help": "Legal page texts. Leave a field empty to keep the provisional text supplied with the site. Line breaks are kept.",
+      "terms_fr": "Terms of use (French)",
+      "terms_en": "Terms of use (English)",
+      "privacy_fr": "Privacy policy (French)",
+      "privacy_en": "Privacy policy (English)"
     }
+  },
+  "legal": {
+    "terms": "Terms of use",
+    "privacy": "Privacy policy",
+    "footer": "Legal information",
+    "read": "read",
+    "provisional": "Provisional text, awaiting legal review.",
+    "contact": "To exercise your rights or ask a question:"
+  },
+  "sessions": {
+    "title": "Open sessions",
+    "help": "Devices and browsers signed in to your account. If you don't recognise one, close it and change your password.",
+    "current": "This device",
+    "unknown": "Unknown device",
+    "last_active": "Last active: {{date}}",
+    "close": "Close",
+    "close_all": "Close all other sessions"
+  },
+  "attachments": {
+    "title": "Attachments",
+    "add": "Attach a file",
+    "uploading": "Uploading…",
+    "too_big": "This file is larger than 5 MB.",
+    "help": "Screenshot, PDF or text, 5 MB max, 3 files per report. Only you and the developer can access them.",
+    "proof_help": "Optional. Before sending a proof, hide account numbers and any unneeded information. The platform does not verify the payment.",
+    "dispute_help": "Optional supporting file (5 MB max, 3 files). Visible to the other party and to moderators."
   }
 }

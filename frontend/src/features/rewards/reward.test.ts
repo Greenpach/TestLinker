@@ -3,12 +3,12 @@ import { disputeWonByMe, rewardActions } from './reward'
 
 const reward = (status: RewardRecord['status']): RewardRecord => ({
   status, amount: '2000.00', currency: 'XOF', due_at: null, paid_declared_at: null, payment_note: null,
-  received_at: null, contested_at: null, cancelled_at: null, reason: null,
+  received_at: null, contested_at: null, cancelled_at: null, reason: null, proofs: [],
 })
 
 const dispute = (over: Partial<DisputeSummary>): DisputeSummary => ({
   id: 1, kind: 'reward', status: 'resolved', outcome: 'in_favor_of_opener', reason: 'x', response: null, resolution: null,
-  opened_at: '', responded_at: null, resolved_at: null, opened_by_me: true, can_respond: false, can_withdraw: false, ...over,
+  opened_at: '', responded_at: null, resolved_at: null, opened_by_me: true, can_respond: false, can_withdraw: false, attachments: [], can_attach: false, ...over,
 })
 
 describe('rewardActions', () => {

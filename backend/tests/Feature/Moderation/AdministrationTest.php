@@ -129,10 +129,20 @@ class AdministrationTest extends TestCase
     {
         $this->member('lambda', ['status' => User::STATUS_SUSPENDED]);
         Campaign::factory()->status('pending_moderation')->create();
-        Campaign::factory()->published()->create();
+        $published = Campaign::factory()->published()->create();
+        CampaignCandidate::factory()->status('selected')->create(['campaign_id' => $published->id]);
+        CampaignCandidate::factory()->status('pending')->create(['campaign_id' => $published->id]);
 
         $this->as($this->admin)->getJson('/api/v1/admin/dashboard')->assertOk()
             ->assertJsonPath('data.users.suspended', 1)
+            // L'administrateur vient de se connecter : il compte parmi les membres actifs.
+            ->assertJsonPath('data.users.active_30d', 1)
+            ->assertJsonPath('data.users.developers_active', 1)
+            ->assertJsonPath('data.users.testers_active', 1)
+            ->assertJsonPath('data.applications', 2)
+            ->assertJsonPath('data.campaigns.in_progress', 0)
+            ->assertJsonPath('data.recruitment.candidacies', 2)
+            ->assertJsonPath('data.recruitment.tests_started', 0)
             ->assertJsonPath('data.campaigns.pending_moderation', 1)
             ->assertJsonPath('data.campaigns.public', 1)
             ->assertJsonPath('data.reports_open', 0)

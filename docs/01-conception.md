@@ -178,6 +178,8 @@ Toutes les tables utilisent InnoDB, des clés étrangères, des dates en UTC et 
 
 ## 5. Rôles et permissions
 
+Version à jour et complète : [`roles-et-permissions.md`](roles-et-permissions.md).
+
 | Action | Visiteur | Membre | Propriétaire de la campagne | Candidat concerné | Modérateur | Admin |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
 | Voir le catalogue et les profils publics | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

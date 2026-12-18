@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Alert, Button, StatusBadge, TextArea, TextField } from '../../components/ui'
+import { AttachmentList, AttachmentUpload } from '../../components/Attachments'
 import { formatDate, formatMoney } from '../../lib/format'
 import type { RewardRecord } from '../../lib/types'
 import { apiErrorMessage } from '../recruitment/errors'
@@ -13,13 +14,15 @@ interface Props {
   onDeclarePaid?: (note: string | null) => Promise<unknown>
   onConfirm?: () => Promise<unknown>
   onContest?: (reason: string) => Promise<unknown>
+  /** Adresse d'envoi d'une preuve de paiement (développeur seulement). */
+  proofUploadPath?: string
 }
 
 /**
  * Récompense d'une participation, pour le testeur ou le développeur. Le paiement se fait hors de la plateforme :
  * on n'enregistre que les déclarations des deux parties. Aucune coordonnée bancaire n'est demandée.
  */
-export default function RewardBox({ role, reward, busy, onDeclarePaid, onConfirm, onContest }: Props) {
+export default function RewardBox({ role, reward, busy, onDeclarePaid, onConfirm, onContest, proofUploadPath }: Props) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'fr'
   const actions = rewardActions(role, reward)
@@ -87,6 +90,10 @@ export default function RewardBox({ role, reward, busy, onDeclarePaid, onConfirm
         </form>
       )}
       <p className="text-xs text-slate-500">{t('rewards.offplatform_note')}</p>
+      <AttachmentList attachments={reward.proofs ?? []} />
+      {proofUploadPath && ['paid_declared', 'received', 'contested'].includes(reward.status) && (
+        <AttachmentUpload path={proofUploadPath} count={reward.proofs?.length ?? 0} help={t('attachments.proof_help')} />
+      )}
     </section>
   )
 }

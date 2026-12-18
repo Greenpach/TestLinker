@@ -22,7 +22,7 @@ class ApplyToCampaign
 {
     public function __construct(private readonly RecruitmentLedger $ledger) {}
 
-    public function __invoke(Campaign $campaign, User $user, string $testingEmail, ?int $deviceId): CampaignCandidate
+    public function __invoke(Campaign $campaign, User $user, ?string $testingEmail, ?int $deviceId): CampaignCandidate
     {
         if (! $user->hasVerifiedEmail()) {
             throw ValidationException::withMessages(['candidacy' => __('validation.candidacy_email_not_verified')]);

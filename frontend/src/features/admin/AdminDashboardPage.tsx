@@ -41,14 +41,30 @@ export default function AdminDashboardPage() {
           <Stat label={t('admin.dashboard.users_new')} value={data.users.new_7d} />
           <Stat label={t('admin.dashboard.users_suspended')} value={data.users.suspended} />
           <Stat label={t('admin.dashboard.users_banned')} value={data.users.banned} />
+          <Stat label={t('admin.dashboard.users_active')} value={data.users.active_30d} />
+          <Stat label={t('admin.dashboard.developers_active')} value={data.users.developers_active} />
+          <Stat label={t('admin.dashboard.testers_active')} value={data.users.testers_active} />
         </div>
       </section>
       <section className="space-y-2">
         <h2 className="font-semibold">{t('admin.dashboard.campaigns')}</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Stat label={t('admin.dashboard.campaigns_public')} value={data.campaigns.public} />
+          <Stat label={t('admin.dashboard.campaigns_in_progress')} value={data.campaigns.in_progress} />
+          <Stat label={t('admin.dashboard.campaigns_completed')} value={data.campaigns.completed} />
           <Stat label={t('admin.dashboard.campaigns_suspended')} value={data.campaigns.suspended} />
+          <Stat label={t('admin.dashboard.applications')} value={data.applications} />
         </div>
+      </section>
+      <section className="space-y-2">
+        <h2 className="font-semibold">{t('admin.dashboard.recruitment')}</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Stat label={t('admin.dashboard.candidacies')} value={data.recruitment.candidacies} />
+          <Stat label={t('admin.dashboard.selected')} value={data.recruitment.selected} />
+          <Stat label={t('admin.dashboard.tests_started')} value={data.recruitment.tests_started} />
+          <Stat label={t('admin.dashboard.tests_completed')} value={data.recruitment.tests_completed} />
+        </div>
+        <p className="text-xs text-slate-500">{t('admin.dashboard.declarative')}</p>
       </section>
       {data.billing && (
         <section className="space-y-2">

@@ -59,7 +59,7 @@ export default function MyCandidaciesPage() {
                 <p className="whitespace-pre-line text-sm text-slate-600"><strong>{t('recruitment.reason')} :</strong> {c.reason}</p>
               )}
               <dl className="grid gap-1 text-xs text-slate-500 sm:grid-cols-2">
-                <div><dt className="inline">{t('recruitment.testing_email')} : </dt><dd className="inline">{c.testing_email}</dd></div>
+                {c.testing_email && <div><dt className="inline">{t('recruitment.testing_email')} : </dt><dd className="inline">{c.testing_email}</dd></div>}
                 <div><dt className="inline">{t('recruitment.position')} : </dt><dd className="inline">{c.queue_position}</dd></div>
               </dl>
               {c.participation && c.status === 'link_sent' && (

@@ -1,4 +1,4 @@
-# API v1 — routes disponibles (lots 1 à 8)
+# API v1 — routes disponibles (lots 1 à 9)
 
 > Format OpenAPI, généré depuis le code : [`openapi.json`](openapi.json) (`php artisan scramble:export --path=../docs/openapi.json`).
 
@@ -255,6 +255,32 @@ Statuts d'un paiement : `pending` → `succeeded` (le prestataire confirme, mont
 | GET | `/applications/{id}` | Fiche d'une application et ses campagnes publiques |
 
 Les indicateurs `selected`, `console_added` et `started` restent séparés. Les deux derniers sont **déclaratifs** : TestLinker ne les vérifie pas auprès de Google ou d'Apple.
+
+## Ajouts du lot 9 (conformité au cahier des charges)
+
+| Méthode | Route | Accès | Description |
+|---|---|---|---|
+| GET | `/legal/{terms\|privacy}` | tous | Texte de la page légale dans la langue demandée : `text`, `provisional` (vrai tant que l'administration n'a pas saisi le texte), `contact_email` |
+| GET | `/me/sessions` | membre | Sessions ouvertes : `key` (empreinte, jamais l'identifiant réel), `current`, `device.browser`, `device.os`, `ip_address`, `last_active_at` |
+| DELETE | `/me/sessions/{key}` | membre | Ferme une autre session. **204** ; **404** si elle n'est pas à lui ou si c'est la session en cours (5/min) |
+| DELETE | `/me/sessions` | membre | Ferme toutes les autres sessions. **204** (5/min) |
+| POST | `/campaigns/{id}/candidates/{candidate}/participation/request-details` | propriétaire | `message` (≤ 2000). Demande des précisions au testeur (e-mail), sans changer le statut. Un nouveau rapport du testeur efface la demande |
+| POST | `/me/candidacies/{id}/reports/{report}/attachments` | candidat | Fichier `file` joint à l'un de ses rapports. **201** |
+| POST | `/campaigns/{id}/candidates/{candidate}/reward/proof` | propriétaire | Fichier `file` : preuve de paiement, après la déclaration de paiement. **201** |
+| POST | `/disputes/{id}/attachments` | parties | Fichier `file` : justificatif, tant que le litige est ouvert. **201** |
+| GET | `/attachments/{id}` | parties, modérateurs des litiges | Télécharge le fichier (toujours en pièce jointe, `nosniff`). **404** pour tout autre membre |
+| GET, POST | `/admin/categories` | `categories.manage` | Liste (avec le nombre d'applications), création : `slug` (minuscules, chiffres, tirets), `name_fr`, `name_en`, `sort?` |
+| PUT, DELETE | `/admin/categories/{id}` | `categories.manage` | Modification ; suppression refusée (**422**) si une application l'utilise |
+| GET, PUT | `/admin/settings` | `settings.manage` | `registrations_open`, `contact_email`, `terms_fr`, `terms_en`, `privacy_fr`, `privacy_en` (vide = texte provisoire) |
+
+**Pièces jointes :** image (PNG, JPEG, WebP, réencodée en WebP sans métadonnées), PDF ou texte, vérifiés sur leur contenu réel ; 5 Mo au plus, 3 par rapport, preuve ou litige ; stockées sur un disque privé (10 envois par minute). Elles apparaissent dans les rapports (`attachments[]`), les récompenses (`proofs[]`) et les litiges (`attachments[]`, `can_attach`).
+
+**Autres changements :**
+- `GET /campaigns/{id}` renvoie `testing_email_required`. Pour une campagne uniquement Web, l'option de plateforme `testing_email_optional: true` rend l'e-mail de test facultatif ; `testing_email` et `consent` ne sont alors exigés que si une adresse est donnée.
+- Le propriétaire reçoit dans `owner.details` les indicateurs complémentaires (§11.4) : `rejected`, `withdrawn`, `links_viewed`, `in_progress`, `abandoned`, `reports`, `rewards_due`, `rewards_paid_declared`, `rewards_received`, `rewards_contested`.
+- `GET /admin/dashboard` ajoute `users.active_30d`, `users.developers_active`, `users.testers_active`, `applications`, `campaigns.in_progress`, `campaigns.completed` et le bloc `recruitment` (`candidacies`, `selected`, `tests_started`, `tests_completed`).
+- `POST /auth/register` répond **422** quand l'administration a fermé les inscriptions.
+- Les participations renvoient `clarification` (`requested_at`, `message`) ou `null`.
 
 ## Documentation OpenAPI
 

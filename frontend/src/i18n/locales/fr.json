@@ -299,7 +299,8 @@
     "save_draft": "Enregistrer le brouillon",
     "saved": "Brouillon enregistré.",
     "remoderation_warning": "Cette campagne est publiée : l'enregistrer la renverra en modération et la retirera du catalogue pendant la relecture. Vos testeurs et leurs tests ne sont pas touchés.",
-    "save_and_resubmit": "Enregistrer et renvoyer en modération"
+    "save_and_resubmit": "Enregistrer et renvoyer en modération",
+    "testing_email_optional": "Rendre l'e-mail de test facultatif (campagne uniquement Web)"
   },
   "dev_campaign": {
     "back": "Retour à l'espace développeur",
@@ -324,7 +325,19 @@
     "stats_completed": "Tests terminés",
     "public_page": "Voir la page publique",
     "not_editable": "Cette campagne ne peut pas être modifiée dans son état actuel.",
-    "pending_edit_info": "Votre modification est en cours de vérification par la modération. La campagne est retirée du catalogue pendant la relecture ; les tests déjà lancés continuent."
+    "pending_edit_info": "Votre modification est en cours de vérification par la modération. La campagne est retirée du catalogue pendant la relecture ; les tests déjà lancés continuent.",
+    "details": {
+      "rejected": "Refusées",
+      "withdrawn": "Retirées",
+      "links_viewed": "Liens consultés",
+      "in_progress": "Tests en cours",
+      "abandoned": "Tests abandonnés",
+      "reports": "Rapports reçus",
+      "rewards_due": "Récompenses dues",
+      "rewards_paid_declared": "Paiements déclarés",
+      "rewards_received": "Réceptions confirmées",
+      "rewards_contested": "Récompenses contestées"
+    }
   },
   "moderation": {
     "title": "Modération des campagnes",
@@ -384,7 +397,9 @@
       "subscription.expired": "Votre abonnement {{plan}} est terminé.",
       "payment.failed": "Votre paiement pour l'offre {{plan}} n'a pas abouti.",
       "report.resolved": "Votre signalement a été examiné : des mesures ont été prises.",
-      "report.dismissed": "Votre signalement a été examiné et classé sans suite."
+      "report.dismissed": "Votre signalement a été examiné et classé sans suite.",
+      "testing.clarification_requested": "Le développeur de « {{title}} » vous demande des précisions.",
+      "testing.dev_inactive": "{{username}} n'a pas commencé le test de « {{title}} » : à vous de décider."
     }
   },
   "avatar": {
@@ -467,7 +482,8 @@
       "deselect": "Sélection de {{username}} annulée. La place est libérée.",
       "restore": "{{username}} est de nouveau en liste d'attente."
     },
-    "capacity_reached": "Toutes les places sont prises. Annulez une sélection avant d'en faire une autre."
+    "capacity_reached": "Toutes les places sont prises. Annulez une sélection avant d'en faire une autre.",
+    "testing_email_optional_help": "Ce test se fait dans le navigateur : l'adresse n'est utile que si le développeur doit vous envoyer un accès."
   },
   "testing": {
     "back": "Retour à mes candidatures",
@@ -553,8 +569,16 @@
       "console_added": "Ajout dans la console enregistré.",
       "link_sent": "Lien envoyé. Le testeur est prévenu.",
       "validated": "Participation validée.",
-      "contested": "Participation contestée."
-    }
+      "contested": "Participation contestée.",
+      "details_requested": "Votre demande de précisions a été envoyée au testeur."
+    },
+    "no_testing_email": "Ce candidat n'a pas donné d'e-mail de test (facultatif pour cette campagne Web).",
+    "request_details": "Demander des précisions",
+    "request_details_label": "Votre question au testeur",
+    "request_details_help": "Le testeur est prévenu par e-mail et répond en envoyant un nouveau rapport. Le statut de sa participation ne change pas.",
+    "request_details_send": "Envoyer la question",
+    "details_pending": "Précisions demandées le {{date}} :",
+    "details_asked": "Le développeur vous demande des précisions. Répondez en envoyant un nouveau rapport."
   },
   "participation_status": {
     "not_started": "Pas commencé",
@@ -782,7 +806,9 @@
       "members": "Membres",
       "staff": "Équipe",
       "plans": "Offres",
-      "audit": "Journal"
+      "audit": "Journal",
+      "categories": "Catégories",
+      "settings": "Paramètres"
     },
     "previous": "Précédent",
     "next": "Suivant",
@@ -824,7 +850,19 @@
       "premium_active": "Abonnés Premium",
       "revenue_30d": "Paiements confirmés (30 jours)",
       "revenue_30d_count_one": "{{count}} paiement confirmé (30 jours)",
-      "revenue_30d_count_other": "{{count}} paiements confirmés (30 jours)"
+      "revenue_30d_count_other": "{{count}} paiements confirmés (30 jours)",
+      "users_active": "Actifs (30 jours)",
+      "developers_active": "Développeurs actifs",
+      "testers_active": "Testeurs actifs",
+      "campaigns_in_progress": "En cours de test",
+      "campaigns_completed": "Terminées",
+      "applications": "Applications",
+      "recruitment": "Recrutement et tests",
+      "candidacies": "Candidatures",
+      "selected": "Candidats sélectionnés",
+      "tests_started": "Tests commencés",
+      "tests_completed": "Tests validés",
+      "declarative": "Les tests commencés sont déclarés par les testeurs : la plateforme ne les vérifie pas dans Google Play ou TestFlight. Développeurs et testeurs actifs : sur une campagne en recrutement ou en test."
     },
     "members": {
       "search": "Rechercher",
@@ -938,6 +976,55 @@
         "campaign_draft": "Modifications demandées",
         "campaign_suspended": "Campagne suspendue"
       }
+    },
+    "categories": {
+      "help": "Catégories proposées aux développeurs pour leurs applications. Une catégorie utilisée par une application ne peut pas être supprimée.",
+      "new": "Nouvelle catégorie",
+      "slug": "Identifiant",
+      "slug_help": "Minuscules, chiffres et tirets (ex. : sante-sport). Il apparaît dans l'adresse des filtres.",
+      "name_fr": "Nom en français",
+      "name_en": "Nom en anglais",
+      "sort": "Ordre",
+      "add": "Ajouter",
+      "delete": "Supprimer",
+      "used_one": "Utilisée par {{count}} application",
+      "used_other": "Utilisée par {{count}} applications"
+    },
+    "settings": {
+      "registrations_open": "Inscriptions ouvertes",
+      "contact_email": "Adresse de contact",
+      "contact_email_help": "Affichée sur les pages légales, pour les demandes sur les données personnelles.",
+      "legal_help": "Textes des pages légales. Laissez un champ vide pour garder le texte provisoire fourni avec le site. Les retours à la ligne sont conservés.",
+      "terms_fr": "Conditions d'utilisation (français)",
+      "terms_en": "Conditions d'utilisation (anglais)",
+      "privacy_fr": "Politique de confidentialité (français)",
+      "privacy_en": "Politique de confidentialité (anglais)"
     }
+  },
+  "legal": {
+    "terms": "Conditions d'utilisation",
+    "privacy": "Politique de confidentialité",
+    "footer": "Informations légales",
+    "read": "lire",
+    "provisional": "Texte provisoire, en attente de validation juridique.",
+    "contact": "Pour exercer vos droits ou poser une question :"
+  },
+  "sessions": {
+    "title": "Sessions ouvertes",
+    "help": "Les appareils et navigateurs connectés à votre compte. Si vous n'en reconnaissez pas un, fermez-le puis changez votre mot de passe.",
+    "current": "Cet appareil",
+    "unknown": "Appareil inconnu",
+    "last_active": "Dernière activité : {{date}}",
+    "close": "Fermer",
+    "close_all": "Fermer toutes les autres sessions"
+  },
+  "attachments": {
+    "title": "Pièces jointes",
+    "add": "Joindre un fichier",
+    "uploading": "Envoi…",
+    "too_big": "Ce fichier dépasse 5 Mo.",
+    "help": "Capture d'écran, PDF ou texte, 5 Mo au plus, 3 fichiers par rapport. Seuls vous et le développeur y avez accès.",
+    "proof_help": "Facultatif. Avant d'envoyer une preuve, masquez les numéros de compte et toute information inutile. La plateforme ne vérifie pas le paiement.",
+    "dispute_help": "Justificatif facultatif (5 Mo au plus, 3 fichiers). Visible de l'autre partie et de la modération."
   }
 }

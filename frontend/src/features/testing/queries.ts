@@ -37,7 +37,7 @@ export function useRevealTestingEmail(campaignId: number) {
   })
 }
 
-export type OwnerAction = 'console-added' | 'test-link' | 'participation/validate' | 'participation/contest' | 'reward/paid'
+export type OwnerAction = 'console-added' | 'test-link' | 'participation/validate' | 'participation/contest' | 'participation/request-details' | 'reward/paid'
 
 export function useOwnerTestingAction(campaignId: number) {
   const invalidate = useInvalidateOwner(campaignId)

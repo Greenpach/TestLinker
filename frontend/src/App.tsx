@@ -5,10 +5,12 @@ import NotFoundPage from './components/NotFoundPage'
 import AdminDashboardPage from './features/admin/AdminDashboardPage'
 import AdminLayout from './features/admin/AdminLayout'
 import AuditPage from './features/admin/AuditPage'
+import CategoriesAdminPage from './features/admin/CategoriesAdminPage'
 import MemberPage from './features/admin/MemberPage'
 import MembersPage from './features/admin/MembersPage'
 import PlansAdminPage from './features/admin/PlansAdminPage'
 import ReportsPage from './features/admin/ReportsPage'
+import SettingsAdminPage from './features/admin/SettingsAdminPage'
 import StaffPage from './features/admin/StaffPage'
 import ForgotPasswordPage from './features/auth/ForgotPasswordPage'
 import { GuestOnly, RequireAuth } from './features/auth/guards'
@@ -30,6 +32,7 @@ import DevDashboardPage from './features/dev/DevDashboardPage'
 import ConversationPage from './features/messages/ConversationPage'
 import MessagesPage from './features/messages/MessagesPage'
 import ModerationPage from './features/moderation/ModerationPage'
+import LegalPage from './features/legal/LegalPage'
 import NotificationsPage from './features/notifications/NotificationsPage'
 import MyCandidaciesPage from './features/recruitment/MyCandidaciesPage'
 import MyTestPage from './features/testing/MyTestPage'
@@ -60,6 +63,8 @@ const routes = [
           { path: 'reports', element: <ReportsPage /> },
           { path: 'staff', element: <StaffPage /> },
           { path: 'plans', element: <PlansAdminPage /> },
+          { path: 'categories', element: <CategoriesAdminPage /> },
+          { path: 'settings', element: <SettingsAdminPage /> },
           { path: 'audit', element: <AuditPage /> },
         ],
       },
@@ -83,6 +88,8 @@ const routes = [
       { path: '/verify-email', element: <VerifyEmailPage /> },
       { path: '/account', element: <RequireAuth><AccountPage /></RequireAuth> },
       { path: '/u/:username', element: <PublicProfilePage /> },
+      { path: '/terms', element: <LegalPage page="terms" /> },
+      { path: '/privacy', element: <LegalPage page="privacy" /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

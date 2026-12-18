@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AttachmentList } from '../../components/Attachments'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Alert, Button, Card, Spinner, StatusBadge, TextArea } from '../../components/ui'
@@ -114,6 +115,7 @@ function DisputeDetail({ id, onClose }: { id: number; onClose: () => void }) {
           <div><dt className="inline">{t('rewards.title')} : </dt><dd className="inline">{formatMoney(d.reward.amount, d.reward.currency, locale)} · {t(`rewards.status.${d.reward.status}`)}{d.reward.payment_note && ` · ${d.reward.payment_note}`}</dd></div>
         )}
       </dl>
+      <AttachmentList attachments={[...(d.attachments ?? []), ...(d.reward?.proofs ?? [])]} />
       <div>
         {email ? (
           <p><span className="text-slate-600">{t('recruitment.testing_email')} :</span> <code className="select-all rounded bg-slate-100 px-1">{email}</code></p>
