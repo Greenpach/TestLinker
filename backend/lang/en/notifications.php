@@ -27,6 +27,7 @@ return [
         'link_resent' => ['subject' => 'New test link for ":title"', 'body' => 'The developer replaced your test link for ":title". The new link is visible in your TestLinker space.'],
         'validated' => ['subject' => 'Participation validated for ":title"', 'body' => 'The developer validated your participation in the test of ":title". Thank you!'],
         'contested' => ['subject' => 'Participation contested for ":title"', 'body' => 'The developer contests your participation in the test of ":title".'],
+        'clarification_requested' => ['subject' => 'The developer asks for details on ":title"', 'body' => 'The developer of ":title" would like more details about your test. Reply by sending a new report from your space.'],
         'report_replied' => ['subject' => 'Reply to your report for ":title"', 'body' => 'The developer handled your report on ":title".'],
         'dev_started' => ['subject' => 'A tester started ":title"', 'body' => ':username says they started testing ":title".'],
         'dev_report_submitted' => ['subject' => 'New report for ":title"', 'body' => ':username sent a report on ":title".'],

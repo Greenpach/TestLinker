@@ -244,6 +244,8 @@ export interface Participation {
   abandoned_at: string | null
   reason: string | null
   reports_count: number
+  /** Demande de précisions du développeur, en attente d'un nouveau rapport (§10.4). */
+  clarification: { requested_at: string; message: string } | null
   reward?: RewardRecord | null
   dispute?: DisputeSummary | null
 }

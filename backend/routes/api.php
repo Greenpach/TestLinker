@@ -147,6 +147,7 @@ Route::prefix('v1')->group(function () {
                 Route::post('reports/{report}/reply', [TesterManagementController::class, 'replyReport'])->whereNumber('report');
                 Route::post('participation/validate', [TesterManagementController::class, 'validateParticipation']);
                 Route::post('participation/contest', [TesterManagementController::class, 'contestParticipation']);
+                Route::post('participation/request-details', [TesterManagementController::class, 'requestClarification'])->middleware('throttle:content');
 
                 // Récompense (lot 5) : le développeur déclare l'avoir payée, hors de la plateforme.
                 Route::post('reward/paid', [RewardController::class, 'declarePaid']);

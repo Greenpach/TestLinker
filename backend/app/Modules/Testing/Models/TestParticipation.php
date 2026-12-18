@@ -25,6 +25,7 @@ class TestParticipation extends Model
             'validated_at' => 'datetime',
             'disputed_at' => 'datetime',
             'abandoned_at' => 'datetime',
+            'clarification_requested_at' => 'datetime',
             'abandoned_by_tester' => 'boolean',
         ];
     }

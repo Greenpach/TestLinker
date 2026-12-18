@@ -26,6 +26,10 @@ class SubmitReport extends TestingAction
             }
 
             $report = $participation->reports()->create($data);
+            // Un nouveau rapport répond à une éventuelle demande de précisions (§10.4).
+            if ($participation->clarification_requested_at !== null) {
+                $participation->forceFill(['clarification_requested_at' => null, 'clarification_request' => null])->save();
+            }
             if ($participation->status === ParticipationStatus::Started->value) {
                 $this->moveParticipation($participation, ParticipationStatus::FeedbackSubmitted, $tester);
             }

@@ -21,6 +21,11 @@ class ParticipationResource extends JsonResource
             'abandoned_at' => $this->abandoned_at?->toIso8601ZuluString(),
             'reason' => $this->status_reason,
             'reports_count' => (int) ($this->reports_count ?? 0),
+            // Demande de précisions du développeur, en attente d'un nouveau rapport (§10.4).
+            'clarification' => $this->clarification_requested_at ? [
+                'requested_at' => $this->clarification_requested_at->toIso8601ZuluString(),
+                'message' => $this->clarification_request,
+            ] : null,
             // when() et non whenLoaded() : une relation chargée mais vide doit donner null, pas disparaître.
             'reward' => $this->when($this->relationLoaded('reward'), fn () => $this->reward ? new RewardResource($this->reward) : null),
             // Le litige le plus récent : sur la récompense s'il y en a un, sinon sur la participation.

@@ -97,6 +97,12 @@ function TestSpace({ candidacy }: { candidacy: Candidacy }) {
           {participation.reason && (participation.status === 'disputed' || participation.status === 'rejected') && (
             <p className="whitespace-pre-line text-sm text-slate-600"><strong>{t('recruitment.reason')} :</strong> {participation.reason}</p>
           )}
+          {participation.clarification && (
+            <Alert kind="info">
+              <strong>{t('testing.details_asked')}</strong>
+              <span className="mt-1 block whitespace-pre-line">{participation.clarification.message}</span>
+            </Alert>
+          )}
           {participation.dispute && <DisputeBox dispute={participation.dispute} />}
           {participation.reward && (
             <RewardBox

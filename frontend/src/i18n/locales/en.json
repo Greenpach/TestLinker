@@ -397,7 +397,8 @@
       "subscription.expired": "Your {{plan}} subscription has ended.",
       "payment.failed": "Your payment for the {{plan}} plan did not go through.",
       "report.resolved": "Your report was reviewed: action has been taken.",
-      "report.dismissed": "Your report was reviewed and dismissed."
+      "report.dismissed": "Your report was reviewed and dismissed.",
+      "testing.clarification_requested": "The developer of \"{{title}}\" asks you for details."
     }
   },
   "avatar": {
@@ -567,9 +568,16 @@
       "console_added": "Console addition recorded.",
       "link_sent": "Link sent. The tester has been notified.",
       "validated": "Participation validated.",
-      "contested": "Participation contested."
+      "contested": "Participation contested.",
+      "details_requested": "Your request for details was sent to the tester."
     },
-    "no_testing_email": "This candidate gave no testing email (optional for this web campaign)."
+    "no_testing_email": "This candidate gave no testing email (optional for this web campaign).",
+    "request_details": "Ask for details",
+    "request_details_label": "Your question to the tester",
+    "request_details_help": "The tester is notified by email and replies by sending a new report. The participation status does not change.",
+    "request_details_send": "Send the question",
+    "details_pending": "Details requested on {{date}}:",
+    "details_asked": "The developer asks you for details. Reply by sending a new report."
   },
   "participation_status": {
     "not_started": "Not started",

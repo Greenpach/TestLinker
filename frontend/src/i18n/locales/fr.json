@@ -397,7 +397,8 @@
       "subscription.expired": "Votre abonnement {{plan}} est terminé.",
       "payment.failed": "Votre paiement pour l'offre {{plan}} n'a pas abouti.",
       "report.resolved": "Votre signalement a été examiné : des mesures ont été prises.",
-      "report.dismissed": "Votre signalement a été examiné et classé sans suite."
+      "report.dismissed": "Votre signalement a été examiné et classé sans suite.",
+      "testing.clarification_requested": "Le développeur de « {{title}} » vous demande des précisions."
     }
   },
   "avatar": {
@@ -567,9 +568,16 @@
       "console_added": "Ajout dans la console enregistré.",
       "link_sent": "Lien envoyé. Le testeur est prévenu.",
       "validated": "Participation validée.",
-      "contested": "Participation contestée."
+      "contested": "Participation contestée.",
+      "details_requested": "Votre demande de précisions a été envoyée au testeur."
     },
-    "no_testing_email": "Ce candidat n'a pas donné d'e-mail de test (facultatif pour cette campagne Web)."
+    "no_testing_email": "Ce candidat n'a pas donné d'e-mail de test (facultatif pour cette campagne Web).",
+    "request_details": "Demander des précisions",
+    "request_details_label": "Votre question au testeur",
+    "request_details_help": "Le testeur est prévenu par e-mail et répond en envoyant un nouveau rapport. Le statut de sa participation ne change pas.",
+    "request_details_send": "Envoyer la question",
+    "details_pending": "Précisions demandées le {{date}} :",
+    "details_asked": "Le développeur vous demande des précisions. Répondez en envoyant un nouveau rapport."
   },
   "participation_status": {
     "not_started": "Pas commencé",

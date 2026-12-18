@@ -27,6 +27,8 @@ export default function TesterPanel({ campaign, candidate }: { campaign: Campaig
   const [instructions, setInstructions] = useState('')
   const [contest, setContest] = useState(false)
   const [reason, setReason] = useState('')
+  const [askForm, setAskForm] = useState(false)
+  const [question, setQuestion] = useState('')
   const [showHistory, setShowHistory] = useState(false)
   const [showReports, setShowReports] = useState(false)
   const links = useTestLinks(campaign.id, candidate.id, showHistory)
@@ -63,6 +65,15 @@ export default function TesterPanel({ campaign, candidate }: { campaign: Campaig
       setLinkForm(false)
       setUrl('')
       setInstructions('')
+    }
+  }
+
+  const sendQuestion = async (e: FormEvent) => {
+    e.preventDefault()
+    if (!question.trim()) return
+    if (await run('participation/request-details', { message: question.trim() }, t('testing.done.details_requested'))) {
+      setAskForm(false)
+      setQuestion('')
     }
   }
 
@@ -158,7 +169,15 @@ export default function TesterPanel({ campaign, candidate }: { campaign: Campaig
           {participation.reason && (participation.status === 'disputed' || participation.status === 'rejected') && (
             <p className="whitespace-pre-line text-xs text-slate-600"><strong>{t('recruitment.reason')} :</strong> {participation.reason}</p>
           )}
+          {participation.clarification && (
+            <p className="whitespace-pre-line text-xs text-slate-600">
+              <strong>{t('testing.details_pending', { date: formatDate(participation.clarification.requested_at, locale) })}</strong> {participation.clarification.message}
+            </p>
+          )}
           <div className="flex flex-wrap gap-2">
+            {['started', 'feedback_submitted', 'completed'].includes(participation.status) && !askForm && (
+              <Button variant="secondary" onClick={() => setAskForm(true)} disabled={busy}>{t('testing.request_details')}</Button>
+            )}
             {participation.reports_count > 0 && (
               <Button variant="secondary" onClick={() => setShowReports((v) => !v)}>{t('testing.see_reports')}</Button>
             )}
@@ -169,6 +188,15 @@ export default function TesterPanel({ campaign, candidate }: { campaign: Campaig
               </>
             )}
           </div>
+          {askForm && (
+            <form onSubmit={(e) => void sendQuestion(e)} className="space-y-2">
+              <TextArea label={t('testing.request_details_label')} required maxLength={2000} rows={3} value={question} onChange={(e) => setQuestion(e.target.value)} help={t('testing.request_details_help')} />
+              <div className="flex gap-2">
+                <Button type="submit" disabled={busy || !question.trim()}>{t('testing.request_details_send')}</Button>
+                <Button type="button" variant="secondary" onClick={() => setAskForm(false)}>{t('common.cancel')}</Button>
+              </div>
+            </form>
+          )}
           {contest && (
             <form onSubmit={(e) => void sendContest(e)} className="space-y-2">
               <TextArea label={t('recruitment.reason_label')} maxLength={2000} value={reason} onChange={(e) => setReason(e.target.value)} help={t('testing.contest_help')} />
