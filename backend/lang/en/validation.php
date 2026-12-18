@@ -9,6 +9,9 @@ return [
 
     'testing_email_optional_web_only' => 'Only a web-only campaign can make the testing email optional.',
     'category_in_use' => 'This category is used by at least one app: it cannot be deleted.',
+    'attachments_limit' => 'No more than :max attachments per item.',
+    'attachment_type' => 'Accepted formats: image (PNG, JPEG, WebP), PDF or text.',
+    'proof_after_payment' => 'Attach a proof after declaring the payment.',
     'platform_not_supported' => 'This platform is not declared in the application details.',
     'demo_credentials_web_only' => 'Demo credentials only apply to Web campaigns.',
     'campaign_not_editable' => 'This campaign can no longer be edited.',

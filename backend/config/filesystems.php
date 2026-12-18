@@ -22,6 +22,9 @@ return [
 
     'media_disk' => env('MEDIA_DISK', 'public'),
 
+    // Pièces jointes (lot 9) : disque PRIVÉ, jamais d'adresse publique (local ou S3 privé en production).
+    'attachments_disk' => env('ATTACHMENTS_DISK', 'local'),
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks

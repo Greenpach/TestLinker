@@ -33,6 +33,7 @@ class SecurityTest extends TestCase
         'POST api/v1/auth/reset-password', 'GET api/v1/plans', 'GET api/v1/billing/webhooks/{provider}',
         'GET api/v1/profiles/{username}', 'GET api/v1/categories', 'GET api/v1/campaigns',
         'GET api/v1/campaigns/{campaign}', 'GET api/v1/applications/{application}',
+        'GET api/v1/legal/{page}',
     ];
 
     private User $dev;
@@ -111,6 +112,7 @@ class SecurityTest extends TestCase
             'role' => 'moderator',
             'provider' => 'fake',
             'hash' => sha1('x'),
+            'key' => str_repeat('a', 32),
             default => (string) ($this->ids[$m[1]] ?? 1),
         }, $route->uri());
 

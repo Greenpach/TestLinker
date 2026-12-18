@@ -27,6 +27,7 @@ use App\Modules\Rewards\Models\Dispute;
 use App\Modules\Rewards\Models\RewardRecord;
 use App\Modules\Rewards\Policies\DisputePolicy;
 use App\Modules\Testing\Models\TestParticipation;
+use App\Modules\Testing\Models\TestReport;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -76,6 +77,7 @@ class AppServiceProvider extends ServiceProvider
             'report' => Report::class,
             'sanction' => Sanction::class,
             'category' => Category::class,
+            'test_report' => TestReport::class,
         ]);
 
         Gate::policy(Application::class, ApplicationPolicy::class);

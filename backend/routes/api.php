@@ -34,6 +34,7 @@ use App\Modules\Rewards\Http\Controllers\DisputeModerationController;
 use App\Modules\Rewards\Http\Controllers\RewardController;
 use App\Modules\Testing\Http\Controllers\MyTestController;
 use App\Modules\Testing\Http\Controllers\TesterManagementController;
+use App\Support\Attachments\AttachmentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -94,6 +95,7 @@ Route::prefix('v1')->group(function () {
             Route::post('participation/complete', [MyTestController::class, 'complete']);
             Route::get('reports', [MyTestController::class, 'reports']);
             Route::post('reports', [MyTestController::class, 'submitReport'])->middleware('throttle:content');
+            Route::post('reports/{report}/attachments', [AttachmentController::class, 'forReport'])->whereNumber('report')->middleware('throttle:uploads');
 
             // Ma récompense (lot 5) : réception confirmée ou contestée (ouvre un litige).
             Route::post('reward/received', [RewardController::class, 'confirmReceived']);
@@ -151,6 +153,7 @@ Route::prefix('v1')->group(function () {
 
                 // Récompense (lot 5) : le développeur déclare l'avoir payée, hors de la plateforme.
                 Route::post('reward/paid', [RewardController::class, 'declarePaid']);
+                Route::post('reward/proof', [AttachmentController::class, 'forReward'])->middleware('throttle:uploads');
             });
         });
 
@@ -162,6 +165,10 @@ Route::prefix('v1')->group(function () {
         // Litiges : les deux parties (lot 5).
         Route::post('disputes/{dispute}/respond', [DisputeController::class, 'respond'])->whereNumber('dispute');
         Route::post('disputes/{dispute}/withdraw', [DisputeController::class, 'withdraw'])->whereNumber('dispute');
+        Route::post('disputes/{dispute}/attachments', [AttachmentController::class, 'forDispute'])->whereNumber('dispute')->middleware('throttle:uploads');
+
+        // Pièces jointes (lot 9) : téléchargement réservé aux parties concernées et aux modérateurs des litiges.
+        Route::get('attachments/{attachment}', [AttachmentController::class, 'download'])->whereNumber('attachment');
 
         // Signalements (lot 5) ; traités par les modérateurs dans /admin/reports (lot 7).
         Route::post('reports', [ReportController::class, 'store'])->middleware('throttle:content');

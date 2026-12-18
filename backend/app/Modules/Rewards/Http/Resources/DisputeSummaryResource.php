@@ -2,6 +2,7 @@
 
 namespace App\Modules\Rewards\Http\Resources;
 
+use App\Support\Attachments\AttachmentResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -26,6 +27,8 @@ class DisputeSummaryResource extends JsonResource
             'resolved_at' => $this->resolved_at?->toIso8601ZuluString(),
             'opened_by_me' => $userId !== null && $this->opened_by === $userId,
             'can_respond' => $open && $userId !== null && $this->respondent_id === $userId,
+            'attachments' => AttachmentResource::collection($this->attachments),
+            'can_attach' => $open,
             'can_withdraw' => $open && $userId !== null && $this->opened_by === $userId,
         ];
     }

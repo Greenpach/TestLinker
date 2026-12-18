@@ -6,8 +6,10 @@ use App\Models\User;
 use App\Modules\Recruitment\Models\CampaignCandidate;
 use App\Modules\Rewards\Enums\DisputeStatus;
 use App\Modules\Testing\Models\TestParticipation;
+use App\Support\Attachments\Attachment;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
@@ -77,5 +79,11 @@ class Dispute extends Model
     public function kind(): string
     {
         return $this->disputable_type === 'reward_record' ? 'reward' : 'participation';
+    }
+
+    /** Pièces jointes facultatives (lot 9). */
+    public function attachments(): MorphMany
+    {
+        return $this->morphMany(Attachment::class, 'attachable')->orderBy('id');
     }
 }

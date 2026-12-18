@@ -4,6 +4,7 @@ namespace App\Modules\Rewards\Http\Resources;
 
 use App\Modules\Testing\Http\Resources\ParticipationResource;
 use App\Modules\Testing\Http\Resources\TestReportResource;
+use App\Support\Attachments\AttachmentResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -42,6 +43,7 @@ class DisputeResource extends JsonResource
             'developer' => ['username' => $developer?->profile?->username],
             'participation' => new ParticipationResource($participation),
             'reward' => $participation->reward ? new RewardResource($participation->reward) : null,
+            'attachments' => AttachmentResource::collection($this->attachments),
             'reports' => $this->when($this->withReports, fn () => TestReportResource::collection($participation->reports)),
         ];
     }
