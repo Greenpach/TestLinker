@@ -136,7 +136,22 @@ export interface Campaign extends CampaignSummary {
       started: number
       completed: number
     }
+    /** Indicateurs complémentaires (§11.4), sur la fiche détaillée seulement. */
+    details?: CampaignDetailStats
   }
+}
+
+export interface CampaignDetailStats {
+  rejected: number
+  withdrawn: number
+  links_viewed: number
+  in_progress: number
+  abandoned: number
+  reports: number
+  rewards_due: number
+  rewards_paid_declared: number
+  rewards_received: number
+  rewards_contested: number
 }
 
 export interface Paginated<T> {

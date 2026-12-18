@@ -77,7 +77,7 @@ class CampaignController extends Controller
         Gate::authorize('view', $campaign);
         Campaign::preloadCountries([$campaign->load(self::WITH)]);
 
-        return new CampaignResource($campaign);
+        return (new CampaignResource($campaign))->withDetails();
     }
 
     /** Mes campagnes, tous statuts (espace développeur). */

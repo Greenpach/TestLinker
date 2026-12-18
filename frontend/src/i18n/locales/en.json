@@ -325,7 +325,19 @@
     "stats_completed": "Tests completed",
     "public_page": "View public page",
     "not_editable": "This campaign cannot be edited in its current state.",
-    "pending_edit_info": "Moderation is reviewing your change. The campaign is removed from the catalogue during the review; tests already under way continue."
+    "pending_edit_info": "Moderation is reviewing your change. The campaign is removed from the catalogue during the review; tests already under way continue.",
+    "details": {
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn",
+      "links_viewed": "Links viewed",
+      "in_progress": "Tests in progress",
+      "abandoned": "Tests abandoned",
+      "reports": "Reports received",
+      "rewards_due": "Rewards due",
+      "rewards_paid_declared": "Payments declared",
+      "rewards_received": "Receipts confirmed",
+      "rewards_contested": "Rewards contested"
+    }
   },
   "moderation": {
     "title": "Campaign moderation",

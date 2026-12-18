@@ -325,7 +325,19 @@
     "stats_completed": "Tests terminés",
     "public_page": "Voir la page publique",
     "not_editable": "Cette campagne ne peut pas être modifiée dans son état actuel.",
-    "pending_edit_info": "Votre modification est en cours de vérification par la modération. La campagne est retirée du catalogue pendant la relecture ; les tests déjà lancés continuent."
+    "pending_edit_info": "Votre modification est en cours de vérification par la modération. La campagne est retirée du catalogue pendant la relecture ; les tests déjà lancés continuent.",
+    "details": {
+      "rejected": "Refusées",
+      "withdrawn": "Retirées",
+      "links_viewed": "Liens consultés",
+      "in_progress": "Tests en cours",
+      "abandoned": "Tests abandonnés",
+      "reports": "Rapports reçus",
+      "rewards_due": "Récompenses dues",
+      "rewards_paid_declared": "Paiements déclarés",
+      "rewards_received": "Réceptions confirmées",
+      "rewards_contested": "Récompenses contestées"
+    }
   },
   "moderation": {
     "title": "Modération des campagnes",

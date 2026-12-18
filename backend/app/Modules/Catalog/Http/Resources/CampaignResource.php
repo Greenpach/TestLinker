@@ -2,6 +2,7 @@
 
 namespace App\Modules\Catalog\Http\Resources;
 
+use App\Modules\Recruitment\Support\CampaignIndicators;
 use Illuminate\Http\Request;
 
 /**
@@ -10,6 +11,16 @@ use Illuminate\Http\Request;
  */
 class CampaignResource extends CampaignSummaryResource
 {
+    private bool $withDetails = false;
+
+    /** Ajoute les indicateurs complémentaires (§11.4) pour le propriétaire. */
+    public function withDetails(): static
+    {
+        $this->withDetails = true;
+
+        return $this;
+    }
+
     public function toArray(Request $request): array
     {
         $isOwner = $this->isOwnedBy($request->user());
@@ -53,6 +64,8 @@ class CampaignResource extends CampaignSummaryResource
                     'started' => $this->started_count,
                     'completed' => $this->completed_count,
                 ],
+                // Indicateurs complémentaires (§11.4), seulement sur la fiche détaillée.
+                'details' => $this->when($this->withDetails, fn () => CampaignIndicators::for($this->resource)),
             ];
         }
 
