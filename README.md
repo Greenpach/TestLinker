@@ -5,7 +5,7 @@
 - Cahier des charges : référence fonctionnelle du projet.
 - Conception et décisions validées : [`docs/01-conception.md`](docs/01-conception.md)
 - Routes de l'API : [`docs/api-v1.md`](docs/api-v1.md)
-- Mise en ligne (Hetzner + Cloudflare) : [`docs/deploiement.md`](docs/deploiement.md), exploitation : [`docs/exploitation.md`](docs/exploitation.md)
+- Mise en ligne (Hetzner + Cloudflare) : [`docs/deploiement.md`](docs/deploiement.md), sans nom de domaine : [`docs/deploiement-sans-domaine.md`](docs/deploiement-sans-domaine.md), exploitation : [`docs/exploitation.md`](docs/exploitation.md)
 - Sécurité : [`docs/securite.md`](docs/securite.md), tests de charge : [`docs/tests-de-charge.md`](docs/tests-de-charge.md)
 - Guides : [utilisation](docs/guide-utilisateur.md), [administration et modération](docs/guide-administration.md)
 - Liste des livrables : [`docs/livrables.md`](docs/livrables.md)
