@@ -11,7 +11,7 @@ Livrable n° 13 du cahier des charges (§26). État au 18/12/2026, après le lot
 
 ## Choix provisoires, à confirmer (§27)
 
-- **Pièces jointes :** 5 Mo par fichier, 3 fichiers par rapport, preuve ou litige ; images (PNG, JPEG, WebP, réencodées en WebP), PDF et texte. Les PDF ne sont pas analysés par un antivirus : ils sont toujours servis en téléchargement, jamais affichés dans la page.
+- **Pièces jointes (validé le 19/12/2026) :** 5 Mo par fichier, 3 fichiers par rapport, preuve ou litige ; images (PNG, JPEG, WebP, réencodées en WebP), PDF et texte. Les PDF ne sont pas analysés par un antivirus : ils sont toujours servis en téléchargement, jamais affichés dans la page.
 - **Images de profil et icônes :** 2 Mo.
 - **Libération d'une place :** jamais automatique. Le développeur reçoit un rappel après N jours sans début de test (réglable par campagne, 7 par défaut) et décide lui-même.
 - **Modération préalable :** toujours active, y compris après modification d'une campagne publiée.

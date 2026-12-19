@@ -14,7 +14,7 @@ use Illuminate\Validation\ValidationException;
  * Enregistre une pièce jointe sur le disque privé (§21 « contrôle des fichiers téléversés ») :
  * - images (PNG, JPEG, WebP) décodées puis réencodées en WebP : métadonnées et contenu caché supprimés ;
  * - PDF et texte vérifiés sur leur contenu réel, puis gardés tels quels et toujours servis en téléchargement.
- * Limites provisoires (§27, à confirmer) : 5 Mo par fichier, 3 fichiers par élément.
+ * Limites validées le 19/12/2026 (§27) : 5 Mo par fichier, 3 fichiers par élément.
  */
 class AttachmentStore
 {

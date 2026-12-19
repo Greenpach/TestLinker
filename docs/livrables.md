@@ -25,6 +25,6 @@ Le dossier de conception et les décisions validées restent dans [`01-conceptio
 
 - Choisir le nom définitif (« TestLinker » est provisoire) et le nom de domaine.
 - Faire rédiger ou valider les conditions d'utilisation et la politique de confidentialité, puis les coller dans **Administration → Paramètres** (un texte provisoire est affiché d'ici là).
-- Confirmer les choix provisoires listés dans [`limitations.md`](limitations.md) (taille des pièces jointes, notifications push…).
+- Confirmer les choix provisoires listés dans [`limitations.md`](limitations.md) (notifications push, délai de rappel…).
 - Lancer les tests de charge sur le serveur réel et noter les résultats dans [`tests-de-charge.md`](tests-de-charge.md).
 - Après la mise en ligne : cache des annonces publiques et tests navigateur (Playwright), une fois les temps de réponse mesurés.
