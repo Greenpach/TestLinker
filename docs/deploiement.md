@@ -11,6 +11,8 @@ Guide pas à pas pour publier TestLinker (décision Q14 : serveur Hetzner, Cloud
 
 Comptez environ deux heures la première fois.
 
+> **Pas encore de nom de domaine ?** Suivez plutôt [`deploiement-sans-domaine.md`](deploiement-sans-domaine.md) : PWA à une adresse gratuite `pages.dev`, API sur le même serveur.
+
 ---
 
 ## 1. Préparer le serveur (Ubuntu 24.04)
